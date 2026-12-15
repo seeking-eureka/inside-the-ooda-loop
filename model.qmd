@@ -1,0 +1,85 @@
+---
+title: "The race model"
+subtitle: "Inside the OODA Loop: turning the OODA loop into measurable quantities"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+Each part of the defender's loop maps to a number that can be measured, improved and priced.
+:::
+
+## The attacker's clock
+
+An intrusion runs through seven stages: initial access, breakout, privilege escalation and discovery, staging, exfiltration (data theft), recovery denial and encryption. Each takes a random amount of time. Crews also differ: some "smash and grab" crews move far faster than the rest, so one multiplier per incident speeds up or slows down every stage together.
+
+## The defender's loop
+
+```{r}
+#| label: tbl-ooda
+#| tbl-cap: "How each step of the loop is modeled"
+tibble::tibble(
+  Step = c("Observe", "Orient", "Decide", "Act"),
+  `What it means` = c("Notice the intrusion", "Work out whether it is real", "Authorize containment", "Isolate the affected systems"),
+  `Model quantity` = c("Chance of detection in each stage", "Triage time and false-alarm rate", "Time to a decision", "Isolation time and success rate"),
+  `Lever tested` = vapply(P$interventions[in_loop(P)], `[[`, character(1), "label") |> sub(pattern = "^[A-Za-z]+: ", replacement = "")
+) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one step of the defender's loop. The second column says what the step means in plain terms, the third names the quantity the simulation uses for it, and the last shows the single improvement tested for that step. Together the four steps decide whether containment lands before the attacker reaches the data or the encryption stage.
+
+**What the table tells you.** Every step can be measured in an exercise or from incident records, so none of it has to stay an assumption. The orient step is the thinnest part of the model: it covers triage speed and false alarms, but not deception, confusion or poor judgment under pressure, which the original military idea treated as central.
+
+Detection can happen in two ways: from something the attacker does, or simply because they have been present for a while. A hair-trigger team reacts to single alerts but connects weak signals less well. If containment fails, the team gets further attempts while time remains, and it moves faster on them.
+
+## Does the human crew look realistic?
+
+The human crew's timings were fitted to the published [Unit 42](https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025) distribution of time to data theft. The checks below confirm the fit; they are not independent validation.
+
+```{r}
+#| label: fig-ecdf
+#| fig-alt: "Cumulative curve of simulated time to data theft for the human-operated crew, passing through the three published checkpoints."
+plot_exfil_ecdf(res, P)
+```
+
+**How to read the plot.** The curve shows the share of simulated incidents in which data has already left by each point in time. The time axis is logarithmic. The three hollow points are published figures, and the small bars through them are the ranges the model had to land in to pass. A curve passing through every bar means the fit is acceptable.
+
+**What the plot tells you.** The simulation matches all three checkpoints, including the flat stretch between the quick crews and the rest. That flat stretch is why one average speed would mislead: a meaningful minority of attacks finish far sooner than the typical one. Passing shows the model reproduces the figures it was fitted to, not that it predicts your incidents.
+
+## What happens to the human crew
+
+```{r}
+#| label: tbl-human
+#| tbl-cap: "Outcomes against the human-operated crew"
+cell_table(res, "human") |>
+  dplyr::select(-Crew) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one combination of defender posture and attacker tempo against the human-operated crew. The three percentage columns show how incidents end and add to the whole. Loss per incident is the average cost when an intrusion happens. Annual loss multiplies that by how often intrusions occur and adds the yearly cost of containing things by mistake.
+
+**What the table tells you.** Hair-trigger does not buy much against a human crew: loss per incident is slightly better against a fast attacker but clearly worse against a quiet one, and false alarms add `r fmt_musd(fp_cost(P, "hair"))` a year against `r fmt_musd(fp_cost(P, "confirm"))` for confirm-first. That difference in mistake cost is large enough that confirm-first gives the lower annual loss whichever tempo the attacker picks.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+Stage duration: $d_s = m_s \cdot c \cdot e^{\sigma_s Z_s}$, where $c$ is the crew multiplier shared by all stages of an incident.
+
+Chance of detection in a stage: $1 - (1 - p_s)\,e^{-h_s d_s}$, with $p_s$ the chance from the attacker's actions and $h_s$ a hazard per hour of presence.
+
+Expected loss per incident: $C_{\text{response}} + P(\text{theft})\,\bar L_{\text{theft}} + P(\text{encryption})\,\bar L_{\text{encryption}}$. Every parameter is listed with its source on the [reproducibility](reproducibility.qmd#parameters) page.
+:::
+
+## What this means for the board
+
+- The loop is measurable: ask for your own numbers for each step.
+- Fast crews are a minority, but plan for them; an average hides them.
+- A fitted model is a tool for comparing choices, not a loss forecast.

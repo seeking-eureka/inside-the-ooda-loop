@@ -1,0 +1,93 @@
+
+===== Attacker profile: HUMAN =====
+hair     x fast    Pexfil-contain=0.532  Ppartial=0.103  Penc=0.366  E[L|inc]=10.73  Uatt=0.155  medTx=48.5h P(<5h)=0.249 P(<1h)=0.185
+hair     x quiet   Pexfil-contain=0.560  Ppartial=0.077  Penc=0.362  E[L|inc]=10.32  Uatt=0.112  medTx=145.5h P(<5h)=0.221 P(<1h)=0.069
+confirm  x fast    Pexfil-contain=0.527  Ppartial=0.095  Penc=0.379  E[L|inc]=10.95  Uatt=0.160  medTx=48.5h P(<5h)=0.249 P(<1h)=0.185
+confirm  x quiet   Pexfil-contain=0.624  Ppartial=0.058  Penc=0.318  E[L|inc]=8.97  Uatt=0.094  medTx=145.5h P(<5h)=0.221 P(<1h)=0.069
+Defender annual loss ($M) rows=hair,confirm cols=fast,quiet
+ [[6.865 6.662]
+ [5.655 4.664]]
+Attacker payoff ($M/incident)
+ [[0.1553 0.1119]
+ [0.1599 0.0941]]
+Equilibria: [{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}] loss: [5.655]
+Annual loss at equilibrium: {'EAL': 5.687, 'P95': 34.077, 'P99': 62.534, 'P_zero_incident_years': 0.606}
+   pure hair/fast: EAL=6.896 P95=34.902
+   pure hair/quiet: EAL=6.684 P95=34.358
+   pure confirm/fast: EAL=5.687 P95=34.077
+   pure confirm/quiet: EAL=4.679 P95=30.620
+Interventions (baseline eq loss 5.627):
+  immutable_backups  reduction=1.199  per$M=2.40  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+  observe_coverage   reduction=0.586  per$M=0.49  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+  decide_preauth     reduction=0.513  per$M=5.13  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+  act_automation     reduction=0.149  per$M=0.37  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+  orient_ai_triage   reduction=0.092  per$M=0.15  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+
+===== Attacker profile: AI =====
+hair     x fast    Pexfil-contain=0.425  Ppartial=0.126  Penc=0.449  E[L|inc]=13.11  Uatt=0.225  medTx=11.9h P(<5h)=0.308 P(<1h)=0.247
+hair     x quiet   Pexfil-contain=0.315  Ppartial=0.093  Penc=0.592  E[L|inc]=16.30  Uatt=0.282  medTx=35.6h P(<5h)=0.252 P(<1h)=0.211
+confirm  x fast    Pexfil-contain=0.293  Ppartial=0.144  Penc=0.562  E[L|inc]=16.20  Uatt=0.290  medTx=11.9h P(<5h)=0.308 P(<1h)=0.247
+confirm  x quiet   Pexfil-contain=0.345  Ppartial=0.116  Penc=0.539  E[L|inc]=15.25  Uatt=0.265  medTx=35.6h P(<5h)=0.252 P(<1h)=0.211
+Defender annual loss ($M) rows=hair,confirm cols=fast,quiet
+ [[8.054 9.649]
+ [8.278 7.807]]
+Attacker payoff ($M/incident)
+ [[0.2254 0.2822]
+ [0.29   0.2645]]
+Equilibria: [{'type': 'mixed', 'p_hair': 0.30984996423518313, 'q_fast': 0.8915099908574994}] loss: [8.227]
+Annual loss at equilibrium: {'EAL': 8.252, 'P95': 41.426, 'P99': 72.023, 'P_zero_incident_years': 0.606}
+   pure hair/fast: EAL=8.084 P95=38.988
+   pure hair/quiet: EAL=9.672 P95=44.231
+   pure confirm/fast: EAL=8.294 P95=42.404
+   pure confirm/quiet: EAL=7.832 P95=41.171
+Interventions (baseline eq loss 8.209):
+  immutable_backups  reduction=1.735  per$M=3.47  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 1.0}]
+  decide_preauth     reduction=0.848  per$M=8.48  eqs=[{'type': 'pure', 'p_hair': 0.0, 'q_fast': 0.0}]
+  observe_coverage   reduction=0.630  per$M=0.53  eqs=[{'type': 'mixed', 'p_hair': 0.32026060284888547, 'q_fast': 0.7971381937323582}]
+  act_automation     reduction=0.357  per$M=0.89  eqs=[{'type': 'mixed', 'p_hair': 0.23273415404540407, 'q_fast': 0.8516696557681673}]
+  orient_ai_triage   reduction=0.333  per$M=0.55  eqs=[{'type': 'mixed', 'p_hair': 0.21682584511553352, 'q_fast': 0.5807681127339103}]
+
+Tempo frontier (AI, fast, uniform multiplier):
+   {'speed_mult': 1.0, 'loss_hair': 6.825, 'p_enc_hair': 0.368, 'loss_confirm': 5.736, 'p_enc_confirm': 0.389}
+   {'speed_mult': 0.7, 'loss_hair': 7.193, 'p_enc_hair': 0.393, 'loss_confirm': 6.345, 'p_enc_confirm': 0.432}
+   {'speed_mult': 0.5, 'loss_hair': 7.54, 'p_enc_hair': 0.418, 'loss_confirm': 7.015, 'p_enc_confirm': 0.481}
+   {'speed_mult': 0.3, 'loss_hair': 8.127, 'p_enc_hair': 0.459, 'loss_confirm': 8.181, 'p_enc_confirm': 0.573}
+   {'speed_mult': 0.2, 'loss_hair': 8.665, 'p_enc_hair': 0.501, 'loss_confirm': 9.162, 'p_enc_confirm': 0.655}
+   {'speed_mult': 0.1, 'loss_hair': 9.834, 'p_enc_hair': 0.599, 'loss_confirm': 10.741, 'p_enc_confirm': 0.795}
+   {'speed_mult': 0.05, 'loss_hair': 11.219, 'p_enc_hair': 0.718, 'loss_confirm': 11.91, 'p_enc_confirm': 0.902}
+
+FP annual cost: hair 1.5  confirm 0.18
+
+Robustness (one-at-a-time):
+  attack rate /yr             low     0.25  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.46  top_in_loop_ai=decide_preauth  ai_eq_loss=4.23
+  attack rate /yr             high     1.0  human_confirm=True  ai_max_p_hair=0.32  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=15.95
+  benign alerts /yr           low       20  human_confirm=True  ai_max_p_hair=0.32  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=7.97
+  benign alerts /yr           high      80  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.46  top_in_loop_ai=decide_preauth  ai_eq_loss=8.45
+  false-containment cost      low    0.075  human_confirm=True  ai_max_p_hair=0.32  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=7.97
+  false-containment cost      high     0.3  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.46  top_in_loop_ai=decide_preauth  ai_eq_loss=8.45
+  hair-trigger dwell weight   low      0.3  human_confirm=True  ai_max_p_hair=0.26  ai/human=1.47  top_in_loop_ai=decide_preauth  ai_eq_loss=8.25
+  hair-trigger dwell weight   high     0.8  human_confirm=True  ai_max_p_hair=0.43  ai/human=1.45  top_in_loop_ai=decide_preauth  ai_eq_loss=8.15
+  confirm-first decide (h)    low      3.0  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.41  top_in_loop_ai=observe_coverage  ai_eq_loss=7.46
+  confirm-first decide (h)    high    12.0  human_confirm=True  ai_max_p_hair=0.46  ai/human=1.42  top_in_loop_ai=decide_preauth  ai_eq_loss=8.83
+  containment success         low     0.75  human_confirm=True  ai_max_p_hair=0.34  ai/human=1.46  top_in_loop_ai=decide_preauth  ai_eq_loss=8.48
+  containment success         high    0.95  human_confirm=True  ai_max_p_hair=0.29  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=8.00
+  AI adaptation               low     0.15  human_confirm=True  ai_max_p_hair=0.27  ai/human=1.40  top_in_loop_ai=decide_preauth  ai_eq_loss=7.88
+  AI adaptation               high    0.45  human_confirm=True  ai_max_p_hair=0.36  ai/human=1.56  top_in_loop_ai=decide_preauth  ai_eq_loss=8.76
+  AI noise multiplier         low      1.0  human_confirm=True  ai_max_p_hair=0.59  ai/human=1.54  top_in_loop_ai=decide_preauth  ai_eq_loss=8.69
+  AI noise multiplier         high     1.6  human_confirm=True  ai_max_p_hair=0.08  ai/human=1.38  top_in_loop_ai=observe_coverage  ai_eq_loss=7.79
+  quiet time stretch          low      2.0  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.55  top_in_loop_ai=observe_coverage  ai_eq_loss=8.72
+  quiet time stretch          high     5.0  human_confirm=True  ai_max_p_hair=0.81  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=8.11
+  quiet action damping        low      0.2  human_confirm=True  ai_max_p_hair=0.10  ai/human=1.47  top_in_loop_ai=observe_coverage  ai_eq_loss=8.27
+  quiet action damping        high    0.55  human_confirm=True  ai_max_p_hair=0.64  ai/human=1.45  top_in_loop_ai=decide_preauth  ai_eq_loss=8.15
+  exfil loss median           low      6.0  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.46  top_in_loop_ai=decide_preauth  ai_eq_loss=6.81
+  exfil loss median           high    24.0  human_confirm=True  ai_max_p_hair=0.32  ai/human=1.44  top_in_loop_ai=decide_preauth  ai_eq_loss=15.13
+  encryption loss median      low      6.0  human_confirm=True  ai_max_p_hair=0.00  ai/human=1.47  top_in_loop_ai=decide_preauth  ai_eq_loss=6.84
+  encryption loss median      high    24.0  human_confirm=True  ai_max_p_hair=0.32  ai/human=1.45  top_in_loop_ai=decide_preauth  ai_eq_loss=13.05
+
+Regime map (AI, uniform speed mult x FP cost -> equilibrium p_hair):
+  speed  1.0: 0.05:0.00  0.1:0.00  0.15:0.00  0.2:0.00  0.3:0.00
+  speed  0.5: 0.05:0.56  0.1:0.00  0.15:0.00  0.2:0.00  0.3:0.00
+  speed  0.3: 0.05:0.42  0.1:0.42  0.15:0.42  0.2:0.00  0.3:0.00
+  speed  0.2: 0.05:0.39  0.1:0.39  0.15:0.39  0.2:0.00  0.3:0.00
+  speed  0.1: 0.05:0.41  0.1:0.41  0.15:0.41  0.2:0.41  0.3:0.00
+wrote reference_values.json

@@ -1,0 +1,105 @@
+"group","item","r","python","pass","exception"
+"cell probability","human hair|fast p_contain_pre_exfil",0.53366,0.531525,TRUE,FALSE
+"cell probability","human hair|fast p_contain_pre_enc",0.10201,0.1026,TRUE,FALSE
+"cell probability","human hair|fast p_encrypted",0.36433,0.365875,TRUE,FALSE
+"loss per incident","human hair|fast",10.6846455849832,10.730846344264,TRUE,FALSE
+"attacker payoff","human hair|fast",0.154316497833163,0.155286711039128,TRUE,FALSE
+"cell probability","human hair|quiet p_contain_pre_exfil",0.56164,0.56049,TRUE,FALSE
+"cell probability","human hair|quiet p_contain_pre_enc",0.077305,0.077415,TRUE,FALSE
+"cell probability","human hair|quiet p_encrypted",0.361055,0.362095,TRUE,FALSE
+"loss per incident","human hair|quiet",10.2960151733607,10.3235557073789,TRUE,FALSE
+"attacker payoff","human hair|quiet",0.111580475000791,0.111908960257551,TRUE,FALSE
+"cell probability","human confirm|fast p_contain_pre_exfil",0.52812,0.5269,TRUE,FALSE
+"cell probability","human confirm|fast p_contain_pre_enc",0.09462,0.0946,TRUE,FALSE
+"cell probability","human confirm|fast p_encrypted",0.37726,0.3785,TRUE,FALSE
+"loss per incident","human confirm|fast",10.9185056111104,10.9494689782466,TRUE,FALSE
+"attacker payoff","human confirm|fast",0.159319056976679,0.15990105071525,TRUE,FALSE
+"cell probability","human confirm|quiet p_contain_pre_exfil",0.624625,0.624165,TRUE,FALSE
+"cell probability","human confirm|quiet p_contain_pre_enc",0.05911,0.05808,TRUE,FALSE
+"cell probability","human confirm|quiet p_encrypted",0.316265,0.317755,TRUE,FALSE
+"loss per incident","human confirm|quiet",8.94312305704592,8.96786092355703,TRUE,FALSE
+"attacker payoff","human confirm|quiet",0.0939221342863366,0.0941239183237239,TRUE,FALSE
+"annual loss matrix","human 1 1",6.84232279249162,6.86542317213198,TRUE,FALSE
+"annual loss matrix","human 1 2",6.64800758668035,6.66177785368945,TRUE,FALSE
+"annual loss matrix","human 2 1",5.63925280555521,5.65473448912328,TRUE,FALSE
+"annual loss matrix","human 2 2",4.65156152852296,4.66393046177851,TRUE,FALSE
+"equilibrium type","human",1,1,TRUE,FALSE
+"equilibrium p_hair","human",0,0,TRUE,FALSE
+"equilibrium q_fast","human",1,1,TRUE,FALSE
+"equilibrium loss","human",5.63925280555521,5.65473448912328,TRUE,FALSE
+"annual EAL","human",5.62730476229968,5.68652803143268,TRUE,FALSE
+"annual P95","human",33.8919545538552,34.0772965967245,TRUE,FALSE
+"annual P99","human",62.7393481828772,62.5336444159633,TRUE,FALSE
+"intervention reduction","human observe_coverage",0.576111863358894,0.585825147854895,TRUE,FALSE
+"intervention reduction","human orient_ai_triage",0.0886166415869178,0.0915303364958433,TRUE,FALSE
+"intervention reduction","human decide_preauth",0.506473017651395,0.512936238122228,TRUE,FALSE
+"intervention reduction","human act_automation",0.144144265512488,0.148818816144834,TRUE,FALSE
+"intervention reduction","human immutable_backups",1.19796162432656,1.19936700777109,TRUE,FALSE
+"backups largest","human",NA,NA,TRUE,FALSE
+"cell probability","ai hair|fast p_contain_pre_exfil",0.429055,0.42517,TRUE,FALSE
+"cell probability","ai hair|fast p_contain_pre_enc",0.1244,0.12609,TRUE,FALSE
+"cell probability","ai hair|fast p_encrypted",0.446545,0.44874,TRUE,FALSE
+"loss per incident","ai hair|fast",13.0315319957299,13.1077270558348,TRUE,FALSE
+"attacker payoff","ai hair|fast",0.223615728707643,0.225375630085881,TRUE,FALSE
+"cell probability","ai hair|quiet p_contain_pre_exfil",0.317115,0.31514,TRUE,FALSE
+"cell probability","ai hair|quiet p_contain_pre_enc",0.092775,0.09318,TRUE,FALSE
+"cell probability","ai hair|quiet p_encrypted",0.59011,0.59168,TRUE,FALSE
+"loss per incident","ai hair|quiet",16.2531501714904,16.2976872721188,TRUE,FALSE
+"attacker payoff","ai hair|quiet",0.28120948033241,0.282167447202443,TRUE,FALSE
+"cell probability","ai confirm|fast p_contain_pre_exfil",0.29606,0.293225,TRUE,FALSE
+"cell probability","ai confirm|fast p_contain_pre_enc",0.14329,0.14431,TRUE,FALSE
+"cell probability","ai confirm|fast p_encrypted",0.56065,0.562465,TRUE,FALSE
+"loss per incident","ai confirm|fast",16.1377217583231,16.1960480000648,TRUE,FALSE
+"attacker payoff","ai confirm|fast",0.288707119711775,0.290018969329745,TRUE,FALSE
+"cell probability","ai confirm|quiet p_contain_pre_exfil",0.347165,0.34496,TRUE,FALSE
+"cell probability","ai confirm|quiet p_contain_pre_enc",0.115295,0.11615,TRUE,FALSE
+"cell probability","ai confirm|quiet p_encrypted",0.53754,0.53889,TRUE,FALSE
+"loss per incident","ai confirm|quiet",15.2090604432739,15.2536374314854,TRUE,FALSE
+"attacker payoff","ai confirm|quiet",0.263514725905877,0.264521698315454,TRUE,FALSE
+"annual loss matrix","ai 1 1",8.01576599786495,8.05386352791738,TRUE,FALSE
+"annual loss matrix","ai 1 2",9.6265750857452,9.64884363605939,TRUE,FALSE
+"annual loss matrix","ai 2 1",8.24886087916154,8.27802400003239,TRUE,FALSE
+"annual loss matrix","ai 2 2",7.78453022163696,7.80681871574272,TRUE,FALSE
+"equilibrium type","ai",1,1,TRUE,FALSE
+"equilibrium p_hair","ai",0.304306882206474,0.309849964235183,TRUE,FALSE
+"equilibrium q_fast","ai",0.887672682375848,0.891509990857499,TRUE,FALSE
+"equilibrium loss","ai",8.19670386191115,8.22690293443181,TRUE,FALSE
+"annual EAL","ai",8.197582935787,8.25200049904402,TRUE,FALSE
+"annual P95","ai",41.5519189447282,41.4260603205258,TRUE,FALSE
+"annual P99","ai",72.5065333504322,72.0226217687185,TRUE,FALSE
+"intervention reduction","ai observe_coverage",0.624970596682013,0.630091466988724,TRUE,FALSE
+"intervention reduction","ai orient_ai_triage",0.335355537743368,0.332914259981904,TRUE,FALSE
+"intervention reduction","ai decide_preauth",0.85076159569712,0.847869250433641,TRUE,FALSE
+"intervention reduction","ai act_automation",0.355435663060986,0.357042919355993,TRUE,FALSE
+"intervention reduction","ai immutable_backups",1.73627028080635,1.73516805758074,TRUE,FALSE
+"backups largest","ai",NA,NA,TRUE,FALSE
+"top in-loop lever","ai",NA,NA,TRUE,FALSE
+"frontier crossover","ai",0.317174677582065,NA,TRUE,FALSE
+"regime map","1 0.05",0,0,TRUE,FALSE
+"regime map","1 0.1",0,0,TRUE,FALSE
+"regime map","1 0.15",0,0,TRUE,FALSE
+"regime map","1 0.2",0,0,TRUE,FALSE
+"regime map","1 0.3",0,0,TRUE,FALSE
+"regime map","0.5 0.05",0.542753923743551,0.557195565538057,TRUE,FALSE
+"regime map","0.5 0.1",0,0,TRUE,FALSE
+"regime map","0.5 0.15",0,0,TRUE,FALSE
+"regime map","0.5 0.2",0,0,TRUE,FALSE
+"regime map","0.5 0.3",0,0,TRUE,FALSE
+"regime map","0.3 0.05",0.412367050876593,0.421644576700621,TRUE,FALSE
+"regime map","0.3 0.1",0.412367050876593,0.421644576700621,TRUE,FALSE
+"regime map","0.3 0.15",0.412367050876593,0.421644576700621,TRUE,FALSE
+"regime map","0.3 0.2",0,0,TRUE,FALSE
+"regime map","0.3 0.3",0,0,TRUE,FALSE
+"regime map","0.2 0.05",0.364815028655732,0.387333063265763,TRUE,FALSE
+"regime map","0.2 0.1",0.364815028655732,0.387333063265763,TRUE,FALSE
+"regime map","0.2 0.15",0.364815028655732,0.387333063265763,TRUE,FALSE
+"regime map","0.2 0.2",0.364815028655732,0,FALSE,TRUE
+"regime map","0.2 0.3",0,0,TRUE,FALSE
+"regime map","0.1 0.05",0.390098099755387,0.4129218234536,TRUE,FALSE
+"regime map","0.1 0.1",0.390098099755387,0.4129218234536,TRUE,FALSE
+"regime map","0.1 0.15",0.390098099755387,0.4129218234536,TRUE,FALSE
+"regime map","0.1 0.2",0.390098099755387,0.4129218234536,TRUE,FALSE
+"regime map","0.1 0.3",0,0,TRUE,FALSE
+"robustness human confirm","count",24,NA,TRUE,FALSE
+"robustness Decide top","count",20,NA,TRUE,FALSE
+"robustness AI/human ratio","range",1.37928391527804,1.5505585807529,TRUE,FALSE
