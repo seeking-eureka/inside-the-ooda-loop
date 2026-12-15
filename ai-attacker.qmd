@@ -1,0 +1,78 @@
+---
+title: "What an AI-assisted crew changes"
+subtitle: "Inside the OODA Loop: speed, noise and persistence"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+AI assistance mainly compresses the attacker's clock and makes containment less final; it does not remove the need to break in, find data and move it.
+:::
+
+## Three changes, one scenario
+
+The AI-assisted profile is a scenario, not an observed population. It changes three things:
+
+- **Speed.** Each stage is shortened, most sharply discovery and staging, the work of reading and sorting at scale.
+- **Noise.** A fast AI-driven attack fires more requests, so its actions are somewhat easier to detect.
+- **Persistence.** It is more likely to survive a "successful" containment through another route already in place.
+
+[Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage) has described an espionage campaign in which AI carried out most of the work at a pace human operators could not match. That is one case, from a different motive, and is used only to justify testing the scenario.
+
+What does not change: the stages themselves, the value of the data, the cost of a mistaken shutdown and the protection offered by backups an intruder cannot alter.
+
+```{r}
+#| label: fig-survival
+#| fig-alt: "Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve."
+plot_survival(res)
+```
+
+**How to read the plot.** Each curve shows the share of incidents where the data has not yet left, as hours pass since the attacker got in. It starts near the top and falls as theft happens. The dashed curve is the AI-assisted crew and the solid one the human crew. The dots mark the halfway point for each. The time axis is logarithmic.
+
+**What the plot tells you.** The AI-assisted curve sits to the left almost everywhere, so the defender has much less time. Half of its thefts are complete much sooner than half of the human crew's. Both curves have a shelf in the middle, because a quarter of crews are very fast in either case. The gap is largest for the typical, slower crew.
+
+## When does a hair-trigger start to pay?
+
+To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew's extra noise and persistence. The two postures are then compared against a fast attacker.
+
+```{r}
+#| label: fig-frontier
+#| fig-alt: "Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them."
+plot_frontier(res)
+```
+
+**How to read the plot.** Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.
+
+**What the plot tells you.** Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about `r fmt_x(round(n$cross, 2))` of human stage time, hair-trigger is cheaper. The crossover depends on the assumed cost of a false alarm and on the decision delay, so treat it as a zone rather than a threshold.
+
+## Side by side
+
+```{r}
+#| label: tbl-both
+#| tbl-cap: "Outcomes for both crews"
+cell_table(res, c("human", "ai")) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one combination of crew, posture and attacker tempo. The percentages show how incidents end. Loss per incident is the average cost of one intrusion, and annual loss adds how often intrusions happen plus the yearly cost of false containments. Compare a row for the human crew with the matching row for the AI-assisted crew.
+
+**What the table tells you.** For matching choices, the AI-assisted crew ends in theft and encryption more often and costs more per incident. The effect of posture also flips between rows: which is better for the defender depends on what the attacker does. That dependence is what makes the next page a game rather than a simple ranking.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+For the AI profile each stage median is multiplied by a stage-specific factor. The chance that containment holds is $q = s \cdot (1 - a)$, where $s$ is the action success rate and $a$ the chance the attacker survives through residual access. The multipliers are listed on the [reproducibility](reproducibility.qmd#parameters) page.
+:::
+
+## What this means for the board
+
+- Assume less time between entry and theft than past incidents suggest.
+- Expect one containment action to be insufficient; plan for a second.
+- Keep the scenario label attached when quoting these numbers.

@@ -1,0 +1,207 @@
+# Single source of inputs. Units: hours and USD millions.
+# Every entry is {value, source | assumption}. load_params() strips the wrappers.
+
+meta:
+  seed:            {value: 20261204, assumption: "Fixed seed shared with the Python reference."}
+  n_main:          {value: 200000,  assumption: "Draws per cell for headline results."}
+  n_interventions: {value: 100000,  assumption: "Draws per cell for intervention runs."}
+  n_sens:          {value: 50000,   assumption: "Draws per cell for robustness and tornado runs."}
+  n_frontier:      {value: 50000,   assumption: "Draws per cell for the tempo frontier."}
+  n_regime:        {value: 30000,   assumption: "Draws per cell for the regime map."}
+  annual_years:    {value: 200000,  assumption: "Simulated years for the annual loss distribution."}
+  tail_quantiles:  {value: [0.95, 0.99], assumption: "Board tail metrics: one-in-twenty and one-in-a-hundred years."}
+  n_curve_points:  {value: 400,     assumption: "Points kept per time-to-exfiltration curve for plotting."}
+
+org:
+  name:                   {value: "Meridian Ledger Systems (synthetic)", assumption: "Synthetic reference organization."}
+  revenue_musd:           {value: 500, assumption: "Synthetic firm size."}
+  attack_rate_per_year:   {value: 0.5, assumption: "Intrusions reaching a foothold per year."}
+  benign_alerts_per_year: {value: 40, assumption: "High-severity benign alerts reaching a containment decision per year."}
+
+stages:
+  name:
+    value: [initial_access, breakout, privesc_discovery, staging, exfiltration, recovery_denial, encryption]
+    assumption: "Seven-stage double-extortion kill chain."
+  median_h:
+    value: [0.50, 0.80, 6.00, 4.00, 2.50, 3.00, 2.00]
+    source:
+      - "https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/"
+      - "https://www.securityweek.com/m-trends-2026-initial-access-handoff-shrinks-from-hours-to-22-seconds/"
+      - "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/reports/2024-unit42-incident-response-report.pdf"
+    note: "Human-operated baseline shape; the crew multiplier is applied on top."
+  sigma:
+    value: [0.60, 0.60, 0.70, 0.70, 0.60, 0.60, 0.50]
+    assumption: "Stage-level lognormal spread."
+  p_action:
+    value: [0.08, 0.20, 0.20, 0.12, 0.24, 0.30, 1.00]
+    assumption: "Chance of detecting a stage from its key actions, fast tempo, coverage one."
+  h_dwell:
+    value: [0.006, 0.012, 0.012, 0.009, 0.012, 0.018, 0.0]
+    assumption: "Detection hazard per hour while the attacker stays in a stage."
+  ai_speed:
+    value: [0.50, 0.35, 0.12, 0.15, 0.60, 0.25, 0.60]
+    source:
+      - "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025"
+      - "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf"
+    note: "Scenario multipliers on stage time (below one is faster)."
+
+crew:
+  w_fast:    {value: 0.25,  source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025", note: "Share of smash-and-grab crews, fitted."}
+  mult_fast: {value: 0.035, source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025", note: "Fitted to time-to-exfiltration."}
+  mult_slow: {value: 4.5,   source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025", note: "Fitted to time-to-exfiltration."}
+  sigma:     {value: 0.80,  source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025", note: "Fitted to time-to-exfiltration."}
+
+attacker:
+  quiet_time_mult:          {value: 3.0,  assumption: "Slow/Quiet tempo stretches stage times."}
+  quiet_action_mult:        {value: 0.35, assumption: "Slow/Quiet tempo lowers action-based detection."}
+  ai_noise_mult:            {value: 1.25, source: "https://www.anthropic.com/news/disrupting-AI-espionage", note: "AI fast tempo is noisier per action; the size is an assumption."}
+  adapt_human:              {value: 0.10, assumption: "Chance the attacker survives a successful containment through residual access."}
+  adapt_ai:                 {value: 0.30, source: "https://www.theregister.com/security/2026/12/02/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/5314087", note: "Agentic tooling changes method after failures; the size is an assumption. Source not yet checked (site blocks automated readers)."}
+  ransom_payment_musd:      {value: 2.0,  assumption: "Realized payment if the victim pays."}
+  pay_rate_encrypt:         {value: 0.23, source: "https://coveware.com/2025/10/insider-threats-loom-while-ransom-payment-rates-plummet/"}
+  pay_rate_data_only:       {value: 0.19, source: "https://coveware.com/2025/10/insider-threats-loom-while-ransom-payment-rates-plummet/"}
+  op_cost_per_h_musd_human: {value: 0.0005, assumption: "Attacker operating cost per hour, human crew."}
+  op_cost_per_h_musd_ai:    {value: 0.0001, assumption: "Attacker operating cost per hour, AI-assisted crew."}
+  burn_cost_musd:           {value: 0.05, assumption: "Attacker cost of being contained (lost access and tooling)."}
+
+defender:
+  coverage:                {value: 1.00, assumption: "Multiplier on detection probabilities and hazards."}
+  orient_median_h:         {value: 1.00, assumption: "Median triage time."}
+  orient_sigma:            {value: 0.80, assumption: "Spread of triage time."}
+  orient_repeat_mult:      {value: 0.5,  assumption: "Repeat cycles orient faster because the team already knows the incident."}
+  decide_hair_median_h:    {value: 0.25, assumption: "Median time to decide under hair-trigger."}
+  decide_confirm_median_h: {value: 6.00, source: "https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/", note: "Sign-off bottleneck; the duration is an assumption."}
+  decide_sigma:            {value: 0.90, assumption: "Spread of decision time."}
+  act_median_h:            {value: 0.50, assumption: "Median time to isolate."}
+  act_sigma:               {value: 0.60, assumption: "Spread of isolation time."}
+  act_success:             {value: 0.85, assumption: "Chance a containment action works."}
+  redetect_median_h:       {value: 1.00, assumption: "Median time to re-detect after a failed containment."}
+  max_cycles:              {value: 3,    assumption: "Containment attempts per incident."}
+  hair_dwell_mult:         {value: 0.50, assumption: "Hair-trigger teams correlate low-severity signals less."}
+  fp_rate_hair:            {value: 0.25, assumption: "Chance a benign alert triggers containment, hair-trigger."}
+  fp_rate_confirm:         {value: 0.03, assumption: "Chance a benign alert triggers containment, confirm-first."}
+
+loss:
+  exfil_median_musd:
+    value: 9.0
+    source:
+      - "https://www.ibm.com/downloads/documents/us-en/16dd90a741c46c2c"
+      - "https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls"
+    note: "Set above published averages to reflect bank-client contractual exposure."
+  exfil_sigma:         {value: 0.80, assumption: "Spread of data-theft loss."}
+  encrypt_median_musd: {value: 10.0, assumption: "About a week of degraded service, contract penalties and recovery."}
+  encrypt_sigma:       {value: 0.70, assumption: "Spread of encryption loss."}
+  response_cost_musd:  {value: 0.25, assumption: "Incident response cost, charged on every incident."}
+  fp_cost_musd:        {value: 0.15, assumption: "Cost of one false containment of production SaaS."}
+
+interventions:
+  observe_coverage:
+    label:            {value: "Observe: wider detection coverage", assumption: "Label."}
+    phase:            {value: observe, assumption: "OODA phase."}
+    coverage:         {value: 1.30, assumption: "One notch."}
+    annual_cost_musd: {value: 1.20, assumption: "Annual cost."}
+  orient_ai_triage:
+    label:             {value: "Orient: AI-assisted triage", assumption: "Label."}
+    phase:             {value: orient, assumption: "OODA phase."}
+    orient_median_h:   {value: 0.25, assumption: "One notch."}
+    fp_rate_hair_mult: {value: 0.60, assumption: "Fewer false containments under hair-trigger."}
+    annual_cost_musd:  {value: 0.60, assumption: "Annual cost."}
+  decide_preauth:
+    label:                   {value: "Decide: pre-authorized containment", assumption: "Label."}
+    phase:                   {value: decide, assumption: "OODA phase."}
+    decide_confirm_median_h: {value: 1.50, assumption: "One notch."}
+    decide_hair_median_h:    {value: 0.10, assumption: "One notch."}
+    annual_cost_musd:        {value: 0.10, assumption: "Annual cost."}
+  act_automation:
+    label:            {value: "Act: automated isolation", assumption: "Label."}
+    phase:            {value: act, assumption: "OODA phase."}
+    act_median_h:     {value: 0.05, assumption: "One notch."}
+    act_success:      {value: 0.95, assumption: "One notch."}
+    annual_cost_musd: {value: 0.40, assumption: "Annual cost."}
+  immutable_backups:
+    label:               {value: "Outside the loop: immutable backups", assumption: "Label."}
+    phase:               {value: outside, assumption: "Comparator outside the OODA loop."}
+    encrypt_median_mult: {value: 0.50, assumption: "Halves the typical encryption loss."}
+    annual_cost_musd:    {value: 0.50, assumption: "Annual cost."}
+
+frontier:
+  speed_mults: {value: [1.0, 0.7, 0.5, 0.3, 0.2, 0.1, 0.05], assumption: "Uniform multipliers on human stage times."}
+
+regime:
+  speed_mults:   {value: [1.0, 0.5, 0.3, 0.2, 0.1], assumption: "Uniform multipliers on human stage times."}
+  fp_costs_musd: {value: [0.05, 0.10, 0.15, 0.20, 0.30], assumption: "False-containment cost grid."}
+
+sensitivity:
+  assumption: "One-at-a-time low and high values."
+  value:
+    - {label: "Attack rate per year",        path: [org, attack_rate_per_year],         low: 0.25,  high: 1.00}
+    - {label: "Benign alerts per year",      path: [org, benign_alerts_per_year],       low: 20,    high: 80}
+    - {label: "False-containment cost",      path: [loss, fp_cost_musd],                low: 0.075, high: 0.30}
+    - {label: "Hair-trigger dwell weight",   path: [defender, hair_dwell_mult],         low: 0.30,  high: 0.80}
+    - {label: "Confirm-first decide time",   path: [defender, decide_confirm_median_h], low: 3.0,   high: 12.0}
+    - {label: "Containment success",         path: [defender, act_success],             low: 0.75,  high: 0.95}
+    - {label: "AI adaptation",               path: [attacker, adapt_ai],                low: 0.15,  high: 0.45}
+    - {label: "AI noise multiplier",         path: [attacker, ai_noise_mult],           low: 1.00,  high: 1.60}
+    - {label: "Quiet time stretch",          path: [attacker, quiet_time_mult],         low: 2.0,   high: 5.0}
+    - {label: "Quiet action damping",        path: [attacker, quiet_action_mult],       low: 0.20,  high: 0.55}
+    - {label: "Data-theft loss median",      path: [loss, exfil_median_musd],           low: 6.0,   high: 24.0}
+    - {label: "Encryption loss median",      path: [loss, encrypt_median_musd],         low: 6.0,   high: 24.0}
+
+illustration:
+  profile: {value: human, assumption: "Incident shown on the race timeline."}
+  tempo:   {value: fast, assumption: "Incident shown on the race timeline."}
+  posture: {value: confirm, assumption: "Incident shown on the race timeline."}
+  outcome: {value: partial, assumption: "Show a narrow race: contained after theft but before encryption."}
+
+calibration_checkpoints:
+  hours:  {value: [1.0, 5.0, 48.0], source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025"}
+  shares: {value: [0.19, 0.25, 0.50], source: "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025"}
+
+diagnostics:
+  d1_median_h_band: {value: [40.8, 55.2], assumption: "Plan section 8.14 pass band."}
+  d2_share_5h_band: {value: [0.22, 0.28], assumption: "Plan section 8.14 pass band."}
+  d3_share_1h_band: {value: [0.16, 0.22], assumption: "Plan section 8.14 pass band."}
+  d4_tol:           {value: 1.0e-12, assumption: "Plan section 8.14."}
+  d5_slack:         {value: 0.005, assumption: "Monte Carlo slack, plan section 8.14."}
+  d7_tol:           {value: 1.0e-9, assumption: "Plan section 8.14."}
+  d8_max_rel_se:    {value: 0.01, assumption: "Plan section 8.14."}
+  textbook_games:
+    assumption: "Textbook payoff matrices used to test the solver (rows then columns, filled row by row)."
+    value:
+      matching_pennies: {ld: [-1.0, 1.0, 1.0, -1.0], ua: [-1.0, 1.0, 1.0, -1.0], n_pure: 0, n_mixed: 1}
+      prisoners_dilemma: {ld: [2.0, 0.0, 3.0, 1.0], ua: [2.0, 3.0, 0.0, 1.0], n_pure: 1, n_mixed: 0}
+      coordination: {ld: [-2.0, 0.0, 0.0, -1.0], ua: [2.0, 0.0, 0.0, 1.0], n_pure: 2, n_mixed: 1}
+
+tolerances:
+  cell_prob_abs:     {value: 0.015, assumption: "Plan section 13.3."}
+  loss_rel:          {value: 0.04,  assumption: "Plan section 13.3."}
+  attacker_rel:      {value: 0.06,  assumption: "Plan section 13.3."}
+  p95_rel:           {value: 0.08,  assumption: "Plan section 13.3."}
+  p99_rel:           {value: 0.12,  assumption: "Plan section 13.3."}
+  mixed_p_abs:       {value: 0.06,  assumption: "Plan section 13.3."}
+  mixed_q_abs:       {value: 0.12,  assumption: "Plan section 13.3."}
+  intervention_rel:  {value: 0.15,  assumption: "Plan section 13.3."}
+  intervention_abs:  {value: 0.10,  assumption: "Plan section 13.3."}
+  crossover_band:    {value: [0.3, 0.5], assumption: "Plan section 13.3."}
+  regime_abs:        {value: 0.08,  assumption: "Plan section 13.3."}
+  min_human_confirm: {value: 23,    assumption: "Plan section 13.3."}
+  min_decide_top:    {value: 19,    assumption: "Plan section 13.3."}
+  ratio_band:        {value: [1.30, 1.65], assumption: "Plan section 13.3."}
+  known_exceptions:
+    assumption: "Owner-approved reference mismatches. See QA_NOTES.md."
+    value:
+      - {group: "regime map", item: "0.2 0.2", reason: "Cell sits on the pure/mixed boundary; the reference value is a sampling artifact."}
+
+evidence:
+  speed_metrics:
+    value:
+      - {metric: "Data theft, fastest quarter of cases", earlier_s: 17100, earlier_year: "2024", latest_s: 4320, latest_year: "2025", floor: false, publisher: "Unit 42"}
+      - {metric: "Average breakout time", earlier_s: 2880, earlier_year: "2024", latest_s: 1740, latest_year: "2025", floor: false, publisher: "CrowdStrike"}
+      - {metric: "Access broker handoff (median)", earlier_s: 28800, earlier_year: "2022", latest_s: 22, latest_year: "2025", floor: true, publisher: "Mandiant"}
+    source:
+      - "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf"
+      - "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-releases-2025-global-threat-report/"
+      - "https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/"
+      - "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026"
+  ai_simulation_s: {value: 1500, source: "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf", note: "Unit 42 simulated AI-assisted time to exfiltration."}
+  dwell_days:      {value: 14, source: "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026", note: "Global median dwell time."}

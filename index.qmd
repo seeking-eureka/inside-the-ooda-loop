@@ -1,0 +1,121 @@
+---
+title: "Inside the OODA Loop"
+subtitle: "A race between an AI-assisted extortion crew and the team trying to stop it"
+author: "Patrick Lefler"
+date: "2026-12-17"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-note icon="false"}
+## Bottom line
+Do not choose between fast and careful. Pre-authorize containment, so that careful becomes fast.
+:::
+
+## Introduction
+
+A double-extortion crew breaks in, copies sensitive data, then encrypts systems and demands payment. The defender's job runs as a loop: **observe** the intrusion, **orient** (work out whether it is real), **decide** to contain it, and **act**. This loop is often called OODA. The question here is which part of it matters most when AI tools let the attacker move faster, and how quick the defender should be to pull the plug.
+
+The approach is a simulation of thousands of intrusions against Meridian Ledger Systems, a synthetic fintech with `r n$revenue` in revenue that runs software for major banks. The defender picks a posture: **hair-trigger** (contain on a single alert) or **confirm-first** (check before containing). The attacker picks a **fast, loud** or a **slow, quiet** approach. A two-by-two game finds what each side would settle on.
+
+The headline results: an AI-assisted crew raises expected annual loss by about `r fmt_pct(n$rise)`, from `r fmt_musd(n$eal_h)` to `r fmt_musd(n$eal_a)`. Against a human-operated crew, confirm-first is best. Against the AI-assisted crew neither posture is stable, and the most useful fix inside the loop is deciding in advance who may contain what.
+
+::: {.callout-note icon="false"}
+## Background: where the OODA loop comes from
+The loop comes from [John Boyd](https://en.wikipedia.org/wiki/John_Boyd_(military_strategist)), a United States Air Force colonel who had flown fighter jets in Korea. He developed the [OODA model](https://en.wikipedia.org/wiki/OODA_loop) in the early seventies to describe how decisions are made in a contest, where facts are incomplete and an opponent is acting at the same time. It has since been applied well beyond combat, including to business and cyber security.
+
+The four steps are not a tidy conveyor belt. Each action changes the situation and produces new things to observe, so the loop repeats and earlier judgments get revised. Boyd saw [orientation](https://www.artofmanliness.com/character/behavior/ooda-loop/), the step where people make sense of what they see, as the focal point. Training, experience and assumptions all shape it, and a team that misreads a situation can move quickly and still do the wrong thing.
+
+The best-known idea is getting "inside" an opponent's loop: completing your own cycle quickly or well enough that their picture of events is out of date by the time they act. That gives this study its title. Here the attacker is trying to get inside the defender's loop, and AI assistance helps. The simulation measures that contest mainly as a matter of time. It does not capture deception or confusion, which can matter just as much.
+:::
+
+::: {.callout-note icon="false"}
+## Read this first
+The firm is synthetic and the AI-assisted crew is a forward-looking scenario, not a description of today's average attacker. The model supports comparisons between choices. It does not forecast any real organization's losses.
+:::
+
+## The scorecard
+
+```{r}
+#| label: tbl-kpi
+#| tbl-cap: "Headline results for the two crews"
+o_h <- eq_outcomes(res, "human")
+o_a <- eq_outcomes(res, "ai")
+tibble::tibble(
+  Measure = c("Expected annual loss", "One-in-twenty-year loss", "Incidents ending in theft and encryption"),
+  `Human-operated crew` = c(fmt_musd(n$eal_h), fmt_musd(n$p95_h), fmt_pct(o_h[["double"]])),
+  `AI-assisted crew` = c(fmt_musd(n$eal_a), fmt_musd(n$p95_a), fmt_pct(o_a[["double"]]))
+) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one measure of harm, and each column is one kind of attacker. Expected annual loss is the long-run average across many simulated years, including the cost of containing things by mistake. The one-in-twenty-year loss is the level exceeded in only one year out of twenty. The last row is the share of intrusions where data is stolen and systems are then encrypted.
+
+**What the table tells you.** The AI-assisted crew is worse on all three measures. The average year costs `r fmt_musd(n$eal_a - n$eal_h)` more, and a bad year reaches `r fmt_musd(n$p95_a)`. Theft followed by encryption moves from `r fmt_pct(n$enc_h)` of incidents to `r fmt_pct(n$enc_a)`. These are results for a synthetic firm, so weigh the direction and relative size more than the exact dollar figures.
+
+```{r}
+#| label: fig-outcomes
+#| fig-alt: "Stacked horizontal bars comparing incident outcomes for the two crews. The AI-assisted crew has a smaller share stopped before data theft and a larger share ending in theft and encryption."
+plot_outcomes(res)
+```
+
+**How to read the plot.** Each bar is all incidents for one kind of crew, split into three endings. Green means the defender stopped the attack before any data left. Yellow means data was taken but systems were saved. Orange means both theft and encryption happened. The segments in each bar add up to the whole, and each is labeled with its share.
+
+**What the plot tells you.** Speed shrinks the green segment: the AI-assisted crew is stopped before theft in `r fmt_pct(eq_outcomes(res, "ai")[["pre_exfil"]])` of incidents, against `r fmt_pct(eq_outcomes(res, "human")[["pre_exfil"]])` for the human crew. Most of what moves ends in the worst case, not the middle one. Once the fast crew has the data, there is often too little time left to stop encryption either.
+
+## Five findings
+
+1. **Against a human-operated crew, confirm-first is best.** A hair-trigger does not repay the cost of its false alarms. This held in `r n$n_human_confirm` of `r n$n_runs` [sensitivity tests](robustness.qmd).
+2. **An AI-assisted crew is materially more expensive.** Expected annual loss rises about `r fmt_pct(n$rise)`; the [model](ai-attacker.qmd) shows why.
+3. **Against that crew, no posture stays best.** Each choice invites a counter-move, so the [game](game.qmd) settles only on a mix. The exact proportions are fragile and are not a recommendation.
+4. **Speed changes the right answer.** When attacker stages take less than about `r fmt_pct(n$cross)` of human time, with AI-like noise and persistence, hair-trigger beats confirm-first.
+5. **Pre-authorized containment is the best fix inside the loop.** It avoids `r fmt_musd(n$decide_a)` a year against the AI-assisted crew. Immutable backups, which sit outside the loop, avoid more: `r fmt_musd(n$backup_a)`. See [interventions](interventions.qmd).
+
+## Five questions for your CISO
+
+```{r}
+#| label: tbl-questions
+#| tbl-cap: "Questions that test this study's assumptions against your organization"
+tibble::tibble(
+  Question = c(
+    "Who can isolate a production system right now, without calling anyone?",
+    "How long from a credible alert to a containment decision, at night and on weekends?",
+    "Which systems could an attacker reach without any alert firing?",
+    "Can our backups be altered or deleted with the credentials an intruder might steal?",
+    "What does one mistaken shutdown of a client service cost us?"
+  ),
+  `Why it matters` = c(
+    "Pre-authority is the top fix inside the loop.",
+    "Decision delay is where confirm-first loses the race.",
+    "Wider detection coverage is the other large in-loop gain.",
+    "Immutable backups give the largest single reduction.",
+    "It decides how far a hair-trigger can be justified."
+  )
+) |>
+  house_gt()
+```
+
+**How to read the table.** The left column is a question to put to your security leader. The right column says which result of this study makes it worth asking. The questions are ordered to start with authority to act, then speed, visibility, recovery and the cost of mistakes. They ask for facts your organization holds and this study does not.
+
+**What the table tells you.** Good answers replace the study's assumptions with your own figures. If nobody can name a person who may isolate a production system immediately, or the answer depends on reaching an executive, the decision step is probably your weakest link. If backups can be deleted with ordinary administrator credentials, fix that regardless of anything said about speed.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+Expected annual loss is the attack rate times the expected loss per incident, plus the annual cost of false containments:
+$$L = \lambda \cdot E[\text{loss per incident}] + N_{\text{benign}} \cdot p_{\text{false}} \cdot C_{\text{false}}$$
+The full definitions are on the [model](model.qmd) page.
+:::
+
+## What this means for the board
+
+- Grant containment authority in advance, with written limits and a named owner for reversals.
+- Fund immutable backups; they cut loss more than any single change inside the loop.
+- Do not adopt a fixed "percentage hair-trigger" from this study. Treat the AI dilemma as a reason to speed up confirmation.
+- Revisit the posture as attacker speed changes.

@@ -1,0 +1,30 @@
+# R and RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Local secrets
+.Renviron
+.env
+
+# OS and editor
+.DS_Store
+
+# Quarto caches and intermediates
+/.quarto/
+**/*.quarto_ipynb
+_freeze/
+
+# renv (renv.lock, .Rprofile, activate.R and settings.json are tracked)
+renv/library/
+renv/staging/
+
+# Written by every render, used by no page (search is off)
+docs/search.json
+
+# Original planning inputs, identical to DEVELOPMENT_PLAN.md and reference/
+/2026-12-11_inside-the ooda-loop-development-plan.md
+/2026-12-11_inside-the-ooda-loop-development-plan-files/
+
+# docs/ (published site) and results/ (saved outputs) are deliberately tracked

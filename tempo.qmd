@@ -1,0 +1,63 @@
+---
+title: "Why tempo is the battleground"
+subtitle: "Inside the OODA Loop: the evidence that attackers are moving faster"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+Published measures show intrusions unfolding in hours or less, so a defense that waits hours for a decision can lose before it starts.
+:::
+
+## What the reports say
+
+[Unit 42](https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf) reports that the fastest quarter of intrusions reached data theft far sooner than a year earlier, and that its simulated AI-assisted attack got data out in `r fmt_h(P$evidence$ai_simulation_s / 3600)`. CrowdStrike's [earlier](https://www.crowdstrike.com/en-us/press-releases/crowdstrike-releases-2025-global-threat-report/) and [latest](https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/) reports show shorter "breakout" time, the delay before an intruder moves beyond the first machine. [Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026) finds that the handoff from the broker who sells access to the crew that uses it has collapsed.
+
+```{r}
+#| label: fig-speed
+#| fig-alt: "Three arrows on a log time scale, each pointing from an earlier to a later, shorter time: data theft by the fastest quarter of cases, breakout time, and access broker handoff."
+plot_speed_evidence(P)
+```
+
+**How to read the plot.** Each row is one published measure of attacker speed. The hollow point is the earlier report's value and the filled point the latest one; the arrow shows the change. The time scale is logarithmic, so equal distances mean equal proportional changes. The years differ between rows, as each label states, because publishers do not report on the same schedule.
+
+**What the plot tells you.** All three arrows point toward shorter times. These are vendor figures drawn from the cases each firm was called to handle, so they are not a census of all attacks. They also measure different things and should not be added together. The safe reading is that the window for a response has narrowed, not that any particular attack will run this fast.
+
+Speed is not the whole story. Mandiant's median [dwell time](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026), the time an intruder stays before being noticed, was `r P$evidence$dwell_days` days. Some intrusions are slow and patient. That is why the game lets the attacker choose to be slow and quiet.
+
+## One incident as a race
+
+A single simulated intrusion makes the race concrete. Orange bars are the attacker's stages. Blue bars are the defender's loop.
+
+```{r}
+#| label: fig-timeline
+#| fig-alt: "Gantt chart of one simulated incident. Attacker stages run in sequence; the defender observes for most of the incident, then orients, decides and acts. Containment falls after data theft and before encryption finishes."
+plot_race_timeline(res)
+```
+
+**How to read the plot.** Time runs left to right from the moment the attacker first gets in. Each bar is one stage, labeled with its length. The dashed line marks when the data has left, the solid line when the defender contains the attack, and the dotted line when encryption would have finished. This is one example, chosen as a typical narrow escape, not an average.
+
+**What the plot tells you.** Most of the defender's time goes on noticing the intrusion at all. After that, orienting and especially deciding use up hours while the attacker keeps working. Here containment saves the systems but not the data. Shortening any blue bar moves the solid line left, and moving it left of the dashed line is what protects clients.
+
+## The defender's side of the clock
+
+U.S. agencies make the same point about the decision step: [CISA and FBI guidance](https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/) advises deciding in advance who can act in an emergency. At Meridian, containing a production system currently needs sign-off from a senior executive. In this model that wait has a median of `r fmt_h(P$defender$decide_confirm_median_h)` under confirm-first, against `r fmt_h(P$defender$decide_hair_median_h)` when authority is already granted.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+Each defender step takes a random time with a lognormal distribution, written as a median $m$ and spread $\sigma$: $T = m \cdot e^{\sigma Z}$ with $Z$ standard normal. Containment happens at detection time plus orient, decide and act times, provided the action works and encryption has not finished.
+:::
+
+## What this means for the board
+
+- Ask for response times in hours and minutes, measured from your own exercises.
+- Treat the decision step as a control with an owner and a target, like any other.
+- Plan for both fast and patient attackers.

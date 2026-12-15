@@ -1,0 +1,72 @@
+---
+title: "Posture against tempo"
+subtitle: "Inside the OODA Loop: what each side would settle on"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+Against a human-operated crew the choice is settled; against an AI-assisted crew every fixed posture can be exploited.
+:::
+
+## The game
+
+The defender picks hair-trigger or confirm-first. The attacker picks fast and loud or slow and quiet. The defender wants the smallest annual loss; the attacker wants the largest return per incident, net of effort and the risk of being caught. An **equilibrium** is a pair of choices where neither side gains by changing alone. It is **pure** if each side picks one option and **mixed** if a side must vary its choice unpredictably.
+
+```{r}
+#| label: fig-payoff-human
+#| fig-alt: "Two-by-two payoff grid for the human-operated crew, with arrows leading to the outlined cell where the defender confirms first and the attacker moves fast."
+plot_payoffs(res, "human")
+```
+
+**How to read the plot.** Rows are the defender's posture and columns the attacker's tempo. Each box shows what the defender loses in a year and what the attacker earns per incident. Vertical arrows point to the defender's better posture for that tempo; horizontal arrows point to the attacker's better tempo for that posture. A black outline marks a pure equilibrium.
+
+**What the plot tells you.** All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in `r n$n_human_confirm` of `r n$n_runs` sensitivity tests, which makes it the sturdiest posture finding in the study.
+
+```{r}
+#| label: fig-payoff-ai
+#| fig-alt: "Two-by-two payoff grid for the AI-assisted crew, with arrows forming a cycle, so no single cell is stable."
+plot_payoffs(res, "ai")
+```
+
+**How to read the plot.** The layout matches the grid above: rows for the defender, columns for the attacker, loss and earnings in each box, and arrows showing each side's better reply. Darker boxes cost the defender more. Here no box has a black outline, because no single pair of choices is stable.
+
+**What the plot tells you.** The arrows run in a circle. Whatever one side settles on, the other has a reason to move. The only equilibrium is mixed, with the defender on hair-trigger about `r fmt_pct(n$hair)` of the time. Across sensitivity tests that share ranged from `r fmt_pct(n$hair_range[1])` to `r fmt_pct(n$hair_range[2])`. Report the dilemma, not the percentage.
+
+## Where the answer changes
+
+```{r}
+#| label: fig-regime
+#| fig-alt: "Grid of hair-trigger shares by attacker speed and false-alarm cost. The share is zero for slow attackers or costly false alarms and above zero toward fast attackers and cheap false alarms."
+plot_regime(res, P)
+```
+
+**How to read the plot.** Each square is a different world: rows set how fast the attacker is, columns set what one mistaken containment costs. The number is how often the defender would use hair-trigger at equilibrium. Zero means confirm-first every time. Darker squares mean more hair-trigger. The starred square sits on the boundary between the two answers.
+
+**What the plot tells you.** Hair-trigger appears toward the lower left, where attacks are fast and mistakes cheap. Within a row, the share barely changes wherever it is above zero. Cost decides whether a mix exists at all, not what the mix is. To justify any hair-trigger, an organization needs both a fast adversary and a tolerable cost of being wrong.
+
+::: {.callout-note icon="false"}
+## Why the defender's mix ignores the defender's cost
+In a mixed equilibrium each side chooses its mix to leave the *other* side with no preference. The defender's hair-trigger share is therefore set by the attacker's payoffs. Changing the defender's false-alarm cost changes how often the attacker goes fast, until the cost is high enough that the mix disappears altogether.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+Let $U$ be the attacker's payoffs and $L$ the defender's losses, rows (hair, confirm) and columns (fast, quiet). The mixed equilibrium is
+$$p_{\text{hair}} = \frac{U_{22} - U_{21}}{(U_{11} - U_{12}) - (U_{21} - U_{22})}, \qquad q_{\text{fast}} = \frac{L_{22} - L_{12}}{(L_{11} - L_{21}) - (L_{12} - L_{22})}$$
+and is accepted only if both lie strictly inside the unit interval.
+:::
+
+## What this means for the board
+
+- Against today's human-operated crews, avoid a blanket hair-trigger.
+- Against faster crews, a fixed rule can be gamed; vary by system sensitivity or speed up confirmation.
+- Do not write the model's mix percentages into policy.

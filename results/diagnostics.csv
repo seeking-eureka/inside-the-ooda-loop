@@ -1,0 +1,11 @@
+"id","description","value","rule","pass"
+"D1","Human median hours to exfiltration","49.0","40.8 to 55.2",TRUE
+"D2","Human share of thefts under 5 hours","0.248","0.22 to 0.28",TRUE
+"D3","Human share of thefts under 1 hour","0.185","0.16 to 0.22",TRUE
+"D4","Outcome probabilities sum to one in every cell","0","Below tolerance",TRUE
+"D5","A faster attacker never lowers the chance of encryption","Non-decreasing","Non-decreasing within Monte Carlo slack",TRUE
+"D6","Solver recovers textbook games","All recovered","Exact",TRUE
+"D7","Players are indifferent at the mixed equilibrium","5.6e-17","Below tolerance",TRUE
+"D8","Monte Carlo standard error of annual loss","0.54%","Below 1%",TRUE
+"D9","Same seed gives identical results","Re-run compared","Identical",TRUE
+"D10","R agrees with the Python reference","103 of 104 checks (1 documented exception)","All within tolerance or documented",TRUE

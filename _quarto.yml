@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - tempo.qmd
+    - model.qmd
+    - ai-attacker.qmd
+    - game.qmd
+    - interventions.qmd
+    - robustness.qmd
+    - reproducibility.qmd
+    - license.qmd
+
+website:
+  title: "Inside the OODA Loop"
+  favicon: assets/images/favicon.svg
+  search: false
+  page-navigation: true
+  sidebar:
+    logo: assets/images/logo.svg
+    logo-alt: "Seeking Eureka"
+    style: floating
+    contents:
+      - href: index.qmd
+        text: Overview
+      - href: tempo.qmd
+        text: Tempo
+      - href: model.qmd
+        text: Model
+      - href: ai-attacker.qmd
+        text: AI attacker
+      - href: game.qmd
+        text: Game
+      - href: interventions.qmd
+        text: Interventions
+      - href: robustness.qmd
+        text: Robustness
+      - href: reproducibility.qmd
+        text: Reproducibility
+  page-footer:
+    center: "© 2026 Patrick Lefler ⦁ [MIT License](license.qmd) ⦁ Built with R & Quarto<br>Seeking Eureka · synthetic study · not investment or security advice"
+
+format:
+  html:
+    code-copy: true
+    code-fold: true
+    code-overflow: wrap
+    code-summary: "Display code"
+    code-tools: true
+    fig-dpi: 150
+    fig-height: 6
+    fig-width: 10
+    lightbox: true
+    linkcolor: "#0166CC"
+    page-layout: full
+    smooth-scroll: true
+    theme: [sandstone, theme.scss]
+    toc: true
+    toc-title: "Contents"
+
+execute:
+  freeze: false
+  echo: true
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: "#>"

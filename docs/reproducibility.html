@@ -1,0 +1,4842 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reproducibility – Inside the OODA Loop</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./robustness.html" rel="prev">
+<link href="./assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-921e40c6ccae592a6a58fe5bc602ba63.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./reproducibility.html">Reproducibility</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tempo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tempo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ai-attacker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI attacker</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Game</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interventions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Robustness</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducibility.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#quick-start" id="toc-quick-start" class="nav-link active" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment">Environment</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters and seeds</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Known limitations</a>
+  <ul class="collapse">
+  <li><a href="#repro-limits" id="toc-repro-limits" class="nav-link" data-scroll-target="#repro-limits">Limits of reproducibility</a></li>
+  <li><a href="#sec-limitations" id="toc-sec-limitations" class="nav-link" data-scroll-target="#sec-limitations">Model limitations</a></li>
+  </ul></li>
+  <li><a href="#licenses" id="toc-licenses" class="nav-link" data-scroll-target="#licenses">Licenses</a></li>
+  <li><a href="#what-this-means-for-the-board" id="toc-what-this-means-for-the-board" class="nav-link" data-scroll-target="#what-this-means-for-the-board">What this means for the board</a></li>
+  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info">Session information</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Reproducibility</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Inside the OODA Loop: how to rerun the analysis and where it can mislead</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Bottom line
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>One script regenerates every result from one parameter file and a fixed random seed.</p>
+</div>
+</div>
+<p>Every number on this site is computed from <code>params.yml</code> by a seeded simulation. Nothing is downloaded during a render, so the same code and package versions give the same results.</p>
+<section id="quick-start" class="level2">
+<h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
+<p>The code is in the GitHub repository <a href="https://github.com/seeking-eureka/inside-the-ooda-loop">seeking-eureka/inside-the-ooda-loop</a>. To rebuild from a clean copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/inside-the-ooda-loop</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> inside-the-ooda-loop</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rendered site is written to <code>docs/</code>.</p>
+</section>
+<section id="environment" class="level2">
+<h2 class="anchored" data-anchor-id="environment">Environment</h2>
+<div class="cell">
+<div id="tbl-env" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-env-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Software used to build this page
+</figcaption>
+<div aria-describedby="tbl-env-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="zgljxvreaw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zgljxvreaw table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#zgljxvreaw thead, #zgljxvreaw tbody, #zgljxvreaw tfoot, #zgljxvreaw tr, #zgljxvreaw td, #zgljxvreaw th {
+  border-style: none;
+}
+
+#zgljxvreaw p {
+  margin: 0;
+  padding: 0;
+}
+
+#zgljxvreaw .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#zgljxvreaw .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#zgljxvreaw .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#zgljxvreaw .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#zgljxvreaw .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#zgljxvreaw .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#zgljxvreaw .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#zgljxvreaw .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#zgljxvreaw .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#zgljxvreaw .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#zgljxvreaw .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#zgljxvreaw .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#zgljxvreaw .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#zgljxvreaw .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#zgljxvreaw .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zgljxvreaw .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#zgljxvreaw .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#zgljxvreaw .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#zgljxvreaw .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zgljxvreaw .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#zgljxvreaw .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zgljxvreaw .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#zgljxvreaw .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zgljxvreaw .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zgljxvreaw .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zgljxvreaw .gt_left {
+  text-align: left;
+}
+
+#zgljxvreaw .gt_center {
+  text-align: center;
+}
+
+#zgljxvreaw .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#zgljxvreaw .gt_font_normal {
+  font-weight: normal;
+}
+
+#zgljxvreaw .gt_font_bold {
+  font-weight: bold;
+}
+
+#zgljxvreaw .gt_font_italic {
+  font-style: italic;
+}
+
+#zgljxvreaw .gt_super {
+  font-size: 65%;
+}
+
+#zgljxvreaw .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#zgljxvreaw .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#zgljxvreaw .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#zgljxvreaw .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#zgljxvreaw .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#zgljxvreaw .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#zgljxvreaw .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#zgljxvreaw .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#zgljxvreaw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Item" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Item</th>
+<th id="Value" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">R</td>
+<td class="gt_row gt_left" headers="Value">R version 4.5.2 (2025-10-31)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Platform</td>
+<td class="gt_row gt_left" headers="Value">aarch64-apple-darwin20</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Quarto</td>
+<td class="gt_row gt_left" headers="Value">1.8.26</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Packages</td>
+<td class="gt_row gt_left" headers="Value">In sync with renv.lock</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">dplyr</td>
+<td class="gt_row gt_left" headers="Value">1.2.1</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">ggplot2</td>
+<td class="gt_row gt_left" headers="Value">4.0.5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">gt</td>
+<td class="gt_row gt_left" headers="Value">1.4.0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">yaml</td>
+<td class="gt_row gt_left" headers="Value">2.3.12</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one piece of software used to build this page, with its version. The packages row says whether the R packages on the building machine match the versions recorded in the lock file, <code>renv.lock</code>. The other rows give the R version, the operating system, the site generator and the main packages the results depend on.</p>
+<p><strong>What the table tells you.</strong> If your versions match and the packages are in sync, rebuilding should give the same numbers. Different versions or a different kind of computer can change the last digits of simulated values. A result that sits on a boundary, such as the one noted on the robustness page, is the kind most likely to move.</p>
+</section>
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<div class="cell">
+<div id="tbl-pipeline" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Scripts and what they do
+</figcaption>
+<div aria-describedby="tbl-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="etkzengqyc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#etkzengqyc table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#etkzengqyc thead, #etkzengqyc tbody, #etkzengqyc tfoot, #etkzengqyc tr, #etkzengqyc td, #etkzengqyc th {
+  border-style: none;
+}
+
+#etkzengqyc p {
+  margin: 0;
+  padding: 0;
+}
+
+#etkzengqyc .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#etkzengqyc .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#etkzengqyc .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#etkzengqyc .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#etkzengqyc .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#etkzengqyc .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#etkzengqyc .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#etkzengqyc .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#etkzengqyc .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#etkzengqyc .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#etkzengqyc .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#etkzengqyc .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#etkzengqyc .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#etkzengqyc .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#etkzengqyc .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#etkzengqyc .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#etkzengqyc .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#etkzengqyc .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#etkzengqyc .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#etkzengqyc .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#etkzengqyc .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#etkzengqyc .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#etkzengqyc .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#etkzengqyc .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#etkzengqyc .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#etkzengqyc .gt_left {
+  text-align: left;
+}
+
+#etkzengqyc .gt_center {
+  text-align: center;
+}
+
+#etkzengqyc .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#etkzengqyc .gt_font_normal {
+  font-weight: normal;
+}
+
+#etkzengqyc .gt_font_bold {
+  font-weight: bold;
+}
+
+#etkzengqyc .gt_font_italic {
+  font-style: italic;
+}
+
+#etkzengqyc .gt_super {
+  font-size: 65%;
+}
+
+#etkzengqyc .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#etkzengqyc .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#etkzengqyc .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#etkzengqyc .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#etkzengqyc .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#etkzengqyc .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#etkzengqyc .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#etkzengqyc .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#etkzengqyc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Script" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Script</th>
+<th id="What-it-does" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Script">scripts/run_all.R</td>
+<td class="gt_row gt_left" headers="What-it-does">Runs every simulation and writes results/</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Script">scripts/save_figures.R</td>
+<td class="gt_row gt_left" headers="What-it-does">Saves each figure to results/figs/ (called by run_all.R)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Script">scripts/word_count.R</td>
+<td class="gt_row gt_left" headers="What-it-does">Checks the prose word budget</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Script">scripts/check_prose.R</td>
+<td class="gt_row gt_left" headers="What-it-does">Finds numbers typed into prose by hand</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Script">R/</td>
+<td class="gt_row gt_left" headers="What-it-does">Parameters, engine, losses, game, experiments, diagnostics, formats and figures</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one script or folder and the job it does. Only the first script computes results; the pages read its saved output and never rerun a simulation. The two checking scripts look at the text rather than the model. The last row is the library of functions that the scripts and pages load.</p>
+<p><strong>What the table tells you.</strong> To change an assumption, edit the parameter file, run the first script, then render the site. The first script stops with an error if the findings stated in words on these pages no longer hold, which prevents the text from silently contradicting new numbers.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>No external data files are read. Inputs are the parameter file and a set of reference values produced by the Python prototype in <code>reference/</code>.</p>
+<div class="cell">
+<div id="tbl-checksums" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-checksums-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Input file fingerprints
+</figcaption>
+<div aria-describedby="tbl-checksums-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="yhncihtnwa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yhncihtnwa table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#yhncihtnwa thead, #yhncihtnwa tbody, #yhncihtnwa tfoot, #yhncihtnwa tr, #yhncihtnwa td, #yhncihtnwa th {
+  border-style: none;
+}
+
+#yhncihtnwa p {
+  margin: 0;
+  padding: 0;
+}
+
+#yhncihtnwa .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#yhncihtnwa .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#yhncihtnwa .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#yhncihtnwa .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#yhncihtnwa .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#yhncihtnwa .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#yhncihtnwa .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#yhncihtnwa .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#yhncihtnwa .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#yhncihtnwa .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#yhncihtnwa .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#yhncihtnwa .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#yhncihtnwa .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#yhncihtnwa .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#yhncihtnwa .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yhncihtnwa .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#yhncihtnwa .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#yhncihtnwa .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#yhncihtnwa .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yhncihtnwa .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#yhncihtnwa .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yhncihtnwa .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#yhncihtnwa .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yhncihtnwa .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#yhncihtnwa .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#yhncihtnwa .gt_left {
+  text-align: left;
+}
+
+#yhncihtnwa .gt_center {
+  text-align: center;
+}
+
+#yhncihtnwa .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#yhncihtnwa .gt_font_normal {
+  font-weight: normal;
+}
+
+#yhncihtnwa .gt_font_bold {
+  font-weight: bold;
+}
+
+#yhncihtnwa .gt_font_italic {
+  font-style: italic;
+}
+
+#yhncihtnwa .gt_super {
+  font-size: 65%;
+}
+
+#yhncihtnwa .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#yhncihtnwa .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#yhncihtnwa .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#yhncihtnwa .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#yhncihtnwa .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#yhncihtnwa .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#yhncihtnwa .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#yhncihtnwa .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#yhncihtnwa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="File" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">File</th>
+<th id="Size-(kB)" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Size (kB)</th>
+<th id="MD5" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">MD5</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">params.yml</td>
+<td class="gt_row gt_right" headers="Size-(kB)">15.5</td>
+<td class="gt_row gt_left" headers="MD5">1613f8ebad7f7da30db06781d762eb95</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">reference/reference_values.json</td>
+<td class="gt_row gt_right" headers="Size-(kB)">24.7</td>
+<td class="gt_row gt_left" headers="MD5">97689807be99134c0495f23c548c471e</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">reference/reference_prototype.py</td>
+<td class="gt_row gt_right" headers="Size-(kB)">21.1</td>
+<td class="gt_row gt_left" headers="MD5">5bbb3d7be2c301acc777c19f7363ff7f</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one input file with its size in kilobytes. The last column is a checksum, a short fingerprint computed from the exact contents of the file. Changing even one character produces a completely different fingerprint. The first file holds every assumption; the other two provide the independent comparison used in the checks.</p>
+<p><strong>What the table tells you.</strong> If your copies give the same fingerprints, you are starting from identical inputs. If a fingerprint differs, trace any difference in results to that file first. The reference files were supplied with the project and are not regenerated by the run script.</p>
+</section>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters and seeds</h2>
+<p>All assumptions live in <code>params.yml</code>, each with a source or a stated assumption. The seed is 20261204, reset at the start of every simulated scenario.</p>
+<div class="cell">
+<div id="tbl-params" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: All inputs with their sources
+</figcaption>
+<div aria-describedby="tbl-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="nqjpkwguhd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nqjpkwguhd table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#nqjpkwguhd thead, #nqjpkwguhd tbody, #nqjpkwguhd tfoot, #nqjpkwguhd tr, #nqjpkwguhd td, #nqjpkwguhd th {
+  border-style: none;
+}
+
+#nqjpkwguhd p {
+  margin: 0;
+  padding: 0;
+}
+
+#nqjpkwguhd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#nqjpkwguhd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#nqjpkwguhd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#nqjpkwguhd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#nqjpkwguhd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#nqjpkwguhd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#nqjpkwguhd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#nqjpkwguhd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#nqjpkwguhd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#nqjpkwguhd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#nqjpkwguhd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#nqjpkwguhd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#nqjpkwguhd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#nqjpkwguhd .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#nqjpkwguhd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nqjpkwguhd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#nqjpkwguhd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#nqjpkwguhd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#nqjpkwguhd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nqjpkwguhd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#nqjpkwguhd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nqjpkwguhd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#nqjpkwguhd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nqjpkwguhd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#nqjpkwguhd .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#nqjpkwguhd .gt_left {
+  text-align: left;
+}
+
+#nqjpkwguhd .gt_center {
+  text-align: center;
+}
+
+#nqjpkwguhd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#nqjpkwguhd .gt_font_normal {
+  font-weight: normal;
+}
+
+#nqjpkwguhd .gt_font_bold {
+  font-weight: bold;
+}
+
+#nqjpkwguhd .gt_font_italic {
+  font-style: italic;
+}
+
+#nqjpkwguhd .gt_super {
+  font-size: 65%;
+}
+
+#nqjpkwguhd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#nqjpkwguhd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#nqjpkwguhd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#nqjpkwguhd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#nqjpkwguhd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#nqjpkwguhd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#nqjpkwguhd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#nqjpkwguhd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#nqjpkwguhd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Group" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Group</th>
+<th id="Name" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Name</th>
+<th id="Value" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Value</th>
+<th id="Unit" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Unit</th>
+<th id="Source-or-assumption" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Source or assumption</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">seed</td>
+<td class="gt_row gt_left" headers="Value">20261204</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Fixed seed shared with the Python reference.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_main</td>
+<td class="gt_row gt_left" headers="Value">200000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Draws per cell for headline results.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_interventions</td>
+<td class="gt_row gt_left" headers="Value">100000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Draws per cell for intervention runs.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_sens</td>
+<td class="gt_row gt_left" headers="Value">50000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Draws per cell for robustness and tornado runs.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_frontier</td>
+<td class="gt_row gt_left" headers="Value">50000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Draws per cell for the tempo frontier.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_regime</td>
+<td class="gt_row gt_left" headers="Value">30000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Draws per cell for the regime map.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">annual_years</td>
+<td class="gt_row gt_left" headers="Value">200000</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Simulated years for the annual loss distribution.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">tail_quantiles</td>
+<td class="gt_row gt_left" headers="Value">0.95, 0.99</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Board tail metrics: one-in-twenty and one-in-a-hundred years.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">meta</td>
+<td class="gt_row gt_left" headers="Name">n_curve_points</td>
+<td class="gt_row gt_left" headers="Value">400</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Points kept per time-to-exfiltration curve for plotting.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">org</td>
+<td class="gt_row gt_left" headers="Name">name</td>
+<td class="gt_row gt_left" headers="Value">Meridian Ledger Systems (synthetic)</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Synthetic reference organization.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">org</td>
+<td class="gt_row gt_left" headers="Name">revenue_musd</td>
+<td class="gt_row gt_left" headers="Value">500</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Synthetic firm size.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">org</td>
+<td class="gt_row gt_left" headers="Name">attack_rate_per_year</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit">per year</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Intrusions reaching a foothold per year.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">org</td>
+<td class="gt_row gt_left" headers="Name">benign_alerts_per_year</td>
+<td class="gt_row gt_left" headers="Value">40</td>
+<td class="gt_row gt_left" headers="Unit">per year</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">High-severity benign alerts reaching a containment decision per year.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">name</td>
+<td class="gt_row gt_left" headers="Value">initial_access , breakout , privesc_discovery, staging , exfiltration , recovery_denial , encryption</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Seven-stage double-extortion kill chain.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">median_h</td>
+<td class="gt_row gt_left" headers="Value">0.5, 0.8, 6, 4, 2.5, 3, 2</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">www.crowdstrike.com</a> | <a href="https://www.securityweek.com/m-trends-2026-initial-access-handoff-shrinks-from-hours-to-22-seconds/">www.securityweek.com</a> | <a href="https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/reports/2024-unit42-incident-response-report.pdf">www.paloaltonetworks.com</a> | Human-operated baseline shape; the crew multiplier is applied on top.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">sigma</td>
+<td class="gt_row gt_left" headers="Value">0.6, 0.6, 0.7, 0.7, 0.6, 0.6, 0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Stage-level lognormal spread.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">p_action</td>
+<td class="gt_row gt_left" headers="Value">0.08, 0.2, 0.2, 0.12, 0.24, 0.3, 1</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Chance of detecting a stage from its key actions, fast tempo, coverage one.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">h_dwell</td>
+<td class="gt_row gt_left" headers="Value">0.006, 0.012, 0.012, 0.009, 0.012, 0.018, 0</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Detection hazard per hour while the attacker stays in a stage.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">stages</td>
+<td class="gt_row gt_left" headers="Name">ai_speed</td>
+<td class="gt_row gt_left" headers="Value">0.5, 0.35, 0.12, 0.15, 0.6, 0.25, 0.6</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a> | <a href="https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf">www.paloaltonetworks.com</a> | Scenario multipliers on stage time (below one is faster).</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">crew</td>
+<td class="gt_row gt_left" headers="Name">w_fast</td>
+<td class="gt_row gt_left" headers="Value">0.25</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a> | Share of smash-and-grab crews, fitted.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">crew</td>
+<td class="gt_row gt_left" headers="Name">mult_fast</td>
+<td class="gt_row gt_left" headers="Value">0.035</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a> | Fitted to time-to-exfiltration.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">crew</td>
+<td class="gt_row gt_left" headers="Name">mult_slow</td>
+<td class="gt_row gt_left" headers="Value">4.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a> | Fitted to time-to-exfiltration.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">crew</td>
+<td class="gt_row gt_left" headers="Name">sigma</td>
+<td class="gt_row gt_left" headers="Value">0.8</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a> | Fitted to time-to-exfiltration.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">quiet_time_mult</td>
+<td class="gt_row gt_left" headers="Value">3</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Slow/Quiet tempo stretches stage times.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">quiet_action_mult</td>
+<td class="gt_row gt_left" headers="Value">0.35</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Slow/Quiet tempo lowers action-based detection.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">ai_noise_mult</td>
+<td class="gt_row gt_left" headers="Value">1.25</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.anthropic.com/news/disrupting-AI-espionage">www.anthropic.com</a> | AI fast tempo is noisier per action; the size is an assumption.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">adapt_human</td>
+<td class="gt_row gt_left" headers="Value">0.1</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Chance the attacker survives a successful containment through residual access.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">adapt_ai</td>
+<td class="gt_row gt_left" headers="Value">0.3</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.theregister.com/security/2026/12/02/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/5314087">www.theregister.com</a> | Agentic tooling changes method after failures; the size is an assumption. Source not yet checked (site blocks automated readers).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">ransom_payment_musd</td>
+<td class="gt_row gt_left" headers="Value">2</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Realized payment if the victim pays.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">pay_rate_encrypt</td>
+<td class="gt_row gt_left" headers="Value">0.23</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://coveware.com/2025/10/insider-threats-loom-while-ransom-payment-rates-plummet/">coveware.com</a></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">pay_rate_data_only</td>
+<td class="gt_row gt_left" headers="Value">0.19</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://coveware.com/2025/10/insider-threats-loom-while-ransom-payment-rates-plummet/">coveware.com</a></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">op_cost_per_h_musd_human</td>
+<td class="gt_row gt_left" headers="Value">0.0005</td>
+<td class="gt_row gt_left" headers="Unit">$M per hour</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Attacker operating cost per hour, human crew.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">op_cost_per_h_musd_ai</td>
+<td class="gt_row gt_left" headers="Value">0.0001</td>
+<td class="gt_row gt_left" headers="Unit">$M per hour</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Attacker operating cost per hour, AI-assisted crew.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">attacker</td>
+<td class="gt_row gt_left" headers="Name">burn_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.05</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Attacker cost of being contained (lost access and tooling).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">coverage</td>
+<td class="gt_row gt_left" headers="Value">1</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Multiplier on detection probabilities and hazards.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">orient_median_h</td>
+<td class="gt_row gt_left" headers="Value">1</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Median triage time.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">orient_sigma</td>
+<td class="gt_row gt_left" headers="Value">0.8</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Spread of triage time.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">orient_repeat_mult</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Repeat cycles orient faster because the team already knows the incident.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">decide_hair_median_h</td>
+<td class="gt_row gt_left" headers="Value">0.25</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Median time to decide under hair-trigger.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">decide_confirm_median_h</td>
+<td class="gt_row gt_left" headers="Value">6</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/">www.securityweek.com</a> | Sign-off bottleneck; the duration is an assumption.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">decide_sigma</td>
+<td class="gt_row gt_left" headers="Value">0.9</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Spread of decision time.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">act_median_h</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Median time to isolate.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">act_sigma</td>
+<td class="gt_row gt_left" headers="Value">0.6</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Spread of isolation time.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">act_success</td>
+<td class="gt_row gt_left" headers="Value">0.85</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Chance a containment action works.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">redetect_median_h</td>
+<td class="gt_row gt_left" headers="Value">1</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Median time to re-detect after a failed containment.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">max_cycles</td>
+<td class="gt_row gt_left" headers="Value">3</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Containment attempts per incident.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">hair_dwell_mult</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Hair-trigger teams correlate low-severity signals less.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">fp_rate_hair</td>
+<td class="gt_row gt_left" headers="Value">0.25</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Chance a benign alert triggers containment, hair-trigger.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">defender</td>
+<td class="gt_row gt_left" headers="Name">fp_rate_confirm</td>
+<td class="gt_row gt_left" headers="Value">0.03</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Chance a benign alert triggers containment, confirm-first.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">exfil_median_musd</td>
+<td class="gt_row gt_left" headers="Value">9</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.ibm.com/downloads/documents/us-en/16dd90a741c46c2c">www.ibm.com</a> | <a href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">newsroom.ibm.com</a> | Set above published averages to reflect bank-client contractual exposure.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">exfil_sigma</td>
+<td class="gt_row gt_left" headers="Value">0.8</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Spread of data-theft loss.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">encrypt_median_musd</td>
+<td class="gt_row gt_left" headers="Value">10</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">About a week of degraded service, contract penalties and recovery.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">encrypt_sigma</td>
+<td class="gt_row gt_left" headers="Value">0.7</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Spread of encryption loss.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">response_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.25</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Incident response cost, charged on every incident.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">loss</td>
+<td class="gt_row gt_left" headers="Name">fp_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.15</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Cost of one false containment of production SaaS.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">observe_coverage.label</td>
+<td class="gt_row gt_left" headers="Value">Observe: wider detection coverage</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Label.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">observe_coverage.phase</td>
+<td class="gt_row gt_left" headers="Value">observe</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">OODA phase.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">observe_coverage.coverage</td>
+<td class="gt_row gt_left" headers="Value">1.3</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">observe_coverage.annual_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">1.2</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Annual cost.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">orient_ai_triage.label</td>
+<td class="gt_row gt_left" headers="Value">Orient: AI-assisted triage</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Label.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">orient_ai_triage.phase</td>
+<td class="gt_row gt_left" headers="Value">orient</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">OODA phase.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">orient_ai_triage.orient_median_h</td>
+<td class="gt_row gt_left" headers="Value">0.25</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">orient_ai_triage.fp_rate_hair_mult</td>
+<td class="gt_row gt_left" headers="Value">0.6</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Fewer false containments under hair-trigger.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">orient_ai_triage.annual_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.6</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Annual cost.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">decide_preauth.label</td>
+<td class="gt_row gt_left" headers="Value">Decide: pre-authorized containment</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Label.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">decide_preauth.phase</td>
+<td class="gt_row gt_left" headers="Value">decide</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">OODA phase.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">decide_preauth.decide_confirm_median_h</td>
+<td class="gt_row gt_left" headers="Value">1.5</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">decide_preauth.decide_hair_median_h</td>
+<td class="gt_row gt_left" headers="Value">0.1</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">decide_preauth.annual_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.1</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Annual cost.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">act_automation.label</td>
+<td class="gt_row gt_left" headers="Value">Act: automated isolation</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Label.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">act_automation.phase</td>
+<td class="gt_row gt_left" headers="Value">act</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">OODA phase.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">act_automation.act_median_h</td>
+<td class="gt_row gt_left" headers="Value">0.05</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">act_automation.act_success</td>
+<td class="gt_row gt_left" headers="Value">0.95</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One notch.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">act_automation.annual_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.4</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Annual cost.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">immutable_backups.label</td>
+<td class="gt_row gt_left" headers="Value">Outside the loop: immutable backups</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Label.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">immutable_backups.phase</td>
+<td class="gt_row gt_left" headers="Value">outside</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Comparator outside the OODA loop.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">immutable_backups.encrypt_median_mult</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Halves the typical encryption loss.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">interventions</td>
+<td class="gt_row gt_left" headers="Name">immutable_backups.annual_cost_musd</td>
+<td class="gt_row gt_left" headers="Value">0.5</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Annual cost.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">frontier</td>
+<td class="gt_row gt_left" headers="Name">speed_mults</td>
+<td class="gt_row gt_left" headers="Value">1, 0.7, 0.5, 0.3, 0.2, 0.1, 0.05</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Uniform multipliers on human stage times.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">regime</td>
+<td class="gt_row gt_left" headers="Name">speed_mults</td>
+<td class="gt_row gt_left" headers="Value">1, 0.5, 0.3, 0.2, 0.1</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Uniform multipliers on human stage times.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">regime</td>
+<td class="gt_row gt_left" headers="Name">fp_costs_musd</td>
+<td class="gt_row gt_left" headers="Value">0.05, 0.1, 0.15, 0.2, 0.3</td>
+<td class="gt_row gt_left" headers="Unit">$M</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">False-containment cost grid.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">sensitivity</td>
+<td class="gt_row gt_left" headers="Name">sensitivity</td>
+<td class="gt_row gt_left" headers="Value">12 entries (see params.yml)</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">One-at-a-time low and high values.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">illustration</td>
+<td class="gt_row gt_left" headers="Name">profile</td>
+<td class="gt_row gt_left" headers="Value">human</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Incident shown on the race timeline.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">illustration</td>
+<td class="gt_row gt_left" headers="Name">tempo</td>
+<td class="gt_row gt_left" headers="Value">fast</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Incident shown on the race timeline.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">illustration</td>
+<td class="gt_row gt_left" headers="Name">posture</td>
+<td class="gt_row gt_left" headers="Value">confirm</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Incident shown on the race timeline.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">illustration</td>
+<td class="gt_row gt_left" headers="Name">outcome</td>
+<td class="gt_row gt_left" headers="Value">partial</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Show a narrow race: contained after theft but before encryption.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">calibration_checkpoints</td>
+<td class="gt_row gt_left" headers="Name">hours</td>
+<td class="gt_row gt_left" headers="Value">1, 5, 48</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">calibration_checkpoints</td>
+<td class="gt_row gt_left" headers="Name">shares</td>
+<td class="gt_row gt_left" headers="Value">0.19, 0.25, 0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025">www.paloaltonetworks.com</a></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d1_median_h_band</td>
+<td class="gt_row gt_left" headers="Value">40.8, 55.2</td>
+<td class="gt_row gt_left" headers="Unit">hours</td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14 pass band.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d2_share_5h_band</td>
+<td class="gt_row gt_left" headers="Value">0.22, 0.28</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14 pass band.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d3_share_1h_band</td>
+<td class="gt_row gt_left" headers="Value">0.16, 0.22</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14 pass band.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d4_tol</td>
+<td class="gt_row gt_left" headers="Value">0.000000000001</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d5_slack</td>
+<td class="gt_row gt_left" headers="Value">0.005</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Monte Carlo slack, plan section 8.14.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d7_tol</td>
+<td class="gt_row gt_left" headers="Value">0.000000001</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">d8_max_rel_se</td>
+<td class="gt_row gt_left" headers="Value">0.01</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 8.14.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">diagnostics</td>
+<td class="gt_row gt_left" headers="Name">textbook_games</td>
+<td class="gt_row gt_left" headers="Value">3 entries (see params.yml)</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Textbook payoff matrices used to test the solver (rows then columns, filled row by row).</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">cell_prob_abs</td>
+<td class="gt_row gt_left" headers="Value">0.015</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">loss_rel</td>
+<td class="gt_row gt_left" headers="Value">0.04</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">attacker_rel</td>
+<td class="gt_row gt_left" headers="Value">0.06</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">p95_rel</td>
+<td class="gt_row gt_left" headers="Value">0.08</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">p99_rel</td>
+<td class="gt_row gt_left" headers="Value">0.12</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">mixed_p_abs</td>
+<td class="gt_row gt_left" headers="Value">0.06</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">mixed_q_abs</td>
+<td class="gt_row gt_left" headers="Value">0.12</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">intervention_rel</td>
+<td class="gt_row gt_left" headers="Value">0.15</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">intervention_abs</td>
+<td class="gt_row gt_left" headers="Value">0.1</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">crossover_band</td>
+<td class="gt_row gt_left" headers="Value">0.3, 0.5</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">regime_abs</td>
+<td class="gt_row gt_left" headers="Value">0.08</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">min_human_confirm</td>
+<td class="gt_row gt_left" headers="Value">23</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">min_decide_top</td>
+<td class="gt_row gt_left" headers="Value">19</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">ratio_band</td>
+<td class="gt_row gt_left" headers="Value">1.3, 1.65</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Plan section 13.3.</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">tolerances</td>
+<td class="gt_row gt_left" headers="Name">known_exceptions</td>
+<td class="gt_row gt_left" headers="Value">1 entries (see params.yml)</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption">Owner-approved reference mismatches. See QA_NOTES.md.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">evidence</td>
+<td class="gt_row gt_left" headers="Name">speed_metrics</td>
+<td class="gt_row gt_left" headers="Value">3 entries (see params.yml)</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf">www.paloaltonetworks.com</a> | <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-releases-2025-global-threat-report/">www.crowdstrike.com</a> | <a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">www.crowdstrike.com</a> | <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">cloud.google.com</a></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Group">evidence</td>
+<td class="gt_row gt_left" headers="Name">ai_simulation_s</td>
+<td class="gt_row gt_left" headers="Value">1500</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/unit42/Unit42-Global-Incident-Response-Report.pdf">www.paloaltonetworks.com</a> | Unit 42 simulated AI-assisted time to exfiltration.</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Group">evidence</td>
+<td class="gt_row gt_left" headers="Name">dwell_days</td>
+<td class="gt_row gt_left" headers="Value">14</td>
+<td class="gt_row gt_left" headers="Unit"></td>
+<td class="gt_row gt_left" headers="Source-or-assumption"><a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">cloud.google.com</a> | Global median dwell time.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one input: its group, name, value and unit, then where it came from. A link means the value is taken from, fitted to or anchored on a published source. Plain text means it is an assumption made for this study. A link beside a note does not mean the source states that exact number.</p>
+<p><strong>What the table tells you.</strong> Most defender settings, costs and attack frequency are assumptions, and these are what your own records should replace. The linked article behind the AI persistence setting could not be checked automatically, because the site blocks automated readers, so treat that link as unverified until someone has read it.</p>
+<p>The settings used for the saved results:</p>
+<div class="cell">
+<div id="tbl-manifest" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manifest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Record of the saved run
+</figcaption>
+<div aria-describedby="tbl-manifest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="zztefpyfdb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zztefpyfdb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#zztefpyfdb thead, #zztefpyfdb tbody, #zztefpyfdb tfoot, #zztefpyfdb tr, #zztefpyfdb td, #zztefpyfdb th {
+  border-style: none;
+}
+
+#zztefpyfdb p {
+  margin: 0;
+  padding: 0;
+}
+
+#zztefpyfdb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#zztefpyfdb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#zztefpyfdb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#zztefpyfdb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#zztefpyfdb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#zztefpyfdb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#zztefpyfdb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#zztefpyfdb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#zztefpyfdb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#zztefpyfdb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#zztefpyfdb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#zztefpyfdb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#zztefpyfdb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#zztefpyfdb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#zztefpyfdb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zztefpyfdb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#zztefpyfdb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#zztefpyfdb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#zztefpyfdb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zztefpyfdb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#zztefpyfdb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zztefpyfdb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#zztefpyfdb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zztefpyfdb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#zztefpyfdb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#zztefpyfdb .gt_left {
+  text-align: left;
+}
+
+#zztefpyfdb .gt_center {
+  text-align: center;
+}
+
+#zztefpyfdb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#zztefpyfdb .gt_font_normal {
+  font-weight: normal;
+}
+
+#zztefpyfdb .gt_font_bold {
+  font-weight: bold;
+}
+
+#zztefpyfdb .gt_font_italic {
+  font-style: italic;
+}
+
+#zztefpyfdb .gt_super {
+  font-size: 65%;
+}
+
+#zztefpyfdb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#zztefpyfdb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#zztefpyfdb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#zztefpyfdb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#zztefpyfdb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#zztefpyfdb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#zztefpyfdb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#zztefpyfdb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#zztefpyfdb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Item" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Item</th>
+<th id="Value" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Run date</td>
+<td class="gt_row gt_left" headers="Value">2026-12-15</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Run time (minutes)</td>
+<td class="gt_row gt_left" headers="Value">0.78</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Draws per headline cell</td>
+<td class="gt_row gt_left" headers="Value">200,000</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Simulated years</td>
+<td class="gt_row gt_left" headers="Value">200,000</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Parameter file fingerprint (SHA-256)</td>
+<td class="gt_row gt_left" headers="Value">cee996fa787c07f8d3c944a5d52d13a362bf0e9e13ac58b11cdfd42c1707c384</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row records one fact about the run that produced the saved results: when it ran, how long it took, how many random incidents and years were simulated, and a fingerprint of the parameter file in use at the time. The same record is stored as <code>results/manifest.json</code>.</p>
+<p><strong>What the table tells you.</strong> If the fingerprint here differs from the one you compute for the current parameter file, the results are stale and the run script should be run again before anything is quoted. More draws would reduce random noise but would not reduce uncertainty about the assumptions themselves.</p>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<div class="cell">
+<div id="tbl-tests" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Automated test results
+</figcaption>
+<div aria-describedby="tbl-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="lberssqibu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lberssqibu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lberssqibu thead, #lberssqibu tbody, #lberssqibu tfoot, #lberssqibu tr, #lberssqibu td, #lberssqibu th {
+  border-style: none;
+}
+
+#lberssqibu p {
+  margin: 0;
+  padding: 0;
+}
+
+#lberssqibu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lberssqibu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lberssqibu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lberssqibu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lberssqibu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lberssqibu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lberssqibu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lberssqibu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lberssqibu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lberssqibu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lberssqibu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lberssqibu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lberssqibu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lberssqibu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lberssqibu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lberssqibu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lberssqibu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lberssqibu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lberssqibu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lberssqibu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lberssqibu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lberssqibu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lberssqibu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lberssqibu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lberssqibu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lberssqibu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lberssqibu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lberssqibu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lberssqibu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lberssqibu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lberssqibu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lberssqibu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lberssqibu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lberssqibu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lberssqibu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lberssqibu .gt_left {
+  text-align: left;
+}
+
+#lberssqibu .gt_center {
+  text-align: center;
+}
+
+#lberssqibu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lberssqibu .gt_font_normal {
+  font-weight: normal;
+}
+
+#lberssqibu .gt_font_bold {
+  font-weight: bold;
+}
+
+#lberssqibu .gt_font_italic {
+  font-style: italic;
+}
+
+#lberssqibu .gt_super {
+  font-size: 65%;
+}
+
+#lberssqibu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lberssqibu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lberssqibu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lberssqibu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lberssqibu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lberssqibu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lberssqibu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lberssqibu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lberssqibu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Test-file" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Test file</th>
+<th id="Tests" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Tests</th>
+<th id="Expectations" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Expectations</th>
+<th id="Failed" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Failed</th>
+<th id="Errors" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Errors</th>
+<th id="Skipped" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Skipped</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-engine.R</td>
+<td class="gt_row gt_right" headers="Tests">5</td>
+<td class="gt_row gt_right" headers="Expectations">6</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Test-file">test-game.R</td>
+<td class="gt_row gt_right" headers="Tests">3</td>
+<td class="gt_row gt_right" headers="Expectations">11</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-losses.R</td>
+<td class="gt_row gt_right" headers="Tests">2</td>
+<td class="gt_row gt_right" headers="Expectations">7</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Test-file">test-params.R</td>
+<td class="gt_row gt_right" headers="Tests">3</td>
+<td class="gt_row gt_right" headers="Expectations">11</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-reference.R</td>
+<td class="gt_row gt_right" headers="Tests">1</td>
+<td class="gt_row gt_right" headers="Expectations">1</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one file of automated tests. Tests counts the test blocks, and expectations counts the individual checks inside them. The last three columns count checks that failed, stopped with an error or were skipped. The table comes from running the tests while this page was built.</p>
+<p><strong>What the table tells you.</strong> Across 14 tests, 0 checks failed, 0 tests raised an error and 0 were skipped. The comparison with the Python reference allows the one documented exception. Passing tests show the code does what it says, not that the model is right.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Known limitations</h2>
+<section id="repro-limits" class="level3">
+<h3 class="anchored" data-anchor-id="repro-limits">Limits of reproducibility</h3>
+<ul>
+<li>Exact equality is expected only on the same platform and package versions.</li>
+<li>The Python reference uses a different random number generator, so the two versions agree within tolerances, not exactly.</li>
+<li>Source links can move or be withdrawn.</li>
+</ul>
+</section>
+<section id="sec-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-limitations">Model limitations</h3>
+<p>The numbered limitations are on the <a href="./robustness.html#limitations-list">robustness page</a>.</p>
+</section>
+</section>
+<section id="licenses" class="level2">
+<h2 class="anchored" data-anchor-id="licenses">Licenses</h2>
+<p>The code on this site is released under the <a href="./license.html">MIT License</a>. Published figures are quoted from the linked reports, which remain under their publishers’ terms; no report files or datasets are redistributed. R packages keep their own licenses.</p>
+</section>
+<section id="what-this-means-for-the-board" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means-for-the-board">What this means for the board</h2>
+<ul>
+<li>The results can be rebuilt and challenged by anyone with the repository.</li>
+<li>Changing an assumption takes one edit and one run.</li>
+</ul>
+</section>
+<section id="session-info" class="level2">
+<h2 class="anchored" data-anchor-id="session-info">Session information</h2>
+<p>The site was built with R and Quarto. The analysis loads <code>dplyr</code> and <code>ggplot2</code>, and also calls <code>yaml</code>, <code>purrr</code>, <code>tibble</code>, <code>tidyr</code>, <code>gt</code>, <code>scales</code>, <code>jsonlite</code>, <code>digest</code>, <code>testthat</code> and <code>sessioninfo</code>. Package versions are pinned in <code>renv.lock</code>; run <code>renv::restore()</code> to install them.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Full R session information
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; ─ Session info ───────────────────────────────────────────────────────────────
+#&gt;  setting  value
+#&gt;  version  R version 4.5.2 (2025-10-31)
+#&gt;  os       macOS Tahoe 26.6.2
+#&gt;  system   aarch64, darwin20
+#&gt;  ui       X11
+#&gt;  language (EN)
+#&gt;  collate  en_US.UTF-8
+#&gt;  ctype    en_US.UTF-8
+#&gt;  tz       America/New_York
+#&gt;  date     2026-12-15
+#&gt;  pandoc   3.6.3 @ /Applications/quarto/bin/tools/ (via rmarkdown)
+#&gt;  quarto   1.8.26 @ /usr/local/bin/quarto
+#&gt; 
+#&gt; ─ Packages ───────────────────────────────────────────────────────────────────
+#&gt;  ! package      * version date (UTC) lib source
+#&gt;  P base64enc      0.1-6   2026-02-02 [?] CRAN (R 4.5.2)
+#&gt;  P brio           1.1.5   2024-04-24 [?] CRAN (R 4.5.0)
+#&gt;  P cli            3.6.6   2026-04-09 [?] CRAN (R 4.5.2)
+#&gt;  P desc           1.4.3   2023-12-10 [?] CRAN (R 4.5.0)
+#&gt;  P digest         0.6.39  2025-11-19 [?] CRAN (R 4.5.2)
+#&gt;  P dplyr        * 1.2.1   2026-04-03 [?] CRAN (R 4.5.2)
+#&gt;  P evaluate       1.0.5   2025-08-27 [?] CRAN (R 4.5.0)
+#&gt;  P farver         2.1.2   2024-05-13 [?] CRAN (R 4.5.0)
+#&gt;  P fastmap        1.2.0   2024-05-15 [?] CRAN (R 4.5.0)
+#&gt;  P fs             2.1.0   2026-04-18 [?] CRAN (R 4.5.2)
+#&gt;  P generics       0.1.4   2025-05-09 [?] CRAN (R 4.5.0)
+#&gt;  P ggplot2      * 4.0.5   2026-12-03 [?] CRAN (R 4.5.2)
+#&gt;  P glue           1.8.1   2026-04-17 [?] CRAN (R 4.5.2)
+#&gt;  P gt             1.4.0   2026-10-15 [?] CRAN (R 4.5.2)
+#&gt;  P gtable         0.3.6   2024-10-25 [?] CRAN (R 4.5.0)
+#&gt;  P htmltools      0.5.9   2025-12-04 [?] CRAN (R 4.5.2)
+#&gt;  P htmlwidgets    1.6.4   2023-12-06 [?] CRAN (R 4.5.0)
+#&gt;  P jsonlite       2.0.0   2025-03-27 [?] CRAN (R 4.5.0)
+#&gt;  P knitr          1.52    2026-09-06 [?] RSPM
+#&gt;  P lifecycle      1.0.5   2026-01-08 [?] CRAN (R 4.5.2)
+#&gt;  P litedown       1.0     2026-11-02 [?] CRAN (R 4.5.2)
+#&gt;  P magrittr       2.0.5   2026-04-04 [?] CRAN (R 4.5.2)
+#&gt;  P markdown       2.1     2026-10-27 [?] CRAN (R 4.5.2)
+#&gt;  P otel           0.3.0   2026-11-07 [?] CRAN (R 4.5.2)
+#&gt;  P pillar         1.11.1  2025-09-17 [?] CRAN (R 4.5.0)
+#&gt;  P pkgconfig      2.0.3   2019-09-22 [?] CRAN (R 4.5.0)
+#&gt;  P pkgload        1.5.3   2026-06-15 [?] CRAN (R 4.5.2)
+#&gt;  P purrr          1.3.0   2026-12-15 [?] CRAN (R 4.5.2)
+#&gt;  P R6             2.6.1   2025-02-15 [?] CRAN (R 4.5.0)
+#&gt;  P RColorBrewer   1.1-3   2022-04-03 [?] CRAN (R 4.5.0)
+#&gt;    renv           1.3.1   2026-10-06 [1] CRAN (R 4.5.2)
+#&gt;  P rlang          1.3.0   2026-07-05 [?] CRAN (R 4.5.2)
+#&gt;  P rmarkdown      2.32    2026-09-01 [?] RSPM
+#&gt;  P rprojroot      2.1.2   2026-12-15 [?] CRAN (R 4.5.2)
+#&gt;  P S7             1.0.1   2026-12-04 [?] CRAN (R 4.5.2)
+#&gt;  P sass           0.5.0   2026-11-20 [?] CRAN (R 4.5.2)
+#&gt;  P scales         1.4.0   2025-04-24 [?] CRAN (R 4.5.0)
+#&gt;  P sessioninfo    1.2.4   2026-06-04 [?] CRAN (R 4.5.2)
+#&gt;  P testthat     * 3.3.2   2026-01-11 [?] CRAN (R 4.5.2)
+#&gt;  P tibble         3.3.1   2026-01-11 [?] CRAN (R 4.5.2)
+#&gt;  P tidyselect     1.2.1   2024-03-11 [?] CRAN (R 4.5.0)
+#&gt;  P vctrs          0.7.4   2026-12-10 [?] CRAN (R 4.5.2)
+#&gt;  P waldo          0.6.2   2025-07-11 [?] CRAN (R 4.5.0)
+#&gt;  P withr          3.0.3   2026-06-19 [?] CRAN (R 4.5.2)
+#&gt;  P xfun           0.63    2026-11-30 [?] CRAN (R 4.5.2)
+#&gt;  P xml2           1.6.0   2026-06-22 [?] CRAN (R 4.5.2)
+#&gt;  P yaml           2.3.12  2025-12-10 [?] CRAN (R 4.5.2)
+#&gt; 
+#&gt;  [1] /Users/patricklefler/Claude/r/inside-the-ooda-loop/renv/library/macos/R-4.5/aarch64-apple-darwin20
+#&gt;  [2] /Users/patricklefler/Library/Caches/org.R-project.R/R/renv/sandbox/macos/R-4.5/aarch64-apple-darwin20/4cd76b74
+#&gt; 
+#&gt;  * ── Packages attached to the search path.
+#&gt;  P ── Loaded and on-disk path mismatch.
+#&gt; 
+#&gt; ──────────────────────────────────────────────────────────────────────────────</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./robustness.html" class="pagination-link" aria-label="Robustness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Robustness</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Reproducibility"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: how to rerun the analysis and where it can mislead"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/repro_env.R"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>One script regenerates every result from one parameter file and a fixed random seed.</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Every number on this site is computed from <span class="in">`params.yml`</span> by a seeded simulation. Nothing is downloaded during a render, so the same code and package versions give the same results.</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick start {#quick-start}</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>The code is in the GitHub repository <span class="co">[</span><span class="ot">seeking-eureka/inside-the-ooda-loop</span><span class="co">](https://github.com/seeking-eureka/inside-the-ooda-loop)</span>. To rebuild from a clean copy:</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="in">``` bash</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/inside-the-ooda-loop</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> inside-the-ooda-loop</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>The rendered site is written to <span class="in">`docs/`</span>.</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environment {#environment}</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-env</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Software used to build this page"</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">repro_env_table</span>(<span class="at">packages =</span> <span class="fu">c</span>(<span class="st">"dplyr"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gt"</span>, <span class="st">"yaml"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one piece of software used to build this page, with its version. The packages row says whether the R packages on the building machine match the versions recorded in the lock file, <span class="in">`renv.lock`</span>. The other rows give the R version, the operating system, the site generator and the main packages the results depend on.</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** If your versions match and the packages are in sync, rebuilding should give the same numbers. Different versions or a different kind of computer can change the last digits of simulated values. A result that sits on a boundary, such as the one noted on the robustness page, is the kind most likely to move.</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pipeline {#pipeline}</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-pipeline</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Scripts and what they do"</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Script, <span class="sc">~</span><span class="st">`</span><span class="at">What it does</span><span class="st">`</span>,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scripts/run_all.R"</span>, <span class="st">"Runs every simulation and writes results/"</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scripts/save_figures.R"</span>, <span class="st">"Saves each figure to results/figs/ (called by run_all.R)"</span>,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scripts/word_count.R"</span>, <span class="st">"Checks the prose word budget"</span>,</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  <span class="st">"scripts/check_prose.R"</span>, <span class="st">"Finds numbers typed into prose by hand"</span>,</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  <span class="st">"R/"</span>, <span class="st">"Parameters, engine, losses, game, experiments, diagnostics, formats and figures"</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one script or folder and the job it does. Only the first script computes results; the pages read its saved output and never rerun a simulation. The two checking scripts look at the text rather than the model. The last row is the library of functions that the scripts and pages load.</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** To change an assumption, edit the parameter file, run the first script, then render the site. The first script stops with an error if the findings stated in words on these pages no longer hold, which prevents the text from silently contradicting new numbers.</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data {#data}</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>No external data files are read. Inputs are the parameter file and a set of reference values produced by the Python prototype in <span class="in">`reference/`</span>.</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-checksums</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Input file fingerprints"</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"params.yml"</span>, <span class="st">"reference/reference_values.json"</span>, <span class="st">"reference/reference_prototype.py"</span>)</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">File =</span> files, <span class="st">`</span><span class="at">Size (kB)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">file.size</span>(files) <span class="sc">/</span> <span class="dv">1000</span>, <span class="dv">1</span>), <span class="at">MD5 =</span> <span class="fu">unname</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(files))) <span class="sc">|&gt;</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one input file with its size in kilobytes. The last column is a checksum, a short fingerprint computed from the exact contents of the file. Changing even one character produces a completely different fingerprint. The first file holds every assumption; the other two provide the independent comparison used in the checks.</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** If your copies give the same fingerprints, you are starting from identical inputs. If a fingerprint differs, trace any difference in results to that file first. The reference files were supplied with the project and are not regenerated by the run script.</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameters and seeds {#parameters}</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>All assumptions live in <span class="in">`params.yml`</span>, each with a source or a stated assumption. The seed is <span class="in">`r P$meta$seed`</span>, reset at the start of every simulated scenario.</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-params</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "All inputs with their sources"</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="fu">param_table</span>(P) <span class="sc">|&gt;</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">source_or_assumption =</span> <span class="fu">md_links</span>(source_or_assumption)) <span class="sc">|&gt;</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="at">Group =</span> group, <span class="at">Name =</span> name, <span class="at">Value =</span> value, <span class="at">Unit =</span> unit, <span class="st">`</span><span class="at">Source or assumption</span><span class="st">`</span> <span class="ot">=</span> source_or_assumption) <span class="sc">|&gt;</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">fmt_markdown</span>(<span class="at">columns =</span> <span class="st">"Source or assumption"</span>)</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one input: its group, name, value and unit, then where it came from. A link means the value is taken from, fitted to or anchored on a published source. Plain text means it is an assumption made for this study. A link beside a note does not mean the source states that exact number.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Most defender settings, costs and attack frequency are assumptions, and these are what your own records should replace. The linked article behind the AI persistence setting could not be checked automatically, because the site blocks automated readers, so treat that link as unverified until someone has read it.</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>The settings used for the saved results:</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-manifest</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Record of the saved run"</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> res<span class="sc">$</span>manifest</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>  <span class="at">Item =</span> <span class="fu">c</span>(<span class="st">"Run date"</span>, <span class="st">"Run time (minutes)"</span>, <span class="st">"Draws per headline cell"</span>, <span class="st">"Simulated years"</span>, <span class="st">"Parameter file fingerprint (SHA-256)"</span>),</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>  <span class="at">Value =</span> <span class="fu">c</span>(m<span class="sc">$</span>run_date, <span class="fu">format</span>(m<span class="sc">$</span>run_minutes), <span class="fu">format</span>(m<span class="sc">$</span>n_main, <span class="at">big.mark =</span> <span class="st">","</span>), <span class="fu">format</span>(m<span class="sc">$</span>annual_years, <span class="at">big.mark =</span> <span class="st">","</span>), m<span class="sc">$</span>params_sha256)</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row records one fact about the run that produced the saved results: when it ran, how long it took, how many random incidents and years were simulated, and a fingerprint of the parameter file in use at the time. The same record is stored as <span class="in">`results/manifest.json`</span>.</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** If the fingerprint here differs from the one you compute for the current parameter file, the results are stale and the run script should be run again before anything is quoted. More draws would reduce random noise but would not reduce uncertainty about the assumptions themselves.</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tests {#tests}</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tests</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Automated test results"</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>test_res <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(testthat<span class="sc">::</span><span class="fu">test_dir</span>(<span class="st">"tests/testthat"</span>, <span class="at">reporter =</span> <span class="st">"silent"</span>, <span class="at">stop_on_failure =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>test_res <span class="sc">|&gt;</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">Tests =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(), <span class="at">Expectations =</span> <span class="fu">sum</span>(nb), <span class="at">Failed =</span> <span class="fu">sum</span>(failed),</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>                   <span class="at">Errors =</span> <span class="fu">sum</span>(error), <span class="at">Skipped =</span> <span class="fu">sum</span>(skipped), <span class="at">.by =</span> file) <span class="sc">|&gt;</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">Test file</span><span class="st">`</span> <span class="ot">=</span> file) <span class="sc">|&gt;</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one file of automated tests. Tests counts the test blocks, and expectations counts the individual checks inside them. The last three columns count checks that failed, stopped with an error or were skipped. The table comes from running the tests while this page was built.</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Across <span class="in">`r nrow(test_res)`</span> tests, <span class="in">`r sum(test_res$failed)`</span> checks failed, <span class="in">`r sum(test_res$error)`</span> tests raised an error and <span class="in">`r sum(test_res$skipped)`</span> were skipped. The comparison with the Python reference allows the one documented exception. Passing tests show the code does what it says, not that the model is right.</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known limitations {#limitations}</span></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limits of reproducibility {#repro-limits}</span></span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Exact equality is expected only on the same platform and package versions.</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Python reference uses a different random number generator, so the two versions agree within tolerances, not exactly.</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Source links can move or be withdrawn.</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model limitations {#sec-limitations}</span></span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>The numbered limitations are on the <span class="co">[</span><span class="ot">robustness page</span><span class="co">](robustness.qmd#limitations-list)</span>.</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="fu">## Licenses {#licenses}</span></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>The code on this site is released under the <span class="co">[</span><span class="ot">MIT License</span><span class="co">](license.qmd)</span>. Published figures are quoted from the linked reports, which remain under their publishers' terms; no report files or datasets are redistributed. R packages keep their own licenses.</span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The results can be rebuilt and challenged by anyone with the repository.</span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Changing an assumption takes one edit and one run.</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a><span class="fu">## Session information {#session-info}</span></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>The site was built with R and Quarto. The analysis loads <span class="in">`dplyr`</span> and <span class="in">`ggplot2`</span>, and also calls <span class="in">`yaml`</span>, <span class="in">`purrr`</span>, <span class="in">`tibble`</span>, <span class="in">`tidyr`</span>, <span class="in">`gt`</span>, <span class="in">`scales`</span>, <span class="in">`jsonlite`</span>, <span class="in">`digest`</span>, <span class="in">`testthat`</span> and <span class="in">`sessioninfo`</span>. Package versions are pinned in <span class="in">`renv.lock`</span>; run <span class="in">`renv::restore()`</span> to install them.</span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full R session information</span></span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: session-information</span></span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Patrick Lefler ⦁ <a href="./license.html">MIT License</a> ⦁ Built with R &amp; Quarto<br>Seeking Eureka · synthetic study · not investment or security advice</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

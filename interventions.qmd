@@ -1,0 +1,70 @@
+---
+title: "Which part of the loop to fix"
+subtitle: "Inside the OODA Loop: one improvement at a time"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+Inside the loop, fix the decision first against an AI-assisted crew; outside it, immutable backups do more than any single loop change.
+:::
+
+## The test
+
+Each lever is improved by one step, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. Backups that an intruder cannot alter are included as a comparator outside the loop.
+
+```{r}
+#| label: fig-interventions
+#| fig-alt: "Paired horizontal bars of annual loss avoided by each improvement for both crews. Pre-authorized containment is largest inside the loop for the AI-assisted crew, and immutable backups are largest overall."
+plot_interventions(res)
+```
+
+**How to read the plot.** Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender's loop. The bottom row, immutable backups, sits outside the loop and is shown for comparison. Each improvement is tested alone, so the bars should not be added up.
+
+**What the plot tells you.** Against the AI-assisted crew, pre-authorized containment leads the loop changes at `r fmt_musd(n$decide_a)`, ahead of wider detection at `r fmt_musd(n$observe_a)`. Against the human crew the two are close, with detection slightly ahead. As the attacker speeds up, the decision step matters more. Backups beat every loop change for both crews.
+
+## Cost and break-even
+
+The annual costs are assumptions, so the table reports break-even cost: the most a lever could cost each year and still pay for itself.
+
+```{r}
+#| label: tbl-interventions
+#| tbl-cap: "Loss avoided and break-even cost by improvement"
+res$interventions |>
+  dplyr::transmute(
+    Crew = PROFILE_LABELS[profile], Improvement = label,
+    `Loss avoided per year` = fmt_musd(reduction), `Assumed cost per year` = fmt_musd(assumed_cost),
+    `Break-even cost per year` = fmt_musd(break_even), `Resulting equilibrium` = new_eq
+  ) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Break-even cost is the highest yearly price at which it still pays. The last column shows what both sides settle on afterward, including any mix.
+
+**What the table tells you.** Where break-even cost exceeds your real price, the lever pays on these assumptions; where it falls short, it does not. Pre-authorized containment against the AI-assisted crew also ends the posture dilemma: confirm-first becomes fast enough to be the settled choice. Replace the assumed costs with quotes before comparing value for money.
+
+## Reading the decision result
+
+Pre-authority does not mean removing judgment. It means deciding before the incident which systems may be isolated, on what evidence, by whom, and how to reverse a mistake. That removes the wait for an executive while keeping the check that the alert is real.
+
+The result is sturdy but not universal. It ranked first among loop changes in `r n$n_decide` of `r n$n_runs` [sensitivity tests](robustness.qmd). In the others, wider detection ranked first: when confirmation is already quick, or when the attacker's behavior shifts in ways that change what can be seen.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+For lever $k$, the reduction is $\Delta_k = L^{*} - L^{*}_k$, where $L^{*}$ is the defender's annual loss at the worst equilibrium for the defender before the change and $L^{*}_k$ after it. Break-even annual cost equals $\Delta_k$.
+:::
+
+## What this means for the board
+
+- Approve pre-authorized containment for defined systems, with a reversal plan.
+- Fund immutable backups and test restoring from them.
+- Keep investing in detection; it matters for both kinds of crew.
+- Ask for real costs before ranking by value for money.

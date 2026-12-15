@@ -1,0 +1,91 @@
+---
+title: "What holds and what does not"
+subtitle: "Inside the OODA Loop: robustness, diagnostics and limits"
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/00_setup.R")
+P <- load_params()
+res <- load_results()
+n <- headline_numbers(res, P)
+```
+
+::: {.callout-important icon="false"}
+## Bottom line
+The direction of the main findings survives changes to single assumptions; the exact posture mix and dollar amounts do not.
+:::
+
+## Size of the loss
+
+```{r}
+#| label: fig-tornado
+#| fig-alt: "Tornado chart of expected annual loss for low and high values of each input. Attack rate and the two loss sizes move the result far more than the others."
+plot_tornado(res)
+```
+
+**How to read the plot.** Each row is one input that was set low, then high, with everything else unchanged. The bars start at the baseline, the dashed line, and end at the new expected annual loss against the AI-assisted crew. Inputs are sorted by how far the result swings, so the ones that matter most for the dollar figure are at the top.
+
+**What the plot tells you.** How often attacks happen and how much data theft and encryption cost dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.
+
+## Do the claims survive?
+
+```{r}
+#| label: tbl-claims
+#| tbl-cap: "Which claims survive each one-at-a-time change"
+tick <- function(x) ifelse(x, "✓", "✗")
+res$robustness |>
+  dplyr::transmute(
+    Input = param, Setting = side,
+    `Human crew: confirm-first` = tick(human_confirm),
+    `AI crew costs more` = tick(ai_human_ratio > 1),
+    `AI crew: a mix appears` = tick(ai_max_p_hair > 0),
+    `Decide leads in-loop fixes` = tick(top_in_loop_ai == "decide_preauth")
+  ) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The four claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and pre-authority as the top loop fix.
+
+**What the table tells you.** The first two claims hold in every row; the AI-to-human loss ratio stays between `r sprintf("%.2f", n$ratio[1])` and `r sprintf("%.2f", n$ratio[2])`. The mix often disappears, so the dilemma is real in the baseline but sensitive. Pre-authority leads in `r n$n_decide` of `r n$n_runs` runs. Only one input moves at a time, so combined changes are untested.
+
+## Diagnostics
+
+```{r}
+#| label: tbl-diagnostics
+#| tbl-cap: "Automated model checks"
+res$diagnostics |>
+  dplyr::transmute(ID = id, Check = description, Result = value, `Pass rule` = rule, Passed = ifelse(pass, "✓", "✗")) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, repeatability and agreement with an independent Python version of the model.
+
+**What the table tells you.** `r sum(res$diagnostics$pass)` of `r nrow(res$diagnostics)` checks pass, the last one with a documented exception described below. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.
+
+### The one disagreement
+
+In the [game page's](game.qmd) grid of speeds and costs, one square differs between the two versions of the model: this one finds a mixed equilibrium and the Python reference finds confirm-first. The square sits on the boundary, where the two options differ by well under one percent of annual loss. The reference prototype itself returns the mixed answer with other random seeds and with larger runs, so its value is most likely sampling noise. Neither the parameters nor the reference file was changed.
+
+## Limitations {#limitations-list}
+
+1. The firm is synthetic. Inputs come from published aggregates and stated assumptions, not one firm's records.
+2. Incident-response data is selective: vendors see the incidents they are hired for.
+3. The orient step is reduced to triage time and false-alarm handling. Deception and confusion are not modeled.
+4. Each side has only two options. Real postures are tiered, and real attackers change pace within one intrusion.
+5. The AI-assisted profile is a scenario anchored to the fastest observed cases and one vendor simulation.
+6. Mixed-equilibrium proportions are fragile and illustrative, not prescriptive.
+7. Intervention costs are assumptions, so only break-even costs are shown.
+8. Data-theft and downtime losses are treated as independent, which may understate bad years.
+
+::: {.callout-note collapse="true" icon="false"}
+## Show the math
+Monte Carlo standard error of the mean annual loss is $\text{sd}(\text{annual loss}) / \sqrt{\text{years}}$. All scenarios share the same random draws, so differences between them reflect the changed input, not chance.
+:::
+
+## What this means for the board
+
+- Rely on the direction of the findings more than the figures.
+- Replace attack frequency and loss sizes with your own estimates first.
+- Ask for combined stress tests before large commitments.
