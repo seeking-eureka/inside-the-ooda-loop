@@ -1,25 +1,35 @@
-"param","side","value","human_confirm","ai_human_ratio","ai_max_p_hair","top_in_loop_ai","ai_eq_loss"
-"Attack rate per year","low",0.25,TRUE,1.45000674970679,0,"decide_preauth",4.22475930515296
-"Attack rate per year","high",1,TRUE,1.43355776995366,0.317573274040465,"decide_preauth",15.9332121440477
-"Benign alerts per year","low",20,TRUE,1.43355776995366,0.317573274040465,"decide_preauth",7.96660607202384
-"Benign alerts per year","high",80,TRUE,1.45000674970679,0,"decide_preauth",8.44951861030592
-"False-containment cost","low",0.075,TRUE,1.43355776995366,0.317573274040465,"decide_preauth",7.96660607202384
-"False-containment cost","high",0.3,TRUE,1.45000674970679,0,"decide_preauth",8.44951861030592
-"Hair-trigger dwell weight","low",0.3,TRUE,1.45986199204463,0.256544492267633,"decide_preauth",8.24417218685203
-"Hair-trigger dwell weight","high",0.8,TRUE,1.44304975080589,0.426243233986286,"decide_preauth",8.14922964271131
-"Confirm-first decide time","low",3,TRUE,1.40487164346339,0,"observe_coverage",7.45985512236744
-"Confirm-first decide time","high",12,TRUE,1.41584774947893,0.45707977948827,"decide_preauth",8.81980041122123
-"Containment success","low",0.75,TRUE,1.45418592512237,0.340697971333959,"decide_preauth",8.48027541767006
-"Containment success","high",0.95,TRUE,1.4428627100104,0.295350145796188,"decide_preauth",8.00416670738416
-"AI adaptation","low",0.15,TRUE,1.3947865775387,0.278354304431375,"decide_preauth",7.87667654326297
-"AI adaptation","high",0.45,TRUE,1.5505585807529,0.357935349833177,"decide_preauth",8.75635641943403
-"AI noise multiplier","low",1,TRUE,1.53801165159902,0.58309095139536,"decide_preauth",8.68550106123961
-"AI noise multiplier","high",1.6,TRUE,1.37928391527804,0.0820932978903801,"observe_coverage",7.78912948900166
-"Quiet time stretch","low",2,TRUE,1.54246447664471,0,"observe_coverage",8.71064717545768
-"Quiet time stretch","high",5,TRUE,1.43489027306327,0.799432855128737,"decide_preauth",8.10315121897567
-"Quiet action damping","low",0.2,TRUE,1.46323790848186,0.105404529426681,"observe_coverage",8.26323675360466
-"Quiet action damping","high",0.55,TRUE,1.44097497674988,0.633287078572898,"decide_preauth",8.1375129224598
-"Data-theft loss median","low",6,TRUE,1.45848081147366,0,"decide_preauth",6.81151213237051
-"Data-theft loss median","high",24,TRUE,1.43475485925252,0.317573274040465,"decide_preauth",15.1107924447266
-"Encryption loss median","low",6,TRUE,1.45927706928236,0,"decide_preauth",6.83331893970604
-"Encryption loss median","high",24,TRUE,1.44542493163023,0.317573274040465,"decide_preauth",13.0423040997744
+"param","side","value","human_confirm","ai_human_ratio","ai_max_p_hair","top_in_loop_ai","top_equal_ai","ai_eq_loss","scenario_key"
+"Attack rate per year","low",0.25,TRUE,1.45074824405472,0,"decide_preauth","observe",4.30305340515296,"51f2341af0f2fa4515e7276b4bc20f00"
+"Attack rate per year","high",1,TRUE,1.4332140967843,0.317573274040465,"decide_preauth","observe",16.2302464014099,"956d4c0c36ac75ebaf4d37cd2c115f6f"
+"Benign alerts per year","low",20,TRUE,1.4332140967843,0.317573274040465,"decide_preauth","observe",8.11512320070497,"956d4c0c36ac75ebaf4d37cd2c115f6f"
+"Benign alerts per year","high",80,TRUE,1.45074824405472,0,"decide_preauth","observe",8.60610681030592,"51f2341af0f2fa4515e7276b4bc20f00"
+"False-containment cost","low",0.075,TRUE,1.4332140967843,0.317573274040465,"decide_preauth","observe",8.11512320070497,"956d4c0c36ac75ebaf4d37cd2c115f6f"
+"False-containment cost","high",0.3,TRUE,1.45074824405472,0,"decide_preauth","observe",8.60610681030592,"51f2341af0f2fa4515e7276b4bc20f00"
+"Hair-trigger dwell weight","low",0.3,TRUE,1.45950311646521,0.256544492267633,"decide_preauth","observe",8.39533177115586,"600deaf404f86f104d6e863463effe59"
+"Hair-trigger dwell weight","high",0.8,TRUE,1.44202274831132,0.426243233986286,"decide_preauth","observe",8.29478146161678,"731f3cc0d73e32b74228d571eb8a534d"
+"Confirm-first decide time","low",3,TRUE,1.40545937894035,0,"observe_coverage","observe",7.60149132236744,"0cc815ca9383a1c0dc8749f1d82699df"
+"Confirm-first decide time","high",12,TRUE,1.41440378026681,0.45707977948827,"decide_preauth","observe",8.97481969495026,"1e833cd8a0f155afc2966a3d3375dad3"
+"Containment success","low",0.75,TRUE,1.45349683164006,0.340697971333959,"decide_preauth","observe",8.63352814307749,"ec8d6125305ffffa92747674b7ecf927"
+"Containment success","high",0.95,TRUE,1.44239169278014,0.295350145796188,"decide_preauth","observe",8.15031974793839,"14de11588b7ef20b65fb4b8052a06e40"
+"AI adaptation","low",0.15,TRUE,1.3944262273135,0.278354304431375,"decide_preauth","observe",8.02099747279098,"51008c0dd48fd94fca261449cd7adebb"
+"AI adaptation","high",0.45,TRUE,1.54965792968552,0.357935349833177,"decide_preauth","observe",8.91391892538146,"abca331353634db6b048f6e946dc9038"
+"AI noise multiplier","low",1,TRUE,1.53627529381704,0.58309095139536,"decide_preauth","observe",8.83693952957136,"0c1bba231b33ca670c6a66cee25cae14"
+"AI noise multiplier","high",1.6,TRUE,1.37972419566004,0.0820932978903801,"observe_coverage","observe",7.93642866848465,"12a0918d7ad6125e1ecf19d349eab09d"
+"Quiet time stretch","low",2,TRUE,1.54258956336692,0,"observe_coverage","observe",8.87326037545768,"eb28c7325346506860392a5b20396ef0"
+"Quiet time stretch","high",5,TRUE,1.43226194094434,0.799432855128737,"decide_preauth","observe",8.23863549298151,"16b51531d0d5a2b0a2719a6fa8b71062"
+"Quiet action damping","low",0.2,TRUE,1.46357458202991,0.105404529426681,"observe_coverage","observe",8.41875159385093,"32a44960a6ad05c502a7473e64266930"
+"Quiet action damping","high",0.55,TRUE,1.43898918298939,0.633287078572898,"decide_preauth","observe",8.27733183301389,"ad4590dc6d80718a08b775b4a6b3fd1e"
+"Data-theft loss median","low",6,TRUE,1.4592156991703,0,"decide_preauth","observe",6.96810033237051,"f1febeaa465aa6d9144f183d180cfbdb"
+"Data-theft loss median","high",24,TRUE,1.43450925835847,0.317573274040465,"decide_preauth","observe",15.258768719776,"d5599fae45eb6d3223084ae05fccaf18"
+"Encryption loss median","low",6,TRUE,1.45999259823027,0,"decide_preauth","observe",6.98990713970604,"9162db80d24b9057bf6214006c477c1b"
+"Encryption loss median","high",24,TRUE,1.44515985642342,0.317573274040465,"decide_preauth","observe",13.1915930822761,"dd2662c6cc0f7d09b161e8ea629fc961"
+"Data-theft loss spread","low",0.6,TRUE,1.45591576601379,0.317573274040465,"decide_preauth","observe",7.81724004212653,"996b06acbdb4162f5857c9d69a6f4066"
+"Data-theft loss spread","high",1.5,TRUE,1.43814279879521,0.317573274040465,"decide_preauth","observe",13.4851057344042,"25375ccba3b25d9591024983f5ea5343"
+"Encryption loss spread","low",0.5,TRUE,1.45537105850482,0.317573274040465,"decide_preauth","observe",7.97471562937195,"238f7b4279b626290ccb7b708358ea0f"
+"Encryption loss spread","high",1.3,TRUE,1.44711825294835,0.317573274040465,"decide_preauth","observe",11.1929209955016,"575a9841f96728a650f02605276c07d3"
+"Hair-trigger false-alarm rate","low",0.1,TRUE,1.41651745220409,0.317573274040465,"decide_preauth","observe",8.1480702827737,"126d295d0f8271a3ef60e1a4d11a1838"
+"Hair-trigger false-alarm rate","high",0.4,TRUE,1.46485326423461,0,"decide_preauth","observe",8.42610681030592,"5e6d7ebba451894047f0fd4173c588fc"
+"AI stage-time scale","low",0.7,TRUE,1.59035573893119,0.310596160743055,"decide_preauth","observe",9.14802024871686,"2c22274427c926d90bb5de9632838ca8"
+"AI stage-time scale","high",1.5,TRUE,1.30022686406883,0,"decide_preauth","observe",7.47914531903475,"7900f2fa78e609d3b2b6eca3659c4fcd"
+"Pre-authorization false alarms","low",1,TRUE,1.45371174383272,0.317573274040465,"decide_preauth","observe",8.36201872501597,"8c92cf2a850b777e729286fb9206d408"
+"Pre-authorization false alarms","high",2,TRUE,1.45371174383272,0.317573274040465,"decide_preauth","observe",8.36201872501597,"d55837d316b7092c5d5640be0d0504bb"

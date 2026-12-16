@@ -40,19 +40,55 @@ rm(d)
 message("curves, illustration done")
 
 frontier <- tempo_frontier(P, P$frontier$speed_mults, m$n_frontier)
-crossover <- find_crossover(frontier)
+band <- crossover_band(P, P$regime$fp_costs_musd, m$n_frontier)
+crossover <- band$crossover[band$fp_cost_musd == P$loss$fp_cost_musd]
 interventions <- purrr::map(profiles, \(p) run_interventions(P, p, m$n_interventions)) |> purrr::list_rbind()
+equal <- purrr::map(profiles, \(p) run_equal(P, p, m$n_interventions)) |> purrr::list_rbind()
+elasticity <- purrr::map(profiles, \(p) {
+  purrr::map(names(P$interventions_equal), \(l) intervention_curve(P, p, l)) |> purrr::list_rbind()
+}) |> purrr::list_rbind()
 message("frontier, interventions done")
 rob <- robustness(P, m$n_sens)
+rob2 <- robustness_2way(P, P$sensitivity_2way, m$n_sens)
 message("robustness done")
 regime <- regime_map(P, P$regime$speed_mults, P$regime$fp_costs_musd, m$n_regime)
 message("regime done")
+decomposition <- ai_decomposition(P, m$n_interventions)
 
-results <- list(params = P, reference = jsonlite::fromJSON("reference/reference_values.json"),
+# Tail metrics under alternative assumptions about correlation and posture draws.
+tail_cases <- list(
+  "Baseline" = P,
+  "Correlated loss severities" = set_param(P, c("loss", "severity_rho"), P$loss$severity_rho_high),
+  "Posture drawn per incident" = set_param(P, c("meta", "posture_draw"), "incident")
+)
+tails <- purrr::imap(tail_cases, \(Q, case) {
+  purrr::map(profiles, \(p) {
+    s <- equilibria[[p]]
+    a <- annual_distribution(Q, s$cells, s$headline$p_hair, s$headline$q_fast, m$annual_years, m$seed + 1)
+    tibble::tibble(case = case, profile = p, EAL = a$EAL, P95 = a$P95, P99 = a$P99)
+  }) |> purrr::list_rbind()
+}) |> purrr::list_rbind()
+
+# The model as it stood when the Python reference was written.
+message("reference configuration")
+R <- reference_params(P)
+reference <- jsonlite::fromJSON("reference/reference_values.json")
+ref_eq <- setNames(lapply(profiles, \(p) equilibrium_summary(R, p, m$n_main)), profiles)
+ref_results <- list(
+  params = R, cells = lapply(ref_eq, `[[`, "cells"), equilibria = ref_eq,
+  annual = lapply(ref_eq, \(s) annual_distribution(R, s$cells, s$headline$p_hair, s$headline$q_fast,
+                                                   m$annual_years, m$seed + 1)),
+  crossover = find_crossover(tempo_frontier(R, R$frontier$speed_mults, m$n_frontier)),
+  interventions = purrr::map(profiles, \(p) run_interventions(R, p, m$n_interventions)) |> purrr::list_rbind(),
+  robustness = robustness(R, m$n_sens),
+  regime = regime_map(R, R$regime$speed_mults, R$regime$fp_costs_musd, m$n_regime)
+)
+reference_checks <- compare_reference(ref_results, reference)
+
+results <- list(params = P, reference_checks = reference_checks,
                 cells = cells, equilibria = equilibria, annual = annual, frontier = frontier,
                 crossover = crossover, interventions = interventions, robustness = rob, regime = regime)
 diagnostics <- run_diagnostics(results)
-reference_checks <- compare_reference(results, results$reference)
 
 dir.create("results", showWarnings = FALSE)
 save_rds <- \(x, name) saveRDS(x, file.path("results", paste0(name, ".rds")))
@@ -63,7 +99,12 @@ annual_summary <- purrr::imap(annual, \(a, p) tibble::tibble(profile = p, EAL = 
 cells_tbl <- purrr::imap(cells, \(cl, p) {
   purrr::imap(cl, \(x, k) tibble::tibble(profile = p, cell = k, !!!x)) |> purrr::list_rbind()
 }) |> purrr::list_rbind()
-eq_tbl <- purrr::imap(equilibria, \(s, p) dplyr::mutate(s$eqs, profile = p, .before = 1)) |> purrr::list_rbind()
+eq_tbl <- purrr::imap(equilibria, \(s, p) {
+  dplyr::mutate(s$eqs, profile = p, .before = 1) |>
+    dplyr::mutate(best_pure_commit = s$best_pure_commit, commit_posture = s$commit_posture,
+                  stackelberg = s$stackelberg, stackelberg_p_hair = s$stackelberg_p_hair,
+                  dilemma_cost = s$dilemma_cost)
+}) |> purrr::list_rbind()
 
 save_rds(cells, "cells"); save_csv(cells_tbl, "cells")
 save_rds(equilibria, "equilibria"); save_csv(eq_tbl, "equilibria")
@@ -74,6 +115,12 @@ save_rds(list(data = frontier, crossover = crossover), "frontier"); save_csv(fro
 save_rds(interventions, "interventions"); save_csv(interventions, "interventions")
 save_rds(rob, "robustness"); save_csv(rob, "robustness")
 save_rds(regime, "regime"); save_csv(regime, "regime")
+save_rds(equal, "interventions_equal"); save_csv(equal, "interventions_equal")
+save_rds(elasticity, "intervention_curves"); save_csv(elasticity, "intervention_curves")
+save_rds(rob2, "robustness_2way"); save_csv(rob2, "robustness_2way")
+save_rds(band, "crossover_band"); save_csv(band, "crossover_band")
+save_rds(decomposition, "decomposition"); save_csv(decomposition, "decomposition")
+save_rds(tails, "tails"); save_csv(tails, "tails")
 save_rds(diagnostics, "diagnostics"); save_csv(diagnostics, "diagnostics")
 save_csv(reference_checks, "reference_checks")
 save_rds(illustrative, "illustrative_run")
@@ -96,9 +143,8 @@ ai <- equilibria$ai$headline
 stopifnot(
   equilibria$human$headline$type == "pure", equilibria$human$headline$p_hair == 0,
   ai$type == "mixed", ai$value > equilibria$human$headline$value,
-  !is.na(crossover),
-  with(interventions[interventions$profile == "ai" & interventions$phase != "outside", ],
-       intervention[which.max(reduction)]) == "decide_preauth",
+  !is.na(crossover), all(rob$ai_human_ratio > 1), all(rob$human_confirm),
+  with(equal[equal$profile == "ai", ], intervention[which.max(reduction)]) == "observe",
   all(vapply(profiles, \(p) with(interventions[interventions$profile == p, ],
                                  intervention[which.max(reduction)]) == "immutable_backups", logical(1)))
 )

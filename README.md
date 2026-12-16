@@ -26,17 +26,19 @@ A Monte Carlo simulation races thousands of intrusions against Meridian Ledger S
 
 ## Key Findings
 
-Figures are from the 2026-12-15 pipeline run.
+<!-- findings:start -->
+Figures are from the 2026-12-16 pipeline run.
 
-- **An AI-assisted crew is materially more expensive.** Expected annual loss rises 45%, from $5.64M to $8.20M, and the one-in-twenty-year loss rises from $33.9M to $41.6M.
+- **An AI-assisted crew is materially more expensive.** Expected annual loss rises 45%, from $5.7M to $8.3M, and the one-in-twenty-year loss rises from $34.4M to $42.2M. Nearly all of that comes from the assumed attacker speed.
 
-- **Against a human-operated crew, confirm-first is best.** It held in all 24 sensitivity runs.
+- **Against a human-operated crew, confirm-first is best.** It held in 30 of 30 distinct sensitivity scenarios.
 
-- **Against an AI-assisted crew, no posture stays best.** The game settles only on a mix, and the exact proportions are too fragile to use as a recommendation.
+- **Against an AI-assisted crew, the posture choice is worth little.** The equilibrium is a mix, but committing to confirm-first costs $0.06M a year more. The mix disappears in 7 of 30 distinct scenarios.
 
-- **Speed changes the answer.** When attacker stages take less than about 32% of human time, with AI-like noise and persistence, hair-trigger beats confirm-first.
+- **Speed can change the answer.** Hair-trigger wins once attacker stages fall below 21% to 75% of human time, depending on false-alarm cost, and never at the highest cost tested.
 
-- **Pre-authorized containment is the best fix inside the loop.** It avoids $0.85M a year against the AI-assisted crew. Immutable backups, which sit outside the loop, avoid more: $1.74M.
+- **Inside the loop, detection matters most for an equal improvement.** It avoids $0.55M a year against the AI-assisted crew and faster decisions $0.34M. If pre-authorization cuts a long sign-off much more sharply than detection can be widened, it can avoid more ($0.86M). Immutable backups avoid $1.8M.
+<!-- findings:end -->
 
 ---
 

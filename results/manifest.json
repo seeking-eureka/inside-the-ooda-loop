@@ -9,7 +9,7 @@
   "r_version": "R version 4.5.2 (2025-10-31)",
   "platform": "aarch64-apple-darwin20",
   "packages": ["2.3.12", "1.2.1", "1.3.2", "1.3.0", "4.0.5", "2.0.0"],
-  "run_minutes": 0.78,
-  "run_date": "2026-12-15",
-  "params_sha256": "cee996fa787c07f8d3c944a5d52d13a362bf0e9e13ac58b11cdfd42c1707c384"
+  "run_minutes": 5.07,
+  "run_date": "2026-12-16",
+  "params_sha256": "b1a2e70d4a4fa8df412f6810adb05d7b6c684cc5c3075be0c4cfc592c4c6516d"
 }

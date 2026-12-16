@@ -14,57 +14,87 @@ n <- headline_numbers(res, P)
 
 ::: {.callout-important icon="false"}
 ## Bottom line
-Inside the loop, fix the decision first against an AI-assisted crew; outside it, immutable backups do more than any single loop change.
+Inside the loop, detection coverage pays most for an equal improvement; pre-authority matters most where sign-off is slow. Outside it, immutable backups do more than any loop change.
 :::
 
 ## The test
 
-Each lever is improved by one step, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. Backups that an intruder cannot alter are included as a comparator outside the loop.
+Each lever is improved on its own, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. The comparison comes in two forms. The first improves every lever by the same relative step, so no lever gets a head start. The second is one scenario with a different, assumed step for each.
+
+## Equal steps
+
+```{r}
+#| label: tbl-equal
+#| tbl-cap: "Loss avoided when every lever improves by the same share"
+res$interventions_equal |>
+  dplyr::select(label, profile, reduction) |>
+  tidyr::pivot_wider(names_from = profile, values_from = reduction) |>
+  dplyr::arrange(dplyr::desc(ai)) |>
+  dplyr::transmute(Lever = label, `AI-assisted crew` = fmt_musd(ai), `Human-operated crew` = fmt_musd(human)) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one lever, improved by `r fmt_pct(P$meta$equal_step)` while everything else stays at its baseline. For times and failure rates, improvement means a cut; for detection, more coverage. The columns show the fall in expected annual loss against each crew. Rows are sorted by the effect against the AI-assisted crew. Orient and Act each appear twice because each contains two separate settings.
+
+**What the table tells you.** Wider detection coverage comes first against both crews, avoiding `r fmt_musd(n$eq_observe_a)` a year against the AI-assisted crew. Faster decisions come second at `r fmt_musd(n$eq_decide_a)`. The other levers are small. Equal relative steps are not equally easy or equally expensive to achieve, so this ranks where the loss is most sensitive, not which investment gives most value for money.
+
+```{r}
+#| label: fig-curves
+#| fig-height: 6
+#| fig-alt: "Two panels of rising lines, one per crew, showing annual loss avoided as each lever improves. Detection coverage lies above decision time at every step in both panels."
+plot_intervention_curves(res)
+```
+
+**How to read the plot.** Each panel is one kind of crew. Moving right means a larger relative improvement in one lever, with all others unchanged. Height is the annual loss avoided. Each lever has its own line style and marker, listed above the panels. Where one line sits above another, that lever avoids more loss for the same proportional change. Very large steps may not be achievable in practice.
+
+**What the plot tells you.** Decision time never overtakes detection coverage at any step tested, for either crew. Against the AI-assisted crew, decision time gains quickly up to a halving and then flattens, while detection keeps rising. The remaining levers stay close to the bottom. The order therefore does not depend on choosing a particular step size, although it does depend on the other assumptions.
+
+## One scenario: assumed steps
+
+Suppose instead that sign-off takes about `r sprintf("%.0f", P$defender$decide_confirm_median_h)` hours today and pre-authorization cuts it to `r sprintf("%.1f", P$interventions$decide_preauth$decide_confirm_median_h)` hours, with each other lever improved by its own assumed step. Backups that an intruder cannot alter are included as a comparator outside the loop.
 
 ```{r}
 #| label: fig-interventions
-#| fig-alt: "Paired horizontal bars of annual loss avoided by each improvement for both crews. Pre-authorized containment is largest inside the loop for the AI-assisted crew, and immutable backups are largest overall."
+#| fig-alt: "Paired horizontal bars of annual loss avoided by each improvement for both crews in one scenario. Immutable backups are largest overall."
 plot_interventions(res)
 ```
 
-**How to read the plot.** Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender's loop. The bottom row, immutable backups, sits outside the loop and is shown for comparison. Each improvement is tested alone, so the bars should not be added up.
+**How to read the plot.** Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender's loop by its own assumed amount. The bottom row, immutable backups, sits outside the loop. Each improvement is tested alone, so the bars should not be added up.
 
-**What the plot tells you.** Against the AI-assisted crew, pre-authorized containment leads the loop changes at `r fmt_musd(n$decide_a)`, ahead of wider detection at `r fmt_musd(n$observe_a)`. Against the human crew the two are close, with detection slightly ahead. As the attacker speeds up, the decision step matters more. Backups beat every loop change for both crews.
+**What the plot tells you.** In this scenario, pre-authorized containment leads the loop changes against the AI-assisted crew at `r fmt_musd(n$decide_a)`, ahead of wider detection at `r fmt_musd(n$observe_a)`. That order comes from the steps chosen: decision time is cut far more than detection is raised. With equal steps, above, the order reverses. Backups avoid more than any loop change for both crews.
 
-## Cost and break-even
-
-The annual costs are assumptions, so the table reports break-even cost: the most a lever could cost each year and still pay for itself.
+### Value at assumed costs
 
 ```{r}
 #| label: tbl-interventions
-#| tbl-cap: "Loss avoided and break-even cost by improvement"
+#| tbl-cap: "Scenario loss avoided and net value at assumed costs"
 res$interventions |>
   dplyr::transmute(
     Crew = PROFILE_LABELS[profile], Improvement = label,
     `Loss avoided per year` = fmt_musd(reduction), `Assumed cost per year` = fmt_musd(assumed_cost),
-    `Break-even cost per year` = fmt_musd(break_even), `Resulting equilibrium` = new_eq
+    `Net value at assumed cost` = fmt_musd(net_value), `Resulting equilibrium` = new_eq
   ) |>
   house_gt()
 ```
 
-**How to read the table.** Each row is one improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Break-even cost is the highest yearly price at which it still pays. The last column shows what both sides settle on afterward, including any mix.
+**How to read the table.** Each row is one scenario improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Net value is the first minus the second, so a negative figure means the placeholder price exceeds the benefit. The last column shows what both sides settle on afterward.
 
-**What the table tells you.** Where break-even cost exceeds your real price, the lever pays on these assumptions; where it falls short, it does not. Pre-authorized containment against the AI-assisted crew also ends the posture dilemma: confirm-first becomes fast enough to be the settled choice. Replace the assumed costs with quotes before comparing value for money.
+**What the table tells you.** Net value rests entirely on the assumed costs, which have no source. Treat it as a template and enter real quotes before comparing value for money. The loss-avoided column does not depend on those prices. It also ignores the worst years, so an improvement with a small average effect could still matter for a board concerned about large losses.
 
 ## Reading the decision result
 
 Pre-authority does not mean removing judgment. It means deciding before the incident which systems may be isolated, on what evidence, by whom, and how to reverse a mistake. That removes the wait for an executive while keeping the check that the alert is real.
 
-The result is sturdy but not universal. It ranked first among loop changes in `r n$n_decide` of `r n$n_runs` [sensitivity tests](robustness.qmd). In the others, wider detection ranked first: when confirmation is already quick, or when the attacker's behavior shifts in ways that change what can be seen.
+Within the assumed-step scenario, pre-authority ranked first among loop changes in `r n$d_decide` of `r n$n_distinct` distinct [sensitivity scenarios](robustness.qmd) (`r n$n_runs` runs). With equal steps, detection ranked first in `r n$d_equal_observe`. The model also assumes pre-authorization causes no extra false containments by default, which the sensitivity tests vary.
 
 ::: {.callout-note collapse="true" icon="false"}
 ## Show the math
-For lever $k$, the reduction is $\Delta_k = L^{*} - L^{*}_k$, where $L^{*}$ is the defender's annual loss at the worst equilibrium for the defender before the change and $L^{*}_k$ after it. Break-even annual cost equals $\Delta_k$.
+For lever $k$, the reduction is $\Delta_k = L^{*} - L^{*}_k$, where $L^{*}$ is the defender's annual loss at the worst equilibrium for the defender before the change and $L^{*}_k$ after it. Net value is $\Delta_k$ minus the assumed annual cost.
 :::
 
 ## What this means for the board
 
-- Approve pre-authorized containment for defined systems, with a reversal plan.
+- Fund wider detection, and grant containment authority in advance where sign-off is slow.
+- Define which systems that authority covers, and how to reverse a mistake.
 - Fund immutable backups and test restoring from them.
-- Keep investing in detection; it matters for both kinds of crew.
 - Ask for real costs before ranking by value for money.

@@ -1,3 +1,3 @@
-"profile","type","p_hair","q_fast","value"
-"human","pure",0,1,5.63925280555521
-"ai","mixed",0.304306882206474,0.887672682375848,8.19670386191115
+"profile","type","p_hair","q_fast","value","best_pure_commit","commit_posture","stackelberg","stackelberg_p_hair","dilemma_cost"
+"human","pure",0,1,5.74400040555521,5.74400040555521,"confirm",5.74400040555521,0,0
+"ai","mixed",0.304306882206474,0.875553785863409,8.34592788212775,8.40503547916154,"confirm",8.32510532724738,0.304,0.0591075970337904

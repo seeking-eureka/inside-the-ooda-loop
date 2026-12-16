@@ -55,8 +55,21 @@ approved the same day.
   the house template; that page has no "Show the math" callout; `results/curves.rds` added;
   model limitations are listed on the robustness page and linked from reproducibility.
 
+## Post-review changes (2026-12-15)
+
+Critical review of commit `babe3aa`. Task outcomes are in `DEVELOPMENT_PLAN.md`.
+
+- The Python comparison (D10) runs on `reference_params()`: no ransom in the loss,
+  backups leave the pay rate alone, original 12 sensitivities. It gives the same 103 of
+  104 with the same documented exception.
+- `adapt_ai` is now labeled an assumption. The Register article was never read and its
+  link was removed from `params.yml`.
+- `ai_speed` is now labeled an assumption, with the report links kept as context.
+- D9 now compares two seeds. D11 checks the decision gaps across five extra seeds.
+- `tolerances.min_human_confirm` and `min_decide_top` raised to 24 and 20.
+- Publication date stays 2026-12-17 (owner).
+- Detection during encryption is documented, not modeled (owner).
+
 ## Still open
 
-- Read the Register article by hand, or drop it as the source for `adapt_ai`.
-- Nothing has been committed or pushed, so the clone command on the reproducibility page
-  works only after the owner pushes.
+- Theft and encryption losses may double count against IBM totals.

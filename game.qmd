@@ -14,7 +14,7 @@ n <- headline_numbers(res, P)
 
 ::: {.callout-important icon="false"}
 ## Bottom line
-Against a human-operated crew the choice is settled; against an AI-assisted crew every fixed posture can be exploited.
+Against a human-operated crew the choice is settled; against an AI-assisted crew no fixed posture is stable, but the difference is small.
 :::
 
 ## The game
@@ -29,7 +29,7 @@ plot_payoffs(res, "human")
 
 **How to read the plot.** Rows are the defender's posture and columns the attacker's tempo. Each box shows what the defender loses in a year and what the attacker earns per incident. Vertical arrows point to the defender's better posture for that tempo; horizontal arrows point to the attacker's better tempo for that posture. A black outline marks a pure equilibrium.
 
-**What the plot tells you.** All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in `r n$n_human_confirm` of `r n$n_runs` sensitivity tests, which makes it the sturdiest posture finding in the study.
+**What the plot tells you.** All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in `r n$d_human_confirm` of `r n$n_distinct` distinct sensitivity scenarios (`r n$n_runs` runs), which makes it the sturdiest posture finding in the study.
 
 ```{r}
 #| label: fig-payoff-ai
@@ -40,6 +40,30 @@ plot_payoffs(res, "ai")
 **How to read the plot.** The layout matches the grid above: rows for the defender, columns for the attacker, loss and earnings in each box, and arrows showing each side's better reply. Darker boxes cost the defender more. Here no box has a black outline, because no single pair of choices is stable.
 
 **What the plot tells you.** The arrows run in a circle. Whatever one side settles on, the other has a reason to move. The only equilibrium is mixed, with the defender on hair-trigger about `r fmt_pct(n$hair)` of the time. Across sensitivity tests that share ranged from `r fmt_pct(n$hair_range[1])` to `r fmt_pct(n$hair_range[2])`. Report the dilemma, not the percentage.
+
+## How much the dilemma is worth
+
+```{r}
+#| label: tbl-commit
+#| tbl-cap: "Annual loss under different ways of choosing a posture, AI-assisted crew"
+eq_ai <- res$equilibria$ai
+tibble::tibble(
+  `How the posture is chosen` = c("Both sides choose at once (mixed equilibrium)",
+                                  "Defender announces one fixed posture", "Defender announces a mix"),
+  `Hair-trigger share` = fmt_pct(c(n$hair, as.numeric(eq_ai$commit_posture == "hair"), eq_ai$stackelberg_p_hair)),
+  `Expected annual loss` = sprintf("$%.2fM", c(n$eal_a, eq_ai$best_pure_commit, eq_ai$stackelberg))
+) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one way the defender could settle on a posture. The first is the game above, where neither side knows the other's choice. In the other two, the defender declares a policy first and the attacker, knowing it, picks the reply that pays best. The columns give the share of time on hair-trigger and the resulting yearly loss.
+
+**What the table tells you.** Committing to one fixed posture costs `r fmt_musd(n$dilemma)` a year more than the mixed equilibrium, about `r sprintf("%.1f%%", 100 * n$dilemma_share)` of expected loss. Announcing a mix does slightly better than either. The dilemma exists in the model, but its money value is small. The mix also disappears in `r n$d_no_mix` of `r n$n_distinct` distinct sensitivity scenarios.
+
+::: {.callout-note icon="false"}
+## Why a leader and follower may fit better
+A containment posture is a standing policy that an attacker can often observe or infer. That resembles a game in which the defender moves first and the attacker replies, known as a Stackelberg game, more than one in which both choose at once. Here the two give nearly the same loss.
+:::
 
 ## Where the answer changes
 

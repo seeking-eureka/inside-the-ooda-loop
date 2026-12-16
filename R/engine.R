@@ -80,11 +80,11 @@ simulate_cell <- function(P, profile, tempo, posture, n, seed, keep_draws = FALS
   exp_loss <- L$response_cost_musd +
     mean(partial | encrypted) * lognorm_mean(L$exfil_median_musd, L$exfil_sigma) +
     mean(encrypted) * lognorm_mean(L$encrypt_median_musd, L$encrypt_sigma)
+  if (isTRUE(L$include_ransom)) exp_loss <- exp_loss + expected_ransom(P, mean(partial), mean(encrypted))
 
   t_in <- ifelse(is.finite(t_cont), t_cont, t_enc)
   op_cost <- if (profile == "ai") A$op_cost_per_h_musd_ai else A$op_cost_per_h_musd_human
-  payoff <- mean(encrypted) * A$ransom_payment_musd * A$pay_rate_encrypt +
-    mean(partial) * A$ransom_payment_musd * A$pay_rate_data_only -
+  payoff <- expected_ransom(P, mean(partial), mean(encrypted)) -
     op_cost * mean(t_in) -
     A$burn_cost_musd * mean(pre_exfil | partial)
 

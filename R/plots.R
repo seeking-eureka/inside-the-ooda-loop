@@ -127,7 +127,7 @@ plot_frontier <- function(res) {
     scale_colour_manual(values = PAL[c("hair", "confirm")], labels = POSTURE_LABELS, name = NULL) +
     scale_linetype_manual(values = c(hair = "solid", confirm = "longdash"), labels = POSTURE_LABELS, name = NULL) +
     scale_shape_manual(values = c(hair = 16, confirm = 17), labels = POSTURE_LABELS, name = NULL) +
-    labs(title = "Once attacker stages take about a third of human time, hair-trigger wins",
+    labs(title = sprintf("At the baseline false-alarm cost, hair-trigger wins below about %s", fmt_x(round(x, 2))),
          subtitle = "AI-assisted behavior, fast tempo, every stage scaled by the same multiplier (faster to the right)",
          x = "Attacker stage time as a multiple of the human baseline", y = "Expected annual loss",
          caption = MODEL_CAPTION) +
@@ -195,22 +195,40 @@ plot_interventions <- function(res) {
                           c("Inside the loop", "Outside the loop (comparator)")),
            profile = factor(profile, c("ai", "human")))
   d$label <- factor(d$label, rev(unique(d$label)))
-  ai_in <- d |> filter(profile == "ai", phase != "outside")
   ggplot(d, aes(reduction, label, fill = profile)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.75) +
     geom_text(aes(label = paste(fmt_musd(reduction), if_else(profile == "ai", "AI", "human"))), position = position_dodge(width = 0.8), hjust = -0.1, size = 3.8) +
     facet_grid(group ~ ., scales = "free_y", space = "free_y") +
     scale_fill_manual(values = PAL[c("ai", "human")], labels = PROFILE_LABELS, breaks = c("human", "ai"), name = NULL) +
     scale_x_continuous(labels = fmt_musd, expand = expansion(mult = c(0, 0.18))) +
-    labs(title = sprintf("Pre-authorized containment is the best in-loop fix against the AI-assisted crew (%s a year)",
-                         fmt_musd(max(ai_in$reduction))),
+    labs(title = "One scenario: each lever improved by its own assumed step",
          subtitle = "Reduction in expected annual loss from one improvement at a time, both sides re-optimizing",
          x = "Annual loss avoided", y = NULL, caption = MODEL_CAPTION) +
     theme_ooda("x") + theme(strip.text = element_blank(), panel.spacing = unit(1.5, "lines"))
 }
 
+plot_intervention_curves <- function(res) {
+  d <- res$intervention_curves |> mutate(profile = factor(PROFILE_LABELS[profile], PROFILE_LABELS[c("ai", "human")]))
+  d$label <- factor(d$label, unique(d$label))
+  ggplot(d, aes(step, reduction, colour = label, linetype = label, shape = label)) +
+    geom_line(linewidth = 0.8) +
+    geom_point(size = 2.8) +
+    facet_wrap(~profile) +
+    scale_x_continuous(labels = scales::percent, breaks = unique(d$step)) +
+    scale_y_continuous(labels = fmt_musd) +
+    scale_colour_manual(values = c("#000000", "#0072B2", "#56B4E9", "#D55E00", "#009E73", "#CC79A7"), name = NULL) +
+    scale_linetype_manual(values = c("solid", "dashed", "dotted", "longdash", "dotdash", "twodash"), name = NULL) +
+    scale_shape_manual(values = c(16, 17, 2, 15, 3, 4), name = NULL) +
+    guides(colour = guide_legend(ncol = 2), linetype = guide_legend(ncol = 2), shape = guide_legend(ncol = 2)) +
+    labs(title = "With equal steps, detection coverage stays ahead of decision time",
+         subtitle = "Loss avoided as each lever alone improves by the same share",
+         x = "Relative improvement", y = "Annual loss avoided", caption = MODEL_CAPTION) +
+    theme_ooda("y") + theme(panel.spacing = unit(1.5, "lines"), legend.key.width = unit(1.4, "cm"))
+}
+
 plot_tornado <- function(res) {
-  t <- tornado(res$robustness)
+  # Inputs that only affect an intervention leave this measure unchanged.
+  t <- tornado(res$robustness) |> filter(range > 1e-9)
   base <- res$equilibria$ai$headline$value
   t$param <- factor(t$param, rev(t$param))
   d <- bind_rows(

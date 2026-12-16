@@ -54,9 +54,32 @@ best_responses <- function(Ld, Ua) {
   )
 }
 
+# The defender commits to a hair-trigger share; the attacker sees it and replies,
+# breaking ties in the defender's favor.
+stackelberg_2x2 <- function(Ld, Ua, step = 0.0005, tol = 1e-12) {
+  p <- seq(0, 1, by = step)
+  mix <- cbind(p, 1 - p)
+  ua <- mix %*% Ua
+  ld <- mix %*% Ld
+  ld[ua < pmax(ua[, 1], ua[, 2]) - tol] <- Inf
+  value <- pmin(ld[, 1], ld[, 2])
+  list(value = min(value), p_hair = p[which.min(value)])
+}
+
+# Best single posture to announce, given the attacker's best reply to it.
+pure_commitment <- function(Ld, Ua) {
+  value <- vapply(1:2, \(i) min(Ld[i, Ua[i, ] >= max(Ua[i, ]) - 1e-12]), numeric(1))
+  list(value = min(value), posture = POSTURES[which.min(value)])
+}
+
 # Headline equilibrium is the worst one for the defender.
 equilibrium_summary <- function(P, profile, n, seed = P$meta$seed) {
   pt <- payoff_tables(P, profile, n, seed)
   eqs <- solve_2x2(pt$Ld, pt$Ua)
-  c(pt, list(eqs = eqs, headline = eqs[which.max(eqs$value), ]))
+  headline <- eqs[which.max(eqs$value), ]
+  commit <- pure_commitment(pt$Ld, pt$Ua)
+  lead <- stackelberg_2x2(pt$Ld, pt$Ua, P$meta$stackelberg_step)
+  c(pt, list(eqs = eqs, headline = headline, best_pure_commit = commit$value, commit_posture = commit$posture,
+             stackelberg = lead$value, stackelberg_p_hair = lead$p_hair,
+             dilemma_cost = commit$value - headline$value))
 }

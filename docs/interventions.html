@@ -213,7 +213,11 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-test" id="toc-the-test" class="nav-link active" data-scroll-target="#the-test">The test</a></li>
-  <li><a href="#cost-and-break-even" id="toc-cost-and-break-even" class="nav-link" data-scroll-target="#cost-and-break-even">Cost and break-even</a></li>
+  <li><a href="#equal-steps" id="toc-equal-steps" class="nav-link" data-scroll-target="#equal-steps">Equal steps</a></li>
+  <li><a href="#one-scenario-assumed-steps" id="toc-one-scenario-assumed-steps" class="nav-link" data-scroll-target="#one-scenario-assumed-steps">One scenario: assumed steps</a>
+  <ul class="collapse">
+  <li><a href="#value-at-assumed-costs" id="toc-value-at-assumed-costs" class="nav-link" data-scroll-target="#value-at-assumed-costs">Value at assumed costs</a></li>
+  </ul></li>
   <li><a href="#reading-the-decision-result" id="toc-reading-the-decision-result" class="nav-link" data-scroll-target="#reading-the-decision-result">Reading the decision result</a></li>
   <li><a href="#what-this-means-for-the-board" id="toc-what-this-means-for-the-board" class="nav-link" data-scroll-target="#what-this-means-for-the-board">What this means for the board</a></li>
   </ul>
@@ -252,71 +256,49 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Inside the loop, fix the decision first against an AI-assisted crew; outside it, immutable backups do more than any single loop change.</p>
+<p>Inside the loop, detection coverage pays most for an equal improvement; pre-authority matters most where sign-off is slow. Outside it, immutable backups do more than any loop change.</p>
 </div>
 </div>
 <section id="the-test" class="level2">
 <h2 class="anchored" data-anchor-id="the-test">The test</h2>
-<p>Each lever is improved by one step, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. Backups that an intruder cannot alter are included as a comparator outside the loop.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_interventions</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div id="fig-interventions" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Paired horizontal bars of annual loss avoided by each improvement for both crews. Pre-authorized containment is largest inside the loop for the AI-assisted crew, and immutable backups are largest overall." width="1500">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="interventions_files/figure-html/fig-interventions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: "><img src="interventions_files/figure-html/fig-interventions-1.png" id="fig-interventions" class="img-fluid figure-img" alt="Paired horizontal bars of annual loss avoided by each improvement for both crews. Pre-authorized containment is largest inside the loop for the AI-assisted crew, and immutable backups are largest overall." width="1500"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>How to read the plot.</strong> Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender’s loop. The bottom row, immutable backups, sits outside the loop and is shown for comparison. Each improvement is tested alone, so the bars should not be added up.</p>
-<p><strong>What the plot tells you.</strong> Against the AI-assisted crew, pre-authorized containment leads the loop changes at $0.85M, ahead of wider detection at $0.62M. Against the human crew the two are close, with detection slightly ahead. As the attacker speeds up, the decision step matters more. Backups beat every loop change for both crews.</p>
+<p>Each lever is improved on its own, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. The comparison comes in two forms. The first improves every lever by the same relative step, so no lever gets a head start. The second is one scenario with a different, assumed step for each.</p>
 </section>
-<section id="cost-and-break-even" class="level2">
-<h2 class="anchored" data-anchor-id="cost-and-break-even">Cost and break-even</h2>
-<p>The annual costs are assumptions, so the table reports break-even cost: the most a lever could cost each year and still pay for itself.</p>
+<section id="equal-steps" class="level2">
+<h2 class="anchored" data-anchor-id="equal-steps">Equal steps</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="at">Improvement =</span> label,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Loss avoided per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(reduction), <span class="st">`</span><span class="at">Assumed cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(assumed_cost),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Break-even cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(break_even), <span class="st">`</span><span class="at">Resulting equilibrium</span><span class="st">`</span> <span class="ot">=</span> new_eq</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions_equal <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(label, profile, reduction) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> profile, <span class="at">values_from =</span> reduction) <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(ai)) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Lever =</span> label, <span class="st">`</span><span class="at">AI-assisted crew</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(ai), <span class="st">`</span><span class="at">Human-operated crew</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(human)) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-interventions" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-equal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Loss avoided and break-even cost by improvement
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-equal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Loss avoided when every lever improves by the same share
 </figcaption>
-<div aria-describedby="tbl-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-equal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="cvikyabcem" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cvikyabcem table {
+<div id="edgjielriy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#edgjielriy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cvikyabcem thead, #cvikyabcem tbody, #cvikyabcem tfoot, #cvikyabcem tr, #cvikyabcem td, #cvikyabcem th {
+#edgjielriy thead, #edgjielriy tbody, #edgjielriy tfoot, #edgjielriy tr, #edgjielriy td, #edgjielriy th {
   border-style: none;
 }
 
-#cvikyabcem p {
+#edgjielriy p {
   margin: 0;
   padding: 0;
 }
 
-#cvikyabcem .gt_table {
+#edgjielriy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -342,12 +324,12 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-left-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_caption {
+#edgjielriy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cvikyabcem .gt_title {
+#edgjielriy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -359,7 +341,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-bottom-width: 0;
 }
 
-#cvikyabcem .gt_subtitle {
+#edgjielriy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -371,7 +353,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-top-width: 0;
 }
 
-#cvikyabcem .gt_heading {
+#edgjielriy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -383,13 +365,13 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-right-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_bottom_border {
+#edgjielriy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_col_headings {
+#edgjielriy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -404,7 +386,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-right-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_col_heading {
+#edgjielriy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -424,7 +406,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   overflow-x: hidden;
 }
 
-#cvikyabcem .gt_column_spanner_outer {
+#edgjielriy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -436,15 +418,15 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 4px;
 }
 
-#cvikyabcem .gt_column_spanner_outer:first-child {
+#edgjielriy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cvikyabcem .gt_column_spanner_outer:last-child {
+#edgjielriy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cvikyabcem .gt_column_spanner {
+#edgjielriy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -456,11 +438,11 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   width: 100%;
 }
 
-#cvikyabcem .gt_spanner_row {
+#edgjielriy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cvikyabcem .gt_group_heading {
+#edgjielriy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -486,7 +468,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   text-align: left;
 }
 
-#cvikyabcem .gt_empty_group_heading {
+#edgjielriy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -501,15 +483,15 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   vertical-align: middle;
 }
 
-#cvikyabcem .gt_from_md > :first-child {
+#edgjielriy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cvikyabcem .gt_from_md > :last-child {
+#edgjielriy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cvikyabcem .gt_row {
+#edgjielriy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -528,7 +510,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   overflow-x: hidden;
 }
 
-#cvikyabcem .gt_stub {
+#edgjielriy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -541,7 +523,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 5px;
 }
 
-#cvikyabcem .gt_stub_row_group {
+#edgjielriy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -555,15 +537,15 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   vertical-align: top;
 }
 
-#cvikyabcem .gt_row_group_first td {
+#edgjielriy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cvikyabcem .gt_row_group_first th {
+#edgjielriy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cvikyabcem .gt_summary_row {
+#edgjielriy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -573,16 +555,16 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 5px;
 }
 
-#cvikyabcem .gt_first_summary_row {
+#edgjielriy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_first_summary_row.thick {
+#edgjielriy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cvikyabcem .gt_last_summary_row {
+#edgjielriy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -592,7 +574,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-bottom-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_grand_summary_row {
+#edgjielriy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -602,7 +584,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 5px;
 }
 
-#cvikyabcem .gt_first_grand_summary_row {
+#edgjielriy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -612,7 +594,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-top-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_last_grand_summary_row_top {
+#edgjielriy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -622,11 +604,11 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-bottom-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_striped {
+#edgjielriy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cvikyabcem .gt_table_body {
+#edgjielriy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -635,7 +617,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-bottom-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_footnotes {
+#edgjielriy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -649,7 +631,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-right-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_footnote {
+#edgjielriy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -658,7 +640,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 5px;
 }
 
-#cvikyabcem .gt_sourcenotes {
+#edgjielriy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -672,7 +654,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   border-right-color: #D3D3D3;
 }
 
-#cvikyabcem .gt_sourcenote {
+#edgjielriy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -680,72 +662,636 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
   padding-right: 5px;
 }
 
-#cvikyabcem .gt_left {
+#edgjielriy .gt_left {
   text-align: left;
 }
 
-#cvikyabcem .gt_center {
+#edgjielriy .gt_center {
   text-align: center;
 }
 
-#cvikyabcem .gt_right {
+#edgjielriy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cvikyabcem .gt_font_normal {
+#edgjielriy .gt_font_normal {
   font-weight: normal;
 }
 
-#cvikyabcem .gt_font_bold {
+#edgjielriy .gt_font_bold {
   font-weight: bold;
 }
 
-#cvikyabcem .gt_font_italic {
+#edgjielriy .gt_font_italic {
   font-style: italic;
 }
 
-#cvikyabcem .gt_super {
+#edgjielriy .gt_super {
   font-size: 65%;
 }
 
-#cvikyabcem .gt_footnote_marks {
+#edgjielriy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cvikyabcem .gt_asterisk {
+#edgjielriy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cvikyabcem .gt_indent_1 {
+#edgjielriy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cvikyabcem .gt_indent_2 {
+#edgjielriy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cvikyabcem .gt_indent_3 {
+#edgjielriy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cvikyabcem .gt_indent_4 {
+#edgjielriy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cvikyabcem .gt_indent_5 {
+#edgjielriy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cvikyabcem .katex-display {
+#edgjielriy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cvikyabcem div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#edgjielriy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Lever" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Lever</th>
+<th id="AI-assisted-crew" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">AI-assisted crew</th>
+<th id="Human-operated-crew" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Human-operated crew</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">Observe: detection coverage</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.55M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.51M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Lever">Decide: decision time</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.34M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.16M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">Orient: fewer hair-trigger false alarms</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.09M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.00M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Lever">Act: containment failures</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.09M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.04M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Lever">Orient: triage time</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.09M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.03M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Lever">Act: isolation time</td>
+<td class="gt_row gt_left" headers="AI-assisted-crew">$0.05M</td>
+<td class="gt_row gt_left" headers="Human-operated-crew">$0.01M</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one lever, improved by 25% while everything else stays at its baseline. For times and failure rates, improvement means a cut; for detection, more coverage. The columns show the fall in expected annual loss against each crew. Rows are sorted by the effect against the AI-assisted crew. Orient and Act each appear twice because each contains two separate settings.</p>
+<p><strong>What the table tells you.</strong> Wider detection coverage comes first against both crews, avoiding $0.55M a year against the AI-assisted crew. Faster decisions come second at $0.34M. The other levers are small. Equal relative steps are not equally easy or equally expensive to achieve, so this ranks where the loss is most sensitive, not which investment gives most value for money.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_intervention_curves</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-curves" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels of rising lines, one per crew, showing annual loss avoided as each lever improves. Detection coverage lies above decision time at every step in both panels." width="1500">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="interventions_files/figure-html/fig-curves-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: "><img src="interventions_files/figure-html/fig-curves-1.png" id="fig-curves" class="img-fluid figure-img" alt="Two panels of rising lines, one per crew, showing annual loss avoided as each lever improves. Detection coverage lies above decision time at every step in both panels." width="1500"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> Each panel is one kind of crew. Moving right means a larger relative improvement in one lever, with all others unchanged. Height is the annual loss avoided. Each lever has its own line style and marker, listed above the panels. Where one line sits above another, that lever avoids more loss for the same proportional change. Very large steps may not be achievable in practice.</p>
+<p><strong>What the plot tells you.</strong> Decision time never overtakes detection coverage at any step tested, for either crew. Against the AI-assisted crew, decision time gains quickly up to a halving and then flattens, while detection keeps rising. The remaining levers stay close to the bottom. The order therefore does not depend on choosing a particular step size, although it does depend on the other assumptions.</p>
+</section>
+<section id="one-scenario-assumed-steps" class="level2">
+<h2 class="anchored" data-anchor-id="one-scenario-assumed-steps">One scenario: assumed steps</h2>
+<p>Suppose instead that sign-off takes about 6 hours today and pre-authorization cuts it to 1.5 hours, with each other lever improved by its own assumed step. Backups that an intruder cannot alter are included as a comparator outside the loop.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_interventions</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-interventions" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Paired horizontal bars of annual loss avoided by each improvement for both crews in one scenario. Immutable backups are largest overall." width="1500">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="interventions_files/figure-html/fig-interventions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: "><img src="interventions_files/figure-html/fig-interventions-1.png" id="fig-interventions" class="img-fluid figure-img" alt="Paired horizontal bars of annual loss avoided by each improvement for both crews in one scenario. Immutable backups are largest overall." width="1500"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender’s loop by its own assumed amount. The bottom row, immutable backups, sits outside the loop. Each improvement is tested alone, so the bars should not be added up.</p>
+<p><strong>What the plot tells you.</strong> In this scenario, pre-authorized containment leads the loop changes against the AI-assisted crew at $0.86M, ahead of wider detection at $0.64M. That order comes from the steps chosen: decision time is cut far more than detection is raised. With equal steps, above, the order reverses. Backups avoid more than any loop change for both crews.</p>
+<section id="value-at-assumed-costs" class="level3">
+<h3 class="anchored" data-anchor-id="value-at-assumed-costs">Value at assumed costs</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="at">Improvement =</span> label,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Loss avoided per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(reduction), <span class="st">`</span><span class="at">Assumed cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(assumed_cost),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Net value at assumed cost</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(net_value), <span class="st">`</span><span class="at">Resulting equilibrium</span><span class="st">`</span> <span class="ot">=</span> new_eq</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-interventions" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Scenario loss avoided and net value at assumed costs
+</figcaption>
+<div aria-describedby="tbl-interventions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="wnxphctqem" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wnxphctqem table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#wnxphctqem thead, #wnxphctqem tbody, #wnxphctqem tfoot, #wnxphctqem tr, #wnxphctqem td, #wnxphctqem th {
+  border-style: none;
+}
+
+#wnxphctqem p {
+  margin: 0;
+  padding: 0;
+}
+
+#wnxphctqem .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#wnxphctqem .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#wnxphctqem .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#wnxphctqem .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#wnxphctqem .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#wnxphctqem .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#wnxphctqem .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#wnxphctqem .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#wnxphctqem .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#wnxphctqem .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#wnxphctqem .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#wnxphctqem .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#wnxphctqem .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#wnxphctqem .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#wnxphctqem .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wnxphctqem .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#wnxphctqem .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#wnxphctqem .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#wnxphctqem .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wnxphctqem .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#wnxphctqem .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wnxphctqem .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#wnxphctqem .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wnxphctqem .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wnxphctqem .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wnxphctqem .gt_left {
+  text-align: left;
+}
+
+#wnxphctqem .gt_center {
+  text-align: center;
+}
+
+#wnxphctqem .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#wnxphctqem .gt_font_normal {
+  font-weight: normal;
+}
+
+#wnxphctqem .gt_font_bold {
+  font-weight: bold;
+}
+
+#wnxphctqem .gt_font_italic {
+  font-style: italic;
+}
+
+#wnxphctqem .gt_super {
+  font-size: 65%;
+}
+
+#wnxphctqem .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#wnxphctqem .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#wnxphctqem .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#wnxphctqem .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#wnxphctqem .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#wnxphctqem .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#wnxphctqem .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#wnxphctqem .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#wnxphctqem div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -757,7 +1303,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <th id="Improvement" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Improvement</th>
 <th id="Loss-avoided-per-year" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Loss avoided per year</th>
 <th id="Assumed-cost-per-year" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Assumed cost per year</th>
-<th id="Break-even-cost-per-year" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Break-even cost per year</th>
+<th id="Net-value-at-assumed-cost" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Net value at assumed cost</th>
 <th id="Resulting-equilibrium" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Resulting equilibrium</th>
 </tr>
 </thead>
@@ -765,9 +1311,9 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <tr class="odd">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
 <td class="gt_row gt_left" headers="Improvement">Observe: wider detection coverage</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.58M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.59M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$1.2M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.58M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.61M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 <tr class="even">
@@ -775,23 +1321,23 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <td class="gt_row gt_left" headers="Improvement">Orient: AI-assisted triage</td>
 <td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.09M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.60M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.09M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.51M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
 <td class="gt_row gt_left" headers="Improvement">Decide: pre-authorized containment</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.51M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.52M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.10M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.51M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$0.42M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
 <td class="gt_row gt_left" headers="Improvement">Act: automated isolation</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.14M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.15M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.40M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.14M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.25M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 <tr class="odd">
@@ -799,31 +1345,31 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <td class="gt_row gt_left" headers="Improvement">Outside the loop: immutable backups</td>
 <td class="gt_row gt_left" headers="Loss-avoided-per-year">$1.2M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.50M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$1.2M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$0.74M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
 <td class="gt_row gt_left" headers="Improvement">Observe: wider detection coverage</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.62M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.64M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$1.2M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.62M</td>
-<td class="gt_row gt_left" headers="Resulting-equilibrium">Mixed (hair 33%, fast 80%)</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.56M</td>
+<td class="gt_row gt_left" headers="Resulting-equilibrium">Mixed (hair 33%, fast 78%)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
 <td class="gt_row gt_left" headers="Improvement">Orient: AI-assisted triage</td>
 <td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.34M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.60M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.34M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.26M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Mixed (hair 22%, fast 58%)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
 <td class="gt_row gt_left" headers="Improvement">Decide: pre-authorized containment</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.85M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.86M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.10M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.85M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$0.76M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Quiet)</td>
 </tr>
 <tr class="odd">
@@ -831,15 +1377,15 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <td class="gt_row gt_left" headers="Improvement">Act: automated isolation</td>
 <td class="gt_row gt_left" headers="Loss-avoided-per-year">$0.36M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.40M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$0.36M</td>
-<td class="gt_row gt_left" headers="Resulting-equilibrium">Mixed (hair 24%, fast 85%)</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$-0.04M</td>
+<td class="gt_row gt_left" headers="Resulting-equilibrium">Mixed (hair 24%, fast 83%)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
 <td class="gt_row gt_left" headers="Improvement">Outside the loop: immutable backups</td>
-<td class="gt_row gt_left" headers="Loss-avoided-per-year">$1.7M</td>
+<td class="gt_row gt_left" headers="Loss-avoided-per-year">$1.8M</td>
 <td class="gt_row gt_left" headers="Assumed-cost-per-year">$0.50M</td>
-<td class="gt_row gt_left" headers="Break-even-cost-per-year">$1.7M</td>
+<td class="gt_row gt_left" headers="Net-value-at-assumed-cost">$1.3M</td>
 <td class="gt_row gt_left" headers="Resulting-equilibrium">Pure (Confirm-first, Fast)</td>
 </tr>
 </tbody>
@@ -851,13 +1397,14 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 </figure>
 </div>
 </div>
-<p><strong>How to read the table.</strong> Each row is one improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Break-even cost is the highest yearly price at which it still pays. The last column shows what both sides settle on afterward, including any mix.</p>
-<p><strong>What the table tells you.</strong> Where break-even cost exceeds your real price, the lever pays on these assumptions; where it falls short, it does not. Pre-authorized containment against the AI-assisted crew also ends the posture dilemma: confirm-first becomes fast enough to be the settled choice. Replace the assumed costs with quotes before comparing value for money.</p>
+<p><strong>How to read the table.</strong> Each row is one scenario improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Net value is the first minus the second, so a negative figure means the placeholder price exceeds the benefit. The last column shows what both sides settle on afterward.</p>
+<p><strong>What the table tells you.</strong> Net value rests entirely on the assumed costs, which have no source. Treat it as a template and enter real quotes before comparing value for money. The loss-avoided column does not depend on those prices. It also ignores the worst years, so an improvement with a small average effect could still matter for a board concerned about large losses.</p>
+</section>
 </section>
 <section id="reading-the-decision-result" class="level2">
 <h2 class="anchored" data-anchor-id="reading-the-decision-result">Reading the decision result</h2>
 <p>Pre-authority does not mean removing judgment. It means deciding before the incident which systems may be isolated, on what evidence, by whom, and how to reverse a mistake. That removes the wait for an executive while keeping the check that the alert is real.</p>
-<p>The result is sturdy but not universal. It ranked first among loop changes in 20 of 24 <a href="./robustness.html">sensitivity tests</a>. In the others, wider detection ranked first: when confirmation is already quick, or when the attacker’s behavior shifts in ways that change what can be seen.</p>
+<p>Within the assumed-step scenario, pre-authority ranked first among loop changes in 26 of 30 distinct <a href="./robustness.html">sensitivity scenarios</a> (34 runs). With equal steps, detection ranked first in 30. The model also assumes pre-authorization causes no extra false containments by default, which the sensitivity tests vary.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -870,7 +1417,7 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For lever <span class="math inline">\(k\)</span>, the reduction is <span class="math inline">\(\Delta_k = L^{*} - L^{*}_k\)</span>, where <span class="math inline">\(L^{*}\)</span> is the defender’s annual loss at the worst equilibrium for the defender before the change and <span class="math inline">\(L^{*}_k\)</span> after it. Break-even annual cost equals <span class="math inline">\(\Delta_k\)</span>.</p>
+<p>For lever <span class="math inline">\(k\)</span>, the reduction is <span class="math inline">\(\Delta_k = L^{*} - L^{*}_k\)</span>, where <span class="math inline">\(L^{*}\)</span> is the defender’s annual loss at the worst equilibrium for the defender before the change and <span class="math inline">\(L^{*}_k\)</span> after it. Net value is <span class="math inline">\(\Delta_k\)</span> minus the assumed annual cost.</p>
 </div>
 </div>
 </div>
@@ -878,9 +1425,9 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
 <section id="what-this-means-for-the-board" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means-for-the-board">What this means for the board</h2>
 <ul>
-<li>Approve pre-authorized containment for defined systems, with a reversal plan.</li>
+<li>Fund wider detection, and grant containment authority in advance where sign-off is slow.</li>
+<li>Define which systems that authority covers, and how to reverse a mistake.</li>
 <li>Fund immutable backups and test restoring from them.</li>
-<li>Keep investing in detection; it matters for both kinds of crew.</li>
 <li>Ask for real costs before ranking by value for money.</li>
 </ul>
 
@@ -1353,76 +1900,106 @@ Table&nbsp;1: Loss avoided and break-even cost by improvement
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Which part of the loop to fix"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: one improvement at a time"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>Inside the loop, fix the decision first against an AI-assisted crew; outside it, immutable backups do more than any single loop change.</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## The test</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>Each lever is improved by one step, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. Backups that an intruder cannot alter are included as a comparator outside the loop.</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-interventions</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Paired horizontal bars of annual loss avoided by each improvement for both crews. Pre-authorized containment is largest inside the loop for the AI-assisted crew, and immutable backups are largest overall."</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_interventions</span>(res)</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender's loop. The bottom row, immutable backups, sits outside the loop and is shown for comparison. Each improvement is tested alone, so the bars should not be added up.</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Against the AI-assisted crew, pre-authorized containment leads the loop changes at <span class="in">`r fmt_musd(n$decide_a)`</span>, ahead of wider detection at <span class="in">`r fmt_musd(n$observe_a)`</span>. Against the human crew the two are close, with detection slightly ahead. As the attacker speeds up, the decision step matters more. Backups beat every loop change for both crews.</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cost and break-even</span></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>The annual costs are assumptions, so the table reports break-even cost: the most a lever could cost each year and still pay for itself.</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-interventions</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Loss avoided and break-even cost by improvement"</span></span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions <span class="sc">|&gt;</span></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="at">Improvement =</span> label,</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Loss avoided per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(reduction), <span class="st">`</span><span class="at">Assumed cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(assumed_cost),</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Break-even cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(break_even), <span class="st">`</span><span class="at">Resulting equilibrium</span><span class="st">`</span> <span class="ot">=</span> new_eq</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Break-even cost is the highest yearly price at which it still pays. The last column shows what both sides settle on afterward, including any mix.</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Where break-even cost exceeds your real price, the lever pays on these assumptions; where it falls short, it does not. Pre-authorized containment against the AI-assisted crew also ends the posture dilemma: confirm-first becomes fast enough to be the settled choice. Replace the assumed costs with quotes before comparing value for money.</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading the decision result</span></span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>Pre-authority does not mean removing judgment. It means deciding before the incident which systems may be isolated, on what evidence, by whom, and how to reverse a mistake. That removes the wait for an executive while keeping the check that the alert is real.</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>The result is sturdy but not universal. It ranked first among loop changes in <span class="in">`r n$n_decide`</span> of <span class="in">`r n$n_runs`</span> <span class="co">[</span><span class="ot">sensitivity tests</span><span class="co">](robustness.qmd)</span>. In the others, wider detection ranked first: when confirmation is already quick, or when the attacker's behavior shifts in ways that change what can be seen.</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>For lever $k$, the reduction is $\Delta_k = L^{*} - L^{*}_k$, where $L^{*}$ is the defender's annual loss at the worst equilibrium for the defender before the change and $L^{*}_k$ after it. Break-even annual cost equals $\Delta_k$.</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Approve pre-authorized containment for defined systems, with a reversal plan.</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fund immutable backups and test restoring from them.</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep investing in detection; it matters for both kinds of crew.</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ask for real costs before ranking by value for money.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Which part of the loop to fix"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: one improvement at a time"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>Inside the loop, detection coverage pays most for an equal improvement; pre-authority matters most where sign-off is slow. Outside it, immutable backups do more than any loop change.</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## The test</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>Each lever is improved on its own, the game is solved again so the attacker can respond, and the fall in expected annual loss is recorded. The comparison comes in two forms. The first improves every lever by the same relative step, so no lever gets a head start. The second is one scenario with a different, assumed step for each.</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Equal steps</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-equal</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Loss avoided when every lever improves by the same share"</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions_equal <span class="sc">|&gt;</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(label, profile, reduction) <span class="sc">|&gt;</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> profile, <span class="at">values_from =</span> reduction) <span class="sc">|&gt;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(ai)) <span class="sc">|&gt;</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Lever =</span> label, <span class="st">`</span><span class="at">AI-assisted crew</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(ai), <span class="st">`</span><span class="at">Human-operated crew</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(human)) <span class="sc">|&gt;</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one lever, improved by <span class="in">`r fmt_pct(P$meta$equal_step)`</span> while everything else stays at its baseline. For times and failure rates, improvement means a cut; for detection, more coverage. The columns show the fall in expected annual loss against each crew. Rows are sorted by the effect against the AI-assisted crew. Orient and Act each appear twice because each contains two separate settings.</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Wider detection coverage comes first against both crews, avoiding <span class="in">`r fmt_musd(n$eq_observe_a)`</span> a year against the AI-assisted crew. Faster decisions come second at <span class="in">`r fmt_musd(n$eq_decide_a)`</span>. The other levers are small. Equal relative steps are not equally easy or equally expensive to achieve, so this ranks where the loss is most sensitive, not which investment gives most value for money.</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-curves</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two panels of rising lines, one per crew, showing annual loss avoided as each lever improves. Detection coverage lies above decision time at every step in both panels."</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_intervention_curves</span>(res)</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each panel is one kind of crew. Moving right means a larger relative improvement in one lever, with all others unchanged. Height is the annual loss avoided. Each lever has its own line style and marker, listed above the panels. Where one line sits above another, that lever avoids more loss for the same proportional change. Very large steps may not be achievable in practice.</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Decision time never overtakes detection coverage at any step tested, for either crew. Against the AI-assisted crew, decision time gains quickly up to a halving and then flattens, while detection keeps rising. The remaining levers stay close to the bottom. The order therefore does not depend on choosing a particular step size, although it does depend on the other assumptions.</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## One scenario: assumed steps</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>Suppose instead that sign-off takes about <span class="in">`r sprintf("%.0f", P$defender$decide_confirm_median_h)`</span> hours today and pre-authorization cuts it to <span class="in">`r sprintf("%.1f", P$interventions$decide_preauth$decide_confirm_median_h)`</span> hours, with each other lever improved by its own assumed step. Backups that an intruder cannot alter are included as a comparator outside the loop.</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-interventions</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Paired horizontal bars of annual loss avoided by each improvement for both crews in one scenario. Immutable backups are largest overall."</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_interventions</span>(res)</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each pair of bars is one improvement, with one bar per kind of crew, colored as in the legend and labeled human or AI. Longer bars mean more annual loss avoided. The top group changes a step of the defender's loop by its own assumed amount. The bottom row, immutable backups, sits outside the loop. Each improvement is tested alone, so the bars should not be added up.</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** In this scenario, pre-authorized containment leads the loop changes against the AI-assisted crew at <span class="in">`r fmt_musd(n$decide_a)`</span>, ahead of wider detection at <span class="in">`r fmt_musd(n$observe_a)`</span>. That order comes from the steps chosen: decision time is cut far more than detection is raised. With equal steps, above, the order reverses. Backups avoid more than any loop change for both crews.</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="fu">### Value at assumed costs</span></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-interventions</span></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Scenario loss avoided and net value at assumed costs"</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>interventions <span class="sc">|&gt;</span></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>    <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="at">Improvement =</span> label,</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Loss avoided per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(reduction), <span class="st">`</span><span class="at">Assumed cost per year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(assumed_cost),</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Net value at assumed cost</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(net_value), <span class="st">`</span><span class="at">Resulting equilibrium</span><span class="st">`</span> <span class="ot">=</span> new_eq</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one scenario improvement against one crew. Loss avoided is the fall in expected annual loss. Assumed cost is a placeholder for what the improvement might cost each year. Net value is the first minus the second, so a negative figure means the placeholder price exceeds the benefit. The last column shows what both sides settle on afterward.</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Net value rests entirely on the assumed costs, which have no source. Treat it as a template and enter real quotes before comparing value for money. The loss-avoided column does not depend on those prices. It also ignores the worst years, so an improvement with a small average effect could still matter for a board concerned about large losses.</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading the decision result</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>Pre-authority does not mean removing judgment. It means deciding before the incident which systems may be isolated, on what evidence, by whom, and how to reverse a mistake. That removes the wait for an executive while keeping the check that the alert is real.</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>Within the assumed-step scenario, pre-authority ranked first among loop changes in <span class="in">`r n$d_decide`</span> of <span class="in">`r n$n_distinct`</span> distinct <span class="co">[</span><span class="ot">sensitivity scenarios</span><span class="co">](robustness.qmd)</span> (<span class="in">`r n$n_runs`</span> runs). With equal steps, detection ranked first in <span class="in">`r n$d_equal_observe`</span>. The model also assumes pre-authorization causes no extra false containments by default, which the sensitivity tests vary.</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>For lever $k$, the reduction is $\Delta_k = L^{*} - L^{*}_k$, where $L^{*}$ is the defender's annual loss at the worst equilibrium for the defender before the change and $L^{*}_k$ after it. Net value is $\Delta_k$ minus the assumed annual cost.</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fund wider detection, and grant containment authority in advance where sign-off is slow.</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Define which systems that authority covers, and how to reverse a mistake.</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Fund immutable backups and test restoring from them.</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ask for real costs before ranking by value for money.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -21,13 +21,13 @@ The direction of the main findings survives changes to single assumptions; the e
 
 ```{r}
 #| label: fig-tornado
-#| fig-alt: "Tornado chart of expected annual loss for low and high values of each input. Attack rate and the two loss sizes move the result far more than the others."
+#| fig-alt: "Tornado chart of expected annual loss for low and high values of each input. Attack rate and the loss sizes and spreads move the result far more than the others."
 plot_tornado(res)
 ```
 
 **How to read the plot.** Each row is one input that was set low, then high, with everything else unchanged. The bars start at the baseline, the dashed line, and end at the new expected annual loss against the AI-assisted crew. Inputs are sorted by how far the result swings, so the ones that matter most for the dollar figure are at the top.
 
-**What the plot tells you.** How often attacks happen and how much data theft and encryption cost dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.
+**What the plot tells you.** How often attacks happen, how much data theft and encryption cost and how widely those costs vary dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.
 
 ## Do the claims survive?
 
@@ -41,14 +41,50 @@ res$robustness |>
     `Human crew: confirm-first` = tick(human_confirm),
     `AI crew costs more` = tick(ai_human_ratio > 1),
     `AI crew: a mix appears` = tick(ai_max_p_hair > 0),
-    `Decide leads in-loop fixes` = tick(top_in_loop_ai == "decide_preauth")
+    `Decide leads, assumed steps` = tick(top_in_loop_ai == "decide_preauth"),
+    `Observe leads, equal steps` = tick(top_equal_ai == "observe")
   ) |>
   house_gt()
 ```
 
-**How to read the table.** Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The four claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and pre-authority as the top loop fix.
+**How to read the table.** Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The five claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and which loop fix comes first under assumed and under equal steps.
 
-**What the table tells you.** The first two claims hold in every row; the AI-to-human loss ratio stays between `r sprintf("%.2f", n$ratio[1])` and `r sprintf("%.2f", n$ratio[2])`. The mix often disappears, so the dilemma is real in the baseline but sensitive. Pre-authority leads in `r n$n_decide` of `r n$n_runs` runs. Only one input moves at a time, so combined changes are untested.
+**What the table tells you.** The first two claims hold in every row; the AI-to-human loss ratio stays between `r sprintf("%.2f", n$ratio[1])` and `r sprintf("%.2f", n$ratio[2])`. Some runs reach identical ratios, leaving `r n$n_distinct` distinct scenarios in `r n$n_runs` runs. Pre-authority leads under assumed steps in `r n$d_decide`, detection under equal steps in `r n$d_equal_observe`, and the mix disappears in `r n$d_no_mix`. Only one input moves at a time, so combined changes are untested.
+
+## Two inputs at once
+
+```{r}
+#| label: tbl-2way
+#| tbl-cap: "Selected pairs of inputs moved together"
+res$robustness_2way |>
+  dplyr::transmute(
+    `Inputs moved together` = pair,
+    `Human crew: confirm-first` = tick(human_confirm),
+    `AI crew: a mix appears` = tick(ai_max_p_hair > 0),
+    `Top fix, assumed steps` = vapply(top_in_loop_ai, \(i) P$interventions[[i]]$label, character(1)),
+    `AI crew loss` = fmt_musd(ai_eq_loss)
+  ) |>
+  house_gt()
+```
+
+**How to read the table.** Each row moves two inputs together and leaves the rest at baseline. The pairs were chosen because they could plausibly shift the answer in the same direction. The columns show whether confirm-first still wins against the human crew, whether a mixed posture appears against the AI-assisted crew, which loop fix comes first under assumed steps, and the expected annual loss.
+
+**What the table tells you.** When sign-off is quicker or the AI crew is noisier and more persistent, detection overtakes pre-authority even with the assumed steps. Heavier loss spreads raise the AI-crew loss to `r fmt_musd(res$robustness_2way$ai_eq_loss[res$robustness_2way$pair == "Both loss spreads high"])` without changing the confirm-first result. Only these pairs were tested, so other combinations could behave differently.
+
+## Bad years
+
+```{r}
+#| label: tbl-tails
+#| tbl-cap: "Tail losses under alternative assumptions"
+res$tails |>
+  dplyr::transmute(Case = case, Crew = PROFILE_LABELS[profile], `Expected annual loss` = fmt_musd(EAL),
+                   `One-in-twenty-year loss` = fmt_musd(P95), `One-in-a-hundred-year loss` = fmt_musd(P99)) |>
+  house_gt()
+```
+
+**How to read the table.** Each row is one set of assumptions for one crew. Correlated severities means an incident with a costly theft tends also to have costly encryption. Drawing the posture per incident means a mixed policy is rolled afresh each time, not once a year. The columns give the average year and two levels of bad year.
+
+**What the table tells you.** Correlation leaves the average almost unchanged but raises the rare years, taking the AI-assisted one-in-a-hundred-year loss from `r fmt_musd(res$tails$P99[res$tails$case == "Baseline" & res$tails$profile == "ai"])` to `r fmt_musd(res$tails$P99[res$tails$case == "Correlated loss severities" & res$tails$profile == "ai"])`. How often the posture is drawn matters little. Loss spreads, tested in the chart above, move these tail figures far more.
 
 ## Diagnostics
 
@@ -60,9 +96,9 @@ res$diagnostics |>
   house_gt()
 ```
 
-**How to read the table.** Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, repeatability and agreement with an independent Python version of the model.
+**How to read the table.** Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, stability across random seeds and agreement with an independent Python version of the model.
 
-**What the table tells you.** `r sum(res$diagnostics$pass)` of `r nrow(res$diagnostics)` checks pass, the last one with a documented exception described below. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.
+**What the table tells you.** `r sum(res$diagnostics$pass)` of `r nrow(res$diagnostics)` checks pass, the Python comparison with a documented exception described below. That comparison uses the model as first built, without ransom in the loss or the later sensitivity tests. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.
 
 ### The one disagreement
 
@@ -76,8 +112,11 @@ In the [game page's](game.qmd) grid of speeds and costs, one square differs betw
 4. Each side has only two options. Real postures are tiered, and real attackers change pace within one intrusion.
 5. The AI-assisted profile is a scenario anchored to the fastest observed cases and one vendor simulation.
 6. Mixed-equilibrium proportions are fragile and illustrative, not prescriptive.
-7. Intervention costs are assumptions, so only break-even costs are shown.
-8. Data-theft and downtime losses are treated as independent, which may understate bad years.
+7. Intervention costs are assumptions, so net values are illustrative.
+8. Data-theft and encryption losses are independent by default. Correlating them raises the AI-assisted one-in-a-hundred-year loss from `r fmt_musd(res$tails$P99[res$tails$case == "Baseline" & res$tails$profile == "ai"])` to `r fmt_musd(res$tails$P99[res$tails$case == "Correlated loss severities" & res$tails$profile == "ai"])`.
+9. The theft and encryption losses may double count disruption cost.
+10. Detection during encryption earns no credit.
+11. The AI stage-speed multipliers are assumptions and drive most of the AI premium.
 
 ::: {.callout-note collapse="true" icon="false"}
 ## Show the math
@@ -88,4 +127,4 @@ Monte Carlo standard error of the mean annual loss is $\text{sd}(\text{annual lo
 
 - Rely on the direction of the findings more than the figures.
 - Replace attack frequency and loss sizes with your own estimates first.
-- Ask for combined stress tests before large commitments.
+- Before large commitments, confirm your own sign-off time: a quicker one changes which fix comes first.

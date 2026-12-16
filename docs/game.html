@@ -213,6 +213,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-game" id="toc-the-game" class="nav-link active" data-scroll-target="#the-game">The game</a></li>
+  <li><a href="#how-much-the-dilemma-is-worth" id="toc-how-much-the-dilemma-is-worth" class="nav-link" data-scroll-target="#how-much-the-dilemma-is-worth">How much the dilemma is worth</a></li>
   <li><a href="#where-the-answer-changes" id="toc-where-the-answer-changes" class="nav-link" data-scroll-target="#where-the-answer-changes">Where the answer changes</a></li>
   <li><a href="#what-this-means-for-the-board" id="toc-what-this-means-for-the-board" class="nav-link" data-scroll-target="#what-this-means-for-the-board">What this means for the board</a></li>
   </ul>
@@ -251,7 +252,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Against a human-operated crew the choice is settled; against an AI-assisted crew every fixed posture can be exploited.</p>
+<p>Against a human-operated crew the choice is settled; against an AI-assisted crew no fixed posture is stable, but the difference is small.</p>
 </div>
 </div>
 <section id="the-game" class="level2">
@@ -276,7 +277,7 @@ Figure&nbsp;1
 </div>
 </div>
 <p><strong>How to read the plot.</strong> Rows are the defender’s posture and columns the attacker’s tempo. Each box shows what the defender loses in a year and what the attacker earns per incident. Vertical arrows point to the defender’s better posture for that tempo; horizontal arrows point to the attacker’s better tempo for that posture. A black outline marks a pure equilibrium.</p>
-<p><strong>What the plot tells you.</strong> All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in 24 of 24 sensitivity tests, which makes it the sturdiest posture finding in the study.</p>
+<p><strong>What the plot tells you.</strong> All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in 30 of 30 distinct sensitivity scenarios (34 runs), which makes it the sturdiest posture finding in the study.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Display code</summary>
@@ -298,12 +299,532 @@ Figure&nbsp;2
 <p><strong>How to read the plot.</strong> The layout matches the grid above: rows for the defender, columns for the attacker, loss and earnings in each box, and arrows showing each side’s better reply. Darker boxes cost the defender more. Here no box has a black outline, because no single pair of choices is stable.</p>
 <p><strong>What the plot tells you.</strong> The arrows run in a circle. Whatever one side settles on, the other has a reason to move. The only equilibrium is mixed, with the defender on hair-trigger about 30% of the time. Across sensitivity tests that share ranged from 0% to 80%. Report the dilemma, not the percentage.</p>
 </section>
+<section id="how-much-the-dilemma-is-worth" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-the-dilemma-is-worth">How much the dilemma is worth</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>eq_ai <span class="ot">&lt;-</span> res<span class="sc">$</span>equilibria<span class="sc">$</span>ai</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">How the posture is chosen</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Both sides choose at once (mixed equilibrium)"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Defender announces one fixed posture"</span>, <span class="st">"Defender announces a mix"</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Hair-trigger share</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_pct</span>(<span class="fu">c</span>(n<span class="sc">$</span>hair, <span class="fu">as.numeric</span>(eq_ai<span class="sc">$</span>commit_posture <span class="sc">==</span> <span class="st">"hair"</span>), eq_ai<span class="sc">$</span>stackelberg_p_hair)),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"$%.2fM"</span>, <span class="fu">c</span>(n<span class="sc">$</span>eal_a, eq_ai<span class="sc">$</span>best_pure_commit, eq_ai<span class="sc">$</span>stackelberg))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-commit" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-commit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Annual loss under different ways of choosing a posture, AI-assisted crew
+</figcaption>
+<div aria-describedby="tbl-commit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="fxkgmboqps" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fxkgmboqps table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#fxkgmboqps thead, #fxkgmboqps tbody, #fxkgmboqps tfoot, #fxkgmboqps tr, #fxkgmboqps td, #fxkgmboqps th {
+  border-style: none;
+}
+
+#fxkgmboqps p {
+  margin: 0;
+  padding: 0;
+}
+
+#fxkgmboqps .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#fxkgmboqps .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#fxkgmboqps .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#fxkgmboqps .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#fxkgmboqps .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#fxkgmboqps .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#fxkgmboqps .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#fxkgmboqps .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#fxkgmboqps .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#fxkgmboqps .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#fxkgmboqps .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#fxkgmboqps .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#fxkgmboqps .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#fxkgmboqps .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#fxkgmboqps .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fxkgmboqps .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#fxkgmboqps .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#fxkgmboqps .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#fxkgmboqps .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fxkgmboqps .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#fxkgmboqps .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fxkgmboqps .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#fxkgmboqps .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fxkgmboqps .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fxkgmboqps .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fxkgmboqps .gt_left {
+  text-align: left;
+}
+
+#fxkgmboqps .gt_center {
+  text-align: center;
+}
+
+#fxkgmboqps .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#fxkgmboqps .gt_font_normal {
+  font-weight: normal;
+}
+
+#fxkgmboqps .gt_font_bold {
+  font-weight: bold;
+}
+
+#fxkgmboqps .gt_font_italic {
+  font-style: italic;
+}
+
+#fxkgmboqps .gt_super {
+  font-size: 65%;
+}
+
+#fxkgmboqps .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#fxkgmboqps .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#fxkgmboqps .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#fxkgmboqps .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#fxkgmboqps .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#fxkgmboqps .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#fxkgmboqps .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#fxkgmboqps .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#fxkgmboqps div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="How-the-posture-is-chosen" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">How the posture is chosen</th>
+<th id="Hair-trigger-share" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Hair-trigger share</th>
+<th id="Expected-annual-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Expected annual loss</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="How-the-posture-is-chosen">Both sides choose at once (mixed equilibrium)</td>
+<td class="gt_row gt_right" headers="Hair-trigger-share">30%</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.35M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="How-the-posture-is-chosen">Defender announces one fixed posture</td>
+<td class="gt_row gt_right" headers="Hair-trigger-share">0%</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.41M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="How-the-posture-is-chosen">Defender announces a mix</td>
+<td class="gt_row gt_right" headers="Hair-trigger-share">30%</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.33M</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one way the defender could settle on a posture. The first is the game above, where neither side knows the other’s choice. In the other two, the defender declares a policy first and the attacker, knowing it, picks the reply that pays best. The columns give the share of time on hair-trigger and the resulting yearly loss.</p>
+<p><strong>What the table tells you.</strong> Committing to one fixed posture costs $0.06M a year more than the mixed equilibrium, about 0.7% of expected loss. Announcing a mix does slightly better than either. The dilemma exists in the model, but its money value is small. The mix also disappears in 7 of 30 distinct sensitivity scenarios.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why a leader and follower may fit better
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A containment posture is a standing policy that an attacker can often observe or infer. That resembles a game in which the defender moves first and the attacker replies, known as a Stackelberg game, more than one in which both choose at once. Here the two give nearly the same loss.</p>
+</div>
+</div>
+</section>
 <section id="where-the-answer-changes" class="level2">
 <h2 class="anchored" data-anchor-id="where-the-answer-changes">Where the answer changes</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_regime</span>(res, P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_regime</span>(res, P)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-regime" class="quarto-float quarto-figure quarto-figure-center anchored" width="1500" alt="Grid of hair-trigger shares by attacker speed and false-alarm cost. The share is zero for slow attackers or costly false alarms and above zero toward fast attackers and cheap false alarms.">
@@ -334,7 +855,7 @@ Figure&nbsp;3
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -343,7 +864,7 @@ Figure&nbsp;3
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Let <span class="math inline">\(U\)</span> be the attacker’s payoffs and <span class="math inline">\(L\)</span> the defender’s losses, rows (hair, confirm) and columns (fast, quiet). The mixed equilibrium is <span class="math display">\[p_{\text{hair}} = \frac{U_{22} - U_{21}}{(U_{11} - U_{12}) - (U_{21} - U_{22})}, \qquad q_{\text{fast}} = \frac{L_{22} - L_{12}}{(L_{11} - L_{21}) - (L_{12} - L_{22})}\]</span> and is accepted only if both lie strictly inside the unit interval.</p>
 </div>
@@ -827,78 +1348,102 @@ Figure&nbsp;3
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Posture against tempo"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: what each side would settle on"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>Against a human-operated crew the choice is settled; against an AI-assisted crew every fixed posture can be exploited.</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## The game</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>The defender picks hair-trigger or confirm-first. The attacker picks fast and loud or slow and quiet. The defender wants the smallest annual loss; the attacker wants the largest return per incident, net of effort and the risk of being caught. An **equilibrium** is a pair of choices where neither side gains by changing alone. It is **pure** if each side picks one option and **mixed** if a side must vary its choice unpredictably.</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-payoff-human</span></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two-by-two payoff grid for the human-operated crew, with arrows leading to the outlined cell where the defender confirms first and the attacker moves fast."</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_payoffs</span>(res, <span class="st">"human"</span>)</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Rows are the defender's posture and columns the attacker's tempo. Each box shows what the defender loses in a year and what the attacker earns per incident. Vertical arrows point to the defender's better posture for that tempo; horizontal arrows point to the attacker's better tempo for that posture. A black outline marks a pure equilibrium.</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in <span class="in">`r n$n_human_confirm`</span> of <span class="in">`r n$n_runs`</span> sensitivity tests, which makes it the sturdiest posture finding in the study.</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-payoff-ai</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two-by-two payoff grid for the AI-assisted crew, with arrows forming a cycle, so no single cell is stable."</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_payoffs</span>(res, <span class="st">"ai"</span>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The layout matches the grid above: rows for the defender, columns for the attacker, loss and earnings in each box, and arrows showing each side's better reply. Darker boxes cost the defender more. Here no box has a black outline, because no single pair of choices is stable.</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The arrows run in a circle. Whatever one side settles on, the other has a reason to move. The only equilibrium is mixed, with the defender on hair-trigger about <span class="in">`r fmt_pct(n$hair)`</span> of the time. Across sensitivity tests that share ranged from <span class="in">`r fmt_pct(n$hair_range[1])`</span> to <span class="in">`r fmt_pct(n$hair_range[2])`</span>. Report the dilemma, not the percentage.</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the answer changes</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-regime</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Grid of hair-trigger shares by attacker speed and false-alarm cost. The share is zero for slow attackers or costly false alarms and above zero toward fast attackers and cheap false alarms."</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_regime</span>(res, P)</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each square is a different world: rows set how fast the attacker is, columns set what one mistaken containment costs. The number is how often the defender would use hair-trigger at equilibrium. Zero means confirm-first every time. Darker squares mean more hair-trigger. The starred square sits on the boundary between the two answers.</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Hair-trigger appears toward the lower left, where attacks are fast and mistakes cheap. Within a row, the share barely changes wherever it is above zero. Cost decides whether a mix exists at all, not what the mix is. To justify any hair-trigger, an organization needs both a fast adversary and a tolerable cost of being wrong.</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false"}</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why the defender's mix ignores the defender's cost</span></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>In a mixed equilibrium each side chooses its mix to leave the *other* side with no preference. The defender's hair-trigger share is therefore set by the attacker's payoffs. Changing the defender's false-alarm cost changes how often the attacker goes fast, until the cost is high enough that the mix disappears altogether.</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>Let $U$ be the attacker's payoffs and $L$ the defender's losses, rows (hair, confirm) and columns (fast, quiet). The mixed equilibrium is</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>$$p_{\text{hair}} = \frac{U_{22} - U_{21}}{(U_{11} - U_{12}) - (U_{21} - U_{22})}, \qquad q_{\text{fast}} = \frac{L_{22} - L_{12}}{(L_{11} - L_{21}) - (L_{12} - L_{22})}$$</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>and is accepted only if both lie strictly inside the unit interval.</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Against today's human-operated crews, avoid a blanket hair-trigger.</span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Against faster crews, a fixed rule can be gamed; vary by system sensitivity or speed up confirmation.</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do not write the model's mix percentages into policy.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Posture against tempo"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: what each side would settle on"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>Against a human-operated crew the choice is settled; against an AI-assisted crew no fixed posture is stable, but the difference is small.</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## The game</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>The defender picks hair-trigger or confirm-first. The attacker picks fast and loud or slow and quiet. The defender wants the smallest annual loss; the attacker wants the largest return per incident, net of effort and the risk of being caught. An **equilibrium** is a pair of choices where neither side gains by changing alone. It is **pure** if each side picks one option and **mixed** if a side must vary its choice unpredictably.</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-payoff-human</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two-by-two payoff grid for the human-operated crew, with arrows leading to the outlined cell where the defender confirms first and the attacker moves fast."</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_payoffs</span>(res, <span class="st">"human"</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Rows are the defender's posture and columns the attacker's tempo. Each box shows what the defender loses in a year and what the attacker earns per incident. Vertical arrows point to the defender's better posture for that tempo; horizontal arrows point to the attacker's better tempo for that posture. A black outline marks a pure equilibrium.</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** All arrows lead to one box: the defender confirms first and the attacker moves fast. Confirm-first is cheaper whichever tempo the attacker chooses, so the defender has no reason to change. This result held in <span class="in">`r n$d_human_confirm`</span> of <span class="in">`r n$n_distinct`</span> distinct sensitivity scenarios (<span class="in">`r n$n_runs`</span> runs), which makes it the sturdiest posture finding in the study.</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-payoff-ai</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two-by-two payoff grid for the AI-assisted crew, with arrows forming a cycle, so no single cell is stable."</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_payoffs</span>(res, <span class="st">"ai"</span>)</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The layout matches the grid above: rows for the defender, columns for the attacker, loss and earnings in each box, and arrows showing each side's better reply. Darker boxes cost the defender more. Here no box has a black outline, because no single pair of choices is stable.</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The arrows run in a circle. Whatever one side settles on, the other has a reason to move. The only equilibrium is mixed, with the defender on hair-trigger about <span class="in">`r fmt_pct(n$hair)`</span> of the time. Across sensitivity tests that share ranged from <span class="in">`r fmt_pct(n$hair_range[1])`</span> to <span class="in">`r fmt_pct(n$hair_range[2])`</span>. Report the dilemma, not the percentage.</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## How much the dilemma is worth</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-commit</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Annual loss under different ways of choosing a posture, AI-assisted crew"</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>eq_ai <span class="ot">&lt;-</span> res<span class="sc">$</span>equilibria<span class="sc">$</span>ai</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">How the posture is chosen</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Both sides choose at once (mixed equilibrium)"</span>,</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>                                  <span class="st">"Defender announces one fixed posture"</span>, <span class="st">"Defender announces a mix"</span>),</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Hair-trigger share</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_pct</span>(<span class="fu">c</span>(n<span class="sc">$</span>hair, <span class="fu">as.numeric</span>(eq_ai<span class="sc">$</span>commit_posture <span class="sc">==</span> <span class="st">"hair"</span>), eq_ai<span class="sc">$</span>stackelberg_p_hair)),</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"$%.2fM"</span>, <span class="fu">c</span>(n<span class="sc">$</span>eal_a, eq_ai<span class="sc">$</span>best_pure_commit, eq_ai<span class="sc">$</span>stackelberg))</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one way the defender could settle on a posture. The first is the game above, where neither side knows the other's choice. In the other two, the defender declares a policy first and the attacker, knowing it, picks the reply that pays best. The columns give the share of time on hair-trigger and the resulting yearly loss.</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Committing to one fixed posture costs <span class="in">`r fmt_musd(n$dilemma)`</span> a year more than the mixed equilibrium, about <span class="in">`r sprintf("%.1f%%", 100 * n$dilemma_share)`</span> of expected loss. Announcing a mix does slightly better than either. The dilemma exists in the model, but its money value is small. The mix also disappears in <span class="in">`r n$d_no_mix`</span> of <span class="in">`r n$n_distinct`</span> distinct sensitivity scenarios.</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false"}</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why a leader and follower may fit better</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>A containment posture is a standing policy that an attacker can often observe or infer. That resembles a game in which the defender moves first and the attacker replies, known as a Stackelberg game, more than one in which both choose at once. Here the two give nearly the same loss.</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Where the answer changes</span></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-regime</span></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Grid of hair-trigger shares by attacker speed and false-alarm cost. The share is zero for slow attackers or costly false alarms and above zero toward fast attackers and cheap false alarms."</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_regime</span>(res, P)</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each square is a different world: rows set how fast the attacker is, columns set what one mistaken containment costs. The number is how often the defender would use hair-trigger at equilibrium. Zero means confirm-first every time. Darker squares mean more hair-trigger. The starred square sits on the boundary between the two answers.</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Hair-trigger appears toward the lower left, where attacks are fast and mistakes cheap. Within a row, the share barely changes wherever it is above zero. Cost decides whether a mix exists at all, not what the mix is. To justify any hair-trigger, an organization needs both a fast adversary and a tolerable cost of being wrong.</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false"}</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why the defender's mix ignores the defender's cost</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>In a mixed equilibrium each side chooses its mix to leave the *other* side with no preference. The defender's hair-trigger share is therefore set by the attacker's payoffs. Changing the defender's false-alarm cost changes how often the attacker goes fast, until the cost is high enough that the mix disappears altogether.</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>Let $U$ be the attacker's payoffs and $L$ the defender's losses, rows (hair, confirm) and columns (fast, quiet). The mixed equilibrium is</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>$$p_{\text{hair}} = \frac{U_{22} - U_{21}}{(U_{11} - U_{12}) - (U_{21} - U_{22})}, \qquad q_{\text{fast}} = \frac{L_{22} - L_{12}}{(L_{11} - L_{21}) - (L_{12} - L_{22})}$$</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>and is accepted only if both lie strictly inside the unit interval.</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Against today's human-operated crews, avoid a blanket hair-trigger.</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Against faster crews, a fixed rule can be gamed; vary by system sensitivity or speed up confirmation.</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do not write the model's mix percentages into policy.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

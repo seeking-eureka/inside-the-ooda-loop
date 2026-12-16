@@ -39,6 +39,20 @@ plot_survival(res)
 
 **What the plot tells you.** The AI-assisted curve sits to the left almost everywhere, so the defender has much less time. Half of its thefts are complete much sooner than half of the human crew's. Both curves have a shelf in the middle, because a quarter of crews are very fast in either case. The gap is largest for the typical, slower crew.
 
+## Which change matters most
+
+```{r}
+#| label: tbl-decomposition
+#| tbl-cap: "Parts of the AI premium"
+res$decomposition |>
+  dplyr::transmute(Configuration = configuration, `Expected annual loss` = sprintf("$%.2fM", loss)) |>
+  house_gt()
+```
+
+**How to read the table.** Each row switches on part of the AI-assisted profile, and the last column shows expected annual loss with both sides at equilibrium. The first row is the human-operated crew for reference. Speed means shorter attacker stages, persistence means surviving containment more often, and noise means being somewhat easier to detect. The parts interact, so their separate effects do not add up.
+
+**What the table tells you.** Speed alone accounts for nearly the whole premium. Persistence adds to it, and the extra noise takes roughly that much away again. In this study, AI-assisted therefore mostly means faster. The stage-speed multipliers are scenario assumptions rather than measurements, so the size of the premium is only as reliable as they are.
+
 ## When does a hair-trigger start to pay?
 
 To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew's extra noise and persistence. The two postures are then compared against a fast attacker.
@@ -51,7 +65,7 @@ plot_frontier(res)
 
 **How to read the plot.** Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.
 
-**What the plot tells you.** Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about `r fmt_x(round(n$cross, 2))` of human stage time, hair-trigger is cheaper. The crossover depends on the assumed cost of a false alarm and on the decision delay, so treat it as a zone rather than a threshold.
+**What the plot tells you.** Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about `r fmt_x(round(n$cross, 2))` of human stage time, hair-trigger is cheaper. Across the tested false-alarm costs, the crossover ranges from `r fmt_x(round(n$cross_range[1], 2))` to `r fmt_x(round(n$cross_range[2], 2))`, and at `r n$n_no_cross` of the costs there is none. It also depends on the decision delay and assumes a fast attacker, so treat it as a zone rather than a threshold.
 
 ## Side by side
 

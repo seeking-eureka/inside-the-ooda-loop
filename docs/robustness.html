@@ -214,6 +214,8 @@ window.Quarto = {
   <ul>
   <li><a href="#size-of-the-loss" id="toc-size-of-the-loss" class="nav-link active" data-scroll-target="#size-of-the-loss">Size of the loss</a></li>
   <li><a href="#do-the-claims-survive" id="toc-do-the-claims-survive" class="nav-link" data-scroll-target="#do-the-claims-survive">Do the claims survive?</a></li>
+  <li><a href="#two-inputs-at-once" id="toc-two-inputs-at-once" class="nav-link" data-scroll-target="#two-inputs-at-once">Two inputs at once</a></li>
+  <li><a href="#bad-years" id="toc-bad-years" class="nav-link" data-scroll-target="#bad-years">Bad years</a></li>
   <li><a href="#diagnostics" id="toc-diagnostics" class="nav-link" data-scroll-target="#diagnostics">Diagnostics</a>
   <ul class="collapse">
   <li><a href="#the-one-disagreement" id="toc-the-one-disagreement" class="nav-link" data-scroll-target="#the-one-disagreement">The one disagreement</a></li>
@@ -267,10 +269,10 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_tornado</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-tornado" class="quarto-float quarto-figure quarto-figure-center anchored" width="1500" alt="Tornado chart of expected annual loss for low and high values of each input. Attack rate and the two loss sizes move the result far more than the others.">
+<div id="fig-tornado" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tornado chart of expected annual loss for low and high values of each input. Attack rate and the loss sizes and spreads move the result far more than the others." width="1500">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="robustness_files/figure-html/fig-tornado-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: "><img src="robustness_files/figure-html/fig-tornado-1.png" id="fig-tornado" class="img-fluid figure-img" alt="Tornado chart of expected annual loss for low and high values of each input. Attack rate and the two loss sizes move the result far more than the others." width="1500"></a>
+<a href="robustness_files/figure-html/fig-tornado-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: "><img src="robustness_files/figure-html/fig-tornado-1.png" id="fig-tornado" class="img-fluid figure-img" alt="Tornado chart of expected annual loss for low and high values of each input. Attack rate and the loss sizes and spreads move the result far more than the others." width="1500"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1
@@ -280,7 +282,7 @@ Figure&nbsp;1
 </div>
 </div>
 <p><strong>How to read the plot.</strong> Each row is one input that was set low, then high, with everything else unchanged. The bars start at the baseline, the dashed line, and end at the new expected annual loss against the AI-assisted crew. Inputs are sorted by how far the result swings, so the ones that matter most for the dollar figure are at the top.</p>
-<p><strong>What the plot tells you.</strong> How often attacks happen and how much data theft and encryption cost dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.</p>
+<p><strong>What the plot tells you.</strong> How often attacks happen, how much data theft and encryption cost and how widely those costs vary dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.</p>
 </section>
 <section id="do-the-claims-survive" class="level2">
 <h2 class="anchored" data-anchor-id="do-the-claims-survive">Do the claims survive?</h2>
@@ -294,9 +296,10 @@ Figure&nbsp;1
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Human crew: confirm-first</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(human_confirm),</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew costs more</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_human_ratio <span class="sc">&gt;</span> <span class="dv">1</span>),</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew: a mix appears</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_max_p_hair <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Decide leads in-loop fixes</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_in_loop_ai <span class="sc">==</span> <span class="st">"decide_preauth"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Decide leads, assumed steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_in_loop_ai <span class="sc">==</span> <span class="st">"decide_preauth"</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Observe leads, equal steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_equal_ai <span class="sc">==</span> <span class="st">"observe"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-claims" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -305,23 +308,23 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 </figcaption>
 <div aria-describedby="tbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wwpumpstjb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wwpumpstjb table {
+<div id="flfxaymonu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#flfxaymonu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wwpumpstjb thead, #wwpumpstjb tbody, #wwpumpstjb tfoot, #wwpumpstjb tr, #wwpumpstjb td, #wwpumpstjb th {
+#flfxaymonu thead, #flfxaymonu tbody, #flfxaymonu tfoot, #flfxaymonu tr, #flfxaymonu td, #flfxaymonu th {
   border-style: none;
 }
 
-#wwpumpstjb p {
+#flfxaymonu p {
   margin: 0;
   padding: 0;
 }
 
-#wwpumpstjb .gt_table {
+#flfxaymonu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -347,12 +350,12 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-left-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_caption {
+#flfxaymonu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wwpumpstjb .gt_title {
+#flfxaymonu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -364,7 +367,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-bottom-width: 0;
 }
 
-#wwpumpstjb .gt_subtitle {
+#flfxaymonu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -376,7 +379,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-top-width: 0;
 }
 
-#wwpumpstjb .gt_heading {
+#flfxaymonu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -388,13 +391,13 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-right-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_bottom_border {
+#flfxaymonu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_col_headings {
+#flfxaymonu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -409,7 +412,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-right-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_col_heading {
+#flfxaymonu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -429,7 +432,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   overflow-x: hidden;
 }
 
-#wwpumpstjb .gt_column_spanner_outer {
+#flfxaymonu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -441,15 +444,15 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 4px;
 }
 
-#wwpumpstjb .gt_column_spanner_outer:first-child {
+#flfxaymonu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wwpumpstjb .gt_column_spanner_outer:last-child {
+#flfxaymonu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wwpumpstjb .gt_column_spanner {
+#flfxaymonu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -461,11 +464,11 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   width: 100%;
 }
 
-#wwpumpstjb .gt_spanner_row {
+#flfxaymonu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wwpumpstjb .gt_group_heading {
+#flfxaymonu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -491,7 +494,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   text-align: left;
 }
 
-#wwpumpstjb .gt_empty_group_heading {
+#flfxaymonu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -506,15 +509,15 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   vertical-align: middle;
 }
 
-#wwpumpstjb .gt_from_md > :first-child {
+#flfxaymonu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wwpumpstjb .gt_from_md > :last-child {
+#flfxaymonu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wwpumpstjb .gt_row {
+#flfxaymonu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -533,7 +536,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   overflow-x: hidden;
 }
 
-#wwpumpstjb .gt_stub {
+#flfxaymonu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -546,7 +549,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 5px;
 }
 
-#wwpumpstjb .gt_stub_row_group {
+#flfxaymonu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -560,15 +563,15 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   vertical-align: top;
 }
 
-#wwpumpstjb .gt_row_group_first td {
+#flfxaymonu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wwpumpstjb .gt_row_group_first th {
+#flfxaymonu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wwpumpstjb .gt_summary_row {
+#flfxaymonu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -578,16 +581,16 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 5px;
 }
 
-#wwpumpstjb .gt_first_summary_row {
+#flfxaymonu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_first_summary_row.thick {
+#flfxaymonu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wwpumpstjb .gt_last_summary_row {
+#flfxaymonu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -597,7 +600,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-bottom-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_grand_summary_row {
+#flfxaymonu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -607,7 +610,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 5px;
 }
 
-#wwpumpstjb .gt_first_grand_summary_row {
+#flfxaymonu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -617,7 +620,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-top-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_last_grand_summary_row_top {
+#flfxaymonu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -627,11 +630,11 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-bottom-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_striped {
+#flfxaymonu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wwpumpstjb .gt_table_body {
+#flfxaymonu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -640,7 +643,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-bottom-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_footnotes {
+#flfxaymonu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -654,7 +657,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-right-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_footnote {
+#flfxaymonu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -663,7 +666,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 5px;
 }
 
-#wwpumpstjb .gt_sourcenotes {
+#flfxaymonu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -677,7 +680,7 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   border-right-color: #D3D3D3;
 }
 
-#wwpumpstjb .gt_sourcenote {
+#flfxaymonu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -685,72 +688,72 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
   padding-right: 5px;
 }
 
-#wwpumpstjb .gt_left {
+#flfxaymonu .gt_left {
   text-align: left;
 }
 
-#wwpumpstjb .gt_center {
+#flfxaymonu .gt_center {
   text-align: center;
 }
 
-#wwpumpstjb .gt_right {
+#flfxaymonu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wwpumpstjb .gt_font_normal {
+#flfxaymonu .gt_font_normal {
   font-weight: normal;
 }
 
-#wwpumpstjb .gt_font_bold {
+#flfxaymonu .gt_font_bold {
   font-weight: bold;
 }
 
-#wwpumpstjb .gt_font_italic {
+#flfxaymonu .gt_font_italic {
   font-style: italic;
 }
 
-#wwpumpstjb .gt_super {
+#flfxaymonu .gt_super {
   font-size: 65%;
 }
 
-#wwpumpstjb .gt_footnote_marks {
+#flfxaymonu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wwpumpstjb .gt_asterisk {
+#flfxaymonu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wwpumpstjb .gt_indent_1 {
+#flfxaymonu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wwpumpstjb .gt_indent_2 {
+#flfxaymonu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wwpumpstjb .gt_indent_3 {
+#flfxaymonu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wwpumpstjb .gt_indent_4 {
+#flfxaymonu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wwpumpstjb .gt_indent_5 {
+#flfxaymonu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wwpumpstjb .katex-display {
+#flfxaymonu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wwpumpstjb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#flfxaymonu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -763,7 +766,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <th id="Human-crew:-confirm-first" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Human crew: confirm-first</th>
 <th id="AI-crew-costs-more" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">AI crew costs more</th>
 <th id="AI-crew:-a-mix-appears" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">AI crew: a mix appears</th>
-<th id="Decide-leads-in-loop-fixes" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Decide leads in-loop fixes</th>
+<th id="Decide-leads,-assumed-steps" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Decide leads, assumed steps</th>
+<th id="Observe-leads,-equal-steps" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Observe leads, equal steps</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
@@ -773,7 +777,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Attack rate per year</td>
@@ -781,7 +786,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Benign alerts per year</td>
@@ -789,7 +795,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Benign alerts per year</td>
@@ -797,7 +804,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">False-containment cost</td>
@@ -805,7 +813,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">False-containment cost</td>
@@ -813,7 +822,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Hair-trigger dwell weight</td>
@@ -821,7 +831,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Hair-trigger dwell weight</td>
@@ -829,7 +840,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Confirm-first decide time</td>
@@ -837,7 +849,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✗</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Confirm-first decide time</td>
@@ -845,7 +858,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Containment success</td>
@@ -853,7 +867,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Containment success</td>
@@ -861,7 +876,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">AI adaptation</td>
@@ -869,7 +885,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">AI adaptation</td>
@@ -877,7 +894,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">AI noise multiplier</td>
@@ -885,7 +903,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">AI noise multiplier</td>
@@ -893,7 +912,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✗</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Quiet time stretch</td>
@@ -901,7 +921,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✗</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Quiet time stretch</td>
@@ -909,7 +930,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Quiet action damping</td>
@@ -917,7 +939,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✗</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Quiet action damping</td>
@@ -925,7 +948,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Data-theft loss median</td>
@@ -933,7 +957,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Data-theft loss median</td>
@@ -941,7 +966,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Input">Encryption loss median</td>
@@ -949,7 +975,8 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Input">Encryption loss median</td>
@@ -957,7 +984,98 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 <td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
 <td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
 <td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
-<td class="gt_row gt_left" headers="Decide-leads-in-loop-fixes">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Input">Data-theft loss spread</td>
+<td class="gt_row gt_left" headers="Setting">low</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Input">Data-theft loss spread</td>
+<td class="gt_row gt_left" headers="Setting">high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Input">Encryption loss spread</td>
+<td class="gt_row gt_left" headers="Setting">low</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Input">Encryption loss spread</td>
+<td class="gt_row gt_left" headers="Setting">high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Input">Hair-trigger false-alarm rate</td>
+<td class="gt_row gt_left" headers="Setting">low</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Input">Hair-trigger false-alarm rate</td>
+<td class="gt_row gt_left" headers="Setting">high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Input">AI stage-time scale</td>
+<td class="gt_row gt_left" headers="Setting">low</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Input">AI stage-time scale</td>
+<td class="gt_row gt_left" headers="Setting">high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Input">Pre-authorization false alarms</td>
+<td class="gt_row gt_left" headers="Setting">low</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Input">Pre-authorization false alarms</td>
+<td class="gt_row gt_left" headers="Setting">high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew-costs-more">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Decide-leads,-assumed-steps">✓</td>
+<td class="gt_row gt_left" headers="Observe-leads,-equal-steps">✓</td>
 </tr>
 </tbody>
 </table>
@@ -968,42 +1086,48 @@ Table&nbsp;1: Which claims survive each one-at-a-time change
 </figure>
 </div>
 </div>
-<p><strong>How to read the table.</strong> Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The four claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and pre-authority as the top loop fix.</p>
-<p><strong>What the table tells you.</strong> The first two claims hold in every row; the AI-to-human loss ratio stays between 1.38 and 1.55. The mix often disappears, so the dilemma is real in the baseline but sensitive. Pre-authority leads in 20 of 24 runs. Only one input moves at a time, so combined changes are untested.</p>
+<p><strong>How to read the table.</strong> Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The five claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and which loop fix comes first under assumed and under equal steps.</p>
+<p><strong>What the table tells you.</strong> The first two claims hold in every row; the AI-to-human loss ratio stays between 1.30 and 1.59. Some runs reach identical ratios, leaving 30 distinct scenarios in 34 runs. Pre-authority leads under assumed steps in 26, detection under equal steps in 30, and the mix disappears in 7. Only one input moves at a time, so combined changes are untested.</p>
 </section>
-<section id="diagnostics" class="level2">
-<h2 class="anchored" data-anchor-id="diagnostics">Diagnostics</h2>
+<section id="two-inputs-at-once" class="level2">
+<h2 class="anchored" data-anchor-id="two-inputs-at-once">Two inputs at once</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>diagnostics <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">ID =</span> id, <span class="at">Check =</span> description, <span class="at">Result =</span> value, <span class="st">`</span><span class="at">Pass rule</span><span class="st">`</span> <span class="ot">=</span> rule, <span class="at">Passed =</span> <span class="fu">ifelse</span>(pass, <span class="st">"✓"</span>, <span class="st">"✗"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>robustness_2way <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Inputs moved together</span><span class="st">`</span> <span class="ot">=</span> pair,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Human crew: confirm-first</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(human_confirm),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew: a mix appears</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_max_p_hair <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Top fix, assumed steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">vapply</span>(top_in_loop_ai, \(i) P<span class="sc">$</span>interventions[[i]]<span class="sc">$</span>label, <span class="fu">character</span>(<span class="dv">1</span>)),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(ai_eq_loss)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-diagnostics" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-2way" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Automated model checks
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-2way-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Selected pairs of inputs moved together
 </figcaption>
-<div aria-describedby="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-2way-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xwttjpoumj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xwttjpoumj table {
+<div id="ulrvioylks" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ulrvioylks table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xwttjpoumj thead, #xwttjpoumj tbody, #xwttjpoumj tfoot, #xwttjpoumj tr, #xwttjpoumj td, #xwttjpoumj th {
+#ulrvioylks thead, #ulrvioylks tbody, #ulrvioylks tfoot, #ulrvioylks tr, #ulrvioylks td, #ulrvioylks th {
   border-style: none;
 }
 
-#xwttjpoumj p {
+#ulrvioylks p {
   margin: 0;
   padding: 0;
 }
 
-#xwttjpoumj .gt_table {
+#ulrvioylks .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1029,12 +1153,12 @@ Table&nbsp;2: Automated model checks
   border-left-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_caption {
+#ulrvioylks .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xwttjpoumj .gt_title {
+#ulrvioylks .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1046,7 +1170,7 @@ Table&nbsp;2: Automated model checks
   border-bottom-width: 0;
 }
 
-#xwttjpoumj .gt_subtitle {
+#ulrvioylks .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1058,7 +1182,7 @@ Table&nbsp;2: Automated model checks
   border-top-width: 0;
 }
 
-#xwttjpoumj .gt_heading {
+#ulrvioylks .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1070,13 +1194,13 @@ Table&nbsp;2: Automated model checks
   border-right-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_bottom_border {
+#ulrvioylks .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_col_headings {
+#ulrvioylks .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1091,7 +1215,7 @@ Table&nbsp;2: Automated model checks
   border-right-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_col_heading {
+#ulrvioylks .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1111,7 +1235,7 @@ Table&nbsp;2: Automated model checks
   overflow-x: hidden;
 }
 
-#xwttjpoumj .gt_column_spanner_outer {
+#ulrvioylks .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1123,15 +1247,15 @@ Table&nbsp;2: Automated model checks
   padding-right: 4px;
 }
 
-#xwttjpoumj .gt_column_spanner_outer:first-child {
+#ulrvioylks .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xwttjpoumj .gt_column_spanner_outer:last-child {
+#ulrvioylks .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xwttjpoumj .gt_column_spanner {
+#ulrvioylks .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1143,11 +1267,11 @@ Table&nbsp;2: Automated model checks
   width: 100%;
 }
 
-#xwttjpoumj .gt_spanner_row {
+#ulrvioylks .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xwttjpoumj .gt_group_heading {
+#ulrvioylks .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1173,7 +1297,7 @@ Table&nbsp;2: Automated model checks
   text-align: left;
 }
 
-#xwttjpoumj .gt_empty_group_heading {
+#ulrvioylks .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1188,15 +1312,15 @@ Table&nbsp;2: Automated model checks
   vertical-align: middle;
 }
 
-#xwttjpoumj .gt_from_md > :first-child {
+#ulrvioylks .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xwttjpoumj .gt_from_md > :last-child {
+#ulrvioylks .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xwttjpoumj .gt_row {
+#ulrvioylks .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1215,7 +1339,7 @@ Table&nbsp;2: Automated model checks
   overflow-x: hidden;
 }
 
-#xwttjpoumj .gt_stub {
+#ulrvioylks .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1228,7 +1352,7 @@ Table&nbsp;2: Automated model checks
   padding-right: 5px;
 }
 
-#xwttjpoumj .gt_stub_row_group {
+#ulrvioylks .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1242,15 +1366,15 @@ Table&nbsp;2: Automated model checks
   vertical-align: top;
 }
 
-#xwttjpoumj .gt_row_group_first td {
+#ulrvioylks .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xwttjpoumj .gt_row_group_first th {
+#ulrvioylks .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xwttjpoumj .gt_summary_row {
+#ulrvioylks .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1260,16 +1384,16 @@ Table&nbsp;2: Automated model checks
   padding-right: 5px;
 }
 
-#xwttjpoumj .gt_first_summary_row {
+#ulrvioylks .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_first_summary_row.thick {
+#ulrvioylks .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xwttjpoumj .gt_last_summary_row {
+#ulrvioylks .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1279,7 +1403,7 @@ Table&nbsp;2: Automated model checks
   border-bottom-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_grand_summary_row {
+#ulrvioylks .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1289,7 +1413,7 @@ Table&nbsp;2: Automated model checks
   padding-right: 5px;
 }
 
-#xwttjpoumj .gt_first_grand_summary_row {
+#ulrvioylks .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1299,7 +1423,7 @@ Table&nbsp;2: Automated model checks
   border-top-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_last_grand_summary_row_top {
+#ulrvioylks .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1309,11 +1433,11 @@ Table&nbsp;2: Automated model checks
   border-bottom-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_striped {
+#ulrvioylks .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xwttjpoumj .gt_table_body {
+#ulrvioylks .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1322,7 +1446,7 @@ Table&nbsp;2: Automated model checks
   border-bottom-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_footnotes {
+#ulrvioylks .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1336,7 +1460,7 @@ Table&nbsp;2: Automated model checks
   border-right-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_footnote {
+#ulrvioylks .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1345,7 +1469,7 @@ Table&nbsp;2: Automated model checks
   padding-right: 5px;
 }
 
-#xwttjpoumj .gt_sourcenotes {
+#ulrvioylks .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1359,7 +1483,7 @@ Table&nbsp;2: Automated model checks
   border-right-color: #D3D3D3;
 }
 
-#xwttjpoumj .gt_sourcenote {
+#ulrvioylks .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1367,72 +1491,1121 @@ Table&nbsp;2: Automated model checks
   padding-right: 5px;
 }
 
-#xwttjpoumj .gt_left {
+#ulrvioylks .gt_left {
   text-align: left;
 }
 
-#xwttjpoumj .gt_center {
+#ulrvioylks .gt_center {
   text-align: center;
 }
 
-#xwttjpoumj .gt_right {
+#ulrvioylks .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xwttjpoumj .gt_font_normal {
+#ulrvioylks .gt_font_normal {
   font-weight: normal;
 }
 
-#xwttjpoumj .gt_font_bold {
+#ulrvioylks .gt_font_bold {
   font-weight: bold;
 }
 
-#xwttjpoumj .gt_font_italic {
+#ulrvioylks .gt_font_italic {
   font-style: italic;
 }
 
-#xwttjpoumj .gt_super {
+#ulrvioylks .gt_super {
   font-size: 65%;
 }
 
-#xwttjpoumj .gt_footnote_marks {
+#ulrvioylks .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xwttjpoumj .gt_asterisk {
+#ulrvioylks .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xwttjpoumj .gt_indent_1 {
+#ulrvioylks .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xwttjpoumj .gt_indent_2 {
+#ulrvioylks .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xwttjpoumj .gt_indent_3 {
+#ulrvioylks .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xwttjpoumj .gt_indent_4 {
+#ulrvioylks .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xwttjpoumj .gt_indent_5 {
+#ulrvioylks .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xwttjpoumj .katex-display {
+#ulrvioylks .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xwttjpoumj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ulrvioylks div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Inputs-moved-together" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Inputs moved together</th>
+<th id="Human-crew:-confirm-first" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Human crew: confirm-first</th>
+<th id="AI-crew:-a-mix-appears" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">AI crew: a mix appears</th>
+<th id="Top-fix,-assumed-steps" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Top fix, assumed steps</th>
+<th id="AI-crew-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">AI crew loss</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Inputs-moved-together">Faster sign-off and cheaper false alarms</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Top-fix,-assumed-steps">Observe: wider detection coverage</td>
+<td class="gt_row gt_left" headers="AI-crew-loss">$7.5M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Inputs-moved-together">Noisier and more persistent AI crew</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Top-fix,-assumed-steps">Observe: wider detection coverage</td>
+<td class="gt_row gt_left" headers="AI-crew-loss">$8.5M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Inputs-moved-together">Faster sign-off and shorter quiet stretch</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✗</td>
+<td class="gt_row gt_left" headers="Top-fix,-assumed-steps">Observe: wider detection coverage</td>
+<td class="gt_row gt_left" headers="AI-crew-loss">$8.5M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Inputs-moved-together">Both loss spreads high</td>
+<td class="gt_row gt_left" headers="Human-crew:-confirm-first">✓</td>
+<td class="gt_row gt_left" headers="AI-crew:-a-mix-appears">✓</td>
+<td class="gt_row gt_left" headers="Top-fix,-assumed-steps">Decide: pre-authorized containment</td>
+<td class="gt_row gt_left" headers="AI-crew-loss">$16.3M</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row moves two inputs together and leaves the rest at baseline. The pairs were chosen because they could plausibly shift the answer in the same direction. The columns show whether confirm-first still wins against the human crew, whether a mixed posture appears against the AI-assisted crew, which loop fix comes first under assumed steps, and the expected annual loss.</p>
+<p><strong>What the table tells you.</strong> When sign-off is quicker or the AI crew is noisier and more persistent, detection overtakes pre-authority even with the assumed steps. Heavier loss spreads raise the AI-crew loss to $16.3M without changing the confirm-first result. Only these pairs were tested, so other combinations could behave differently.</p>
+</section>
+<section id="bad-years" class="level2">
+<h2 class="anchored" data-anchor-id="bad-years">Bad years</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>tails <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Case =</span> case, <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(EAL),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                   <span class="st">`</span><span class="at">One-in-twenty-year loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(P95), <span class="st">`</span><span class="at">One-in-a-hundred-year loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(P99)) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-tails" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Tail losses under alternative assumptions
+</figcaption>
+<div aria-describedby="tbl-tails-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="hrkmmbvcqc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hrkmmbvcqc table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hrkmmbvcqc thead, #hrkmmbvcqc tbody, #hrkmmbvcqc tfoot, #hrkmmbvcqc tr, #hrkmmbvcqc td, #hrkmmbvcqc th {
+  border-style: none;
+}
+
+#hrkmmbvcqc p {
+  margin: 0;
+  padding: 0;
+}
+
+#hrkmmbvcqc .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#hrkmmbvcqc .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#hrkmmbvcqc .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#hrkmmbvcqc .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#hrkmmbvcqc .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#hrkmmbvcqc .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#hrkmmbvcqc .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#hrkmmbvcqc .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#hrkmmbvcqc .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#hrkmmbvcqc .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#hrkmmbvcqc .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#hrkmmbvcqc .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#hrkmmbvcqc .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#hrkmmbvcqc .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#hrkmmbvcqc .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrkmmbvcqc .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#hrkmmbvcqc .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#hrkmmbvcqc .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#hrkmmbvcqc .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrkmmbvcqc .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#hrkmmbvcqc .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrkmmbvcqc .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#hrkmmbvcqc .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrkmmbvcqc .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hrkmmbvcqc .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hrkmmbvcqc .gt_left {
+  text-align: left;
+}
+
+#hrkmmbvcqc .gt_center {
+  text-align: center;
+}
+
+#hrkmmbvcqc .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#hrkmmbvcqc .gt_font_normal {
+  font-weight: normal;
+}
+
+#hrkmmbvcqc .gt_font_bold {
+  font-weight: bold;
+}
+
+#hrkmmbvcqc .gt_font_italic {
+  font-style: italic;
+}
+
+#hrkmmbvcqc .gt_super {
+  font-size: 65%;
+}
+
+#hrkmmbvcqc .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#hrkmmbvcqc .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#hrkmmbvcqc .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#hrkmmbvcqc .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#hrkmmbvcqc .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#hrkmmbvcqc .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#hrkmmbvcqc .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#hrkmmbvcqc .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#hrkmmbvcqc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Case" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Case</th>
+<th id="Crew" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Crew</th>
+<th id="Expected-annual-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Expected annual loss</th>
+<th id="One-in-twenty-year-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">One-in-twenty-year loss</th>
+<th id="One-in-a-hundred-year-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">One-in-a-hundred-year loss</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Case">Baseline</td>
+<td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$5.7M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$34.4M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$63.4M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Case">Baseline</td>
+<td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.3M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$42.2M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$73.3M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Case">Correlated loss severities</td>
+<td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$5.7M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$34.7M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$68.2M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Case">Correlated loss severities</td>
+<td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.4M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$43.1M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$79.3M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Case">Posture drawn per incident</td>
+<td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$5.7M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$34.2M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$63.2M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Case">Posture drawn per incident</td>
+<td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.3M</td>
+<td class="gt_row gt_left" headers="One-in-twenty-year-loss">$42.0M</td>
+<td class="gt_row gt_left" headers="One-in-a-hundred-year-loss">$72.8M</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one set of assumptions for one crew. Correlated severities means an incident with a costly theft tends also to have costly encryption. Drawing the posture per incident means a mixed policy is rolled afresh each time, not once a year. The columns give the average year and two levels of bad year.</p>
+<p><strong>What the table tells you.</strong> Correlation leaves the average almost unchanged but raises the rare years, taking the AI-assisted one-in-a-hundred-year loss from $73.3M to $79.3M. How often the posture is drawn matters little. Loss spreads, tested in the chart above, move these tail figures far more.</p>
+</section>
+<section id="diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="diagnostics">Diagnostics</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>diagnostics <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">ID =</span> id, <span class="at">Check =</span> description, <span class="at">Result =</span> value, <span class="st">`</span><span class="at">Pass rule</span><span class="st">`</span> <span class="ot">=</span> rule, <span class="at">Passed =</span> <span class="fu">ifelse</span>(pass, <span class="st">"✓"</span>, <span class="st">"✗"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-diagnostics" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Automated model checks
+</figcaption>
+<div aria-describedby="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="czprpkcaip" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#czprpkcaip table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#czprpkcaip thead, #czprpkcaip tbody, #czprpkcaip tfoot, #czprpkcaip tr, #czprpkcaip td, #czprpkcaip th {
+  border-style: none;
+}
+
+#czprpkcaip p {
+  margin: 0;
+  padding: 0;
+}
+
+#czprpkcaip .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#czprpkcaip .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#czprpkcaip .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#czprpkcaip .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#czprpkcaip .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#czprpkcaip .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#czprpkcaip .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#czprpkcaip .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#czprpkcaip .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#czprpkcaip .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#czprpkcaip .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#czprpkcaip .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#czprpkcaip .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#czprpkcaip .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#czprpkcaip .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#czprpkcaip .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#czprpkcaip .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#czprpkcaip .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#czprpkcaip .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#czprpkcaip .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#czprpkcaip .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#czprpkcaip .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#czprpkcaip .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#czprpkcaip .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#czprpkcaip .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#czprpkcaip .gt_left {
+  text-align: left;
+}
+
+#czprpkcaip .gt_center {
+  text-align: center;
+}
+
+#czprpkcaip .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#czprpkcaip .gt_font_normal {
+  font-weight: normal;
+}
+
+#czprpkcaip .gt_font_bold {
+  font-weight: bold;
+}
+
+#czprpkcaip .gt_font_italic {
+  font-style: italic;
+}
+
+#czprpkcaip .gt_super {
+  font-size: 65%;
+}
+
+#czprpkcaip .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#czprpkcaip .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#czprpkcaip .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#czprpkcaip .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#czprpkcaip .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#czprpkcaip .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#czprpkcaip .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#czprpkcaip .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#czprpkcaip div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1506,9 +2679,9 @@ Table&nbsp;2: Automated model checks
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="ID">D9</td>
-<td class="gt_row gt_left" headers="Check">Same seed gives identical results</td>
-<td class="gt_row gt_left" headers="Result">Re-run compared</td>
-<td class="gt_row gt_left" headers="Pass-rule">Identical</td>
+<td class="gt_row gt_left" headers="Check">A different seed reproduces the encryption rate</td>
+<td class="gt_row gt_left" headers="Result">0.7 standard errors</td>
+<td class="gt_row gt_left" headers="Pass-rule">Within 3</td>
 <td class="gt_row gt_left" headers="Passed">✓</td>
 </tr>
 <tr class="even">
@@ -1516,6 +2689,13 @@ Table&nbsp;2: Automated model checks
 <td class="gt_row gt_left" headers="Check">R agrees with the Python reference</td>
 <td class="gt_row gt_left" headers="Result">103 of 104 checks (1 documented exception)</td>
 <td class="gt_row gt_left" headers="Pass-rule">All within tolerance or documented</td>
+<td class="gt_row gt_left" headers="Passed">✓</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ID">D11</td>
+<td class="gt_row gt_left" headers="Check">Decision gaps hold across random seeds</td>
+<td class="gt_row gt_left" headers="Result">5 extra seeds, crossover range 0.007</td>
+<td class="gt_row gt_left" headers="Pass-rule">Same equilibrium type, posture gap sign and top levers; range below 0.03</td>
 <td class="gt_row gt_left" headers="Passed">✓</td>
 </tr>
 </tbody>
@@ -1527,8 +2707,8 @@ Table&nbsp;2: Automated model checks
 </figure>
 </div>
 </div>
-<p><strong>How to read the table.</strong> Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, repeatability and agreement with an independent Python version of the model.</p>
-<p><strong>What the table tells you.</strong> 10 of 10 checks pass, the last one with a documented exception described below. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.</p>
+<p><strong>How to read the table.</strong> Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, stability across random seeds and agreement with an independent Python version of the model.</p>
+<p><strong>What the table tells you.</strong> 11 of 11 checks pass, the Python comparison with a documented exception described below. That comparison uses the model as first built, without ransom in the loss or the later sensitivity tests. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.</p>
 <section id="the-one-disagreement" class="level3">
 <h3 class="anchored" data-anchor-id="the-one-disagreement">The one disagreement</h3>
 <p>In the <a href="./game.html">game page’s</a> grid of speeds and costs, one square differs between the two versions of the model: this one finds a mixed equilibrium and the Python reference finds confirm-first. The square sits on the boundary, where the two options differ by well under one percent of annual loss. The reference prototype itself returns the mixed answer with other random seeds and with larger runs, so its value is most likely sampling noise. Neither the parameters nor the reference file was changed.</p>
@@ -1543,8 +2723,11 @@ Table&nbsp;2: Automated model checks
 <li>Each side has only two options. Real postures are tiered, and real attackers change pace within one intrusion.</li>
 <li>The AI-assisted profile is a scenario anchored to the fastest observed cases and one vendor simulation.</li>
 <li>Mixed-equilibrium proportions are fragile and illustrative, not prescriptive.</li>
-<li>Intervention costs are assumptions, so only break-even costs are shown.</li>
-<li>Data-theft and downtime losses are treated as independent, which may understate bad years.</li>
+<li>Intervention costs are assumptions, so net values are illustrative.</li>
+<li>Data-theft and encryption losses are independent by default. Correlating them raises the AI-assisted one-in-a-hundred-year loss from $73.3M to $79.3M.</li>
+<li>The theft and encryption losses may double count disruption cost.</li>
+<li>Detection during encryption earns no credit.</li>
+<li>The AI stage-speed multipliers are assumptions and drive most of the AI premium.</li>
 </ol>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -1568,7 +2751,7 @@ Table&nbsp;2: Automated model checks
 <ul>
 <li>Rely on the direction of the findings more than the figures.</li>
 <li>Replace attack frequency and loss sizes with your own estimates first.</li>
-<li>Ask for combined stress tests before large commitments.</li>
+<li>Before large commitments, confirm your own sign-off time: a quicker one changes which fix comes first.</li>
 </ul>
 
 
@@ -2040,97 +3223,136 @@ Table&nbsp;2: Automated model checks
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "What holds and what does not"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: robustness, diagnostics and limits"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>The direction of the main findings survives changes to single assumptions; the exact posture mix and dollar amounts do not.</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Size of the loss</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-tornado</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Tornado chart of expected annual loss for low and high values of each input. Attack rate and the two loss sizes move the result far more than the others."</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_tornado</span>(res)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each row is one input that was set low, then high, with everything else unchanged. The bars start at the baseline, the dashed line, and end at the new expected annual loss against the AI-assisted crew. Inputs are sorted by how far the result swings, so the ones that matter most for the dollar figure are at the top.</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** How often attacks happen and how much data theft and encryption cost dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Do the claims survive?</span></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-claims</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Which claims survive each one-at-a-time change"</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>tick <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">ifelse</span>(x, <span class="st">"✓"</span>, <span class="st">"✗"</span>)</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>robustness <span class="sc">|&gt;</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">Input =</span> param, <span class="at">Setting =</span> side,</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Human crew: confirm-first</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(human_confirm),</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew costs more</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_human_ratio <span class="sc">&gt;</span> <span class="dv">1</span>),</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew: a mix appears</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_max_p_hair <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Decide leads in-loop fixes</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_in_loop_ai <span class="sc">==</span> <span class="st">"decide_preauth"</span>)</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The four claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and pre-authority as the top loop fix.</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The first two claims hold in every row; the AI-to-human loss ratio stays between <span class="in">`r sprintf("%.2f", n$ratio[1])`</span> and <span class="in">`r sprintf("%.2f", n$ratio[2])`</span>. The mix often disappears, so the dilemma is real in the baseline but sensitive. Pre-authority leads in <span class="in">`r n$n_decide`</span> of <span class="in">`r n$n_runs`</span> runs. Only one input moves at a time, so combined changes are untested.</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## Diagnostics</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-diagnostics</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Automated model checks"</span></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>diagnostics <span class="sc">|&gt;</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">ID =</span> id, <span class="at">Check =</span> description, <span class="at">Result =</span> value, <span class="st">`</span><span class="at">Pass rule</span><span class="st">`</span> <span class="ot">=</span> rule, <span class="at">Passed =</span> <span class="fu">ifelse</span>(pass, <span class="st">"✓"</span>, <span class="st">"✗"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, repeatability and agreement with an independent Python version of the model.</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** <span class="in">`r sum(res$diagnostics$pass)`</span> of <span class="in">`r nrow(res$diagnostics)`</span> checks pass, the last one with a documented exception described below. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### The one disagreement</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>In the <span class="co">[</span><span class="ot">game page's</span><span class="co">](game.qmd)</span> grid of speeds and costs, one square differs between the two versions of the model: this one finds a mixed equilibrium and the Python reference finds confirm-first. The square sits on the boundary, where the two options differ by well under one percent of annual loss. The reference prototype itself returns the mixed answer with other random seeds and with larger runs, so its value is most likely sampling noise. Neither the parameters nor the reference file was changed.</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations {#limitations-list}</span></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>The firm is synthetic. Inputs come from published aggregates and stated assumptions, not one firm's records.</span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Incident-response data is selective: vendors see the incidents they are hired for.</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>The orient step is reduced to triage time and false-alarm handling. Deception and confusion are not modeled.</span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Each side has only two options. Real postures are tiered, and real attackers change pace within one intrusion.</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>The AI-assisted profile is a scenario anchored to the fastest observed cases and one vendor simulation.</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Mixed-equilibrium proportions are fragile and illustrative, not prescriptive.</span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Intervention costs are assumptions, so only break-even costs are shown.</span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Data-theft and downtime losses are treated as independent, which may understate bad years.</span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>Monte Carlo standard error of the mean annual loss is $\text{sd}(\text{annual loss}) / \sqrt{\text{years}}$. All scenarios share the same random draws, so differences between them reflect the changed input, not chance.</span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rely on the direction of the findings more than the figures.</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Replace attack frequency and loss sizes with your own estimates first.</span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Ask for combined stress tests before large commitments.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "What holds and what does not"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: robustness, diagnostics and limits"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>The direction of the main findings survives changes to single assumptions; the exact posture mix and dollar amounts do not.</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Size of the loss</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-tornado</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Tornado chart of expected annual loss for low and high values of each input. Attack rate and the loss sizes and spreads move the result far more than the others."</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_tornado</span>(res)</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each row is one input that was set low, then high, with everything else unchanged. The bars start at the baseline, the dashed line, and end at the new expected annual loss against the AI-assisted crew. Inputs are sorted by how far the result swings, so the ones that matter most for the dollar figure are at the top.</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** How often attacks happen, how much data theft and encryption cost and how widely those costs vary dominate the dollar figure. These are the numbers to replace with your own first. Timing and detection settings move the total much less, although they can still change which posture or fix comes out ahead, as the next table shows.</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Do the claims survive?</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-claims</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Which claims survive each one-at-a-time change"</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>tick <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">ifelse</span>(x, <span class="st">"✓"</span>, <span class="st">"✗"</span>)</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>robustness <span class="sc">|&gt;</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">Input =</span> param, <span class="at">Setting =</span> side,</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Human crew: confirm-first</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(human_confirm),</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew costs more</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_human_ratio <span class="sc">&gt;</span> <span class="dv">1</span>),</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew: a mix appears</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_max_p_hair <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Decide leads, assumed steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_in_loop_ai <span class="sc">==</span> <span class="st">"decide_preauth"</span>),</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Observe leads, equal steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(top_equal_ai <span class="sc">==</span> <span class="st">"observe"</span>)</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one rerun with a single input set to its low or high value. A tick means the claim in that column still holds; a cross means it does not. The five claims are: confirm-first against the human crew, a higher loss from the AI-assisted crew, a mixed rather than pure posture against it, and which loop fix comes first under assumed and under equal steps.</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The first two claims hold in every row; the AI-to-human loss ratio stays between <span class="in">`r sprintf("%.2f", n$ratio[1])`</span> and <span class="in">`r sprintf("%.2f", n$ratio[2])`</span>. Some runs reach identical ratios, leaving <span class="in">`r n$n_distinct`</span> distinct scenarios in <span class="in">`r n$n_runs`</span> runs. Pre-authority leads under assumed steps in <span class="in">`r n$d_decide`</span>, detection under equal steps in <span class="in">`r n$d_equal_observe`</span>, and the mix disappears in <span class="in">`r n$d_no_mix`</span>. Only one input moves at a time, so combined changes are untested.</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## Two inputs at once</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-2way</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Selected pairs of inputs moved together"</span></span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>robustness_2way <span class="sc">|&gt;</span></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Inputs moved together</span><span class="st">`</span> <span class="ot">=</span> pair,</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Human crew: confirm-first</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(human_confirm),</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew: a mix appears</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">tick</span>(ai_max_p_hair <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Top fix, assumed steps</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">vapply</span>(top_in_loop_ai, \(i) P<span class="sc">$</span>interventions[[i]]<span class="sc">$</span>label, <span class="fu">character</span>(<span class="dv">1</span>)),</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">AI crew loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(ai_eq_loss)</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row moves two inputs together and leaves the rest at baseline. The pairs were chosen because they could plausibly shift the answer in the same direction. The columns show whether confirm-first still wins against the human crew, whether a mixed posture appears against the AI-assisted crew, which loop fix comes first under assumed steps, and the expected annual loss.</span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** When sign-off is quicker or the AI crew is noisier and more persistent, detection overtakes pre-authority even with the assumed steps. Heavier loss spreads raise the AI-crew loss to <span class="in">`r fmt_musd(res$robustness_2way$ai_eq_loss[res$robustness_2way$pair == "Both loss spreads high"])`</span> without changing the confirm-first result. Only these pairs were tested, so other combinations could behave differently.</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bad years</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tails</span></span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Tail losses under alternative assumptions"</span></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>tails <span class="sc">|&gt;</span></span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Case =</span> case, <span class="at">Crew =</span> PROFILE_LABELS[profile], <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(EAL),</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a>                   <span class="st">`</span><span class="at">One-in-twenty-year loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(P95), <span class="st">`</span><span class="at">One-in-a-hundred-year loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fmt_musd</span>(P99)) <span class="sc">|&gt;</span></span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one set of assumptions for one crew. Correlated severities means an incident with a costly theft tends also to have costly encryption. Drawing the posture per incident means a mixed policy is rolled afresh each time, not once a year. The columns give the average year and two levels of bad year.</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Correlation leaves the average almost unchanged but raises the rare years, taking the AI-assisted one-in-a-hundred-year loss from <span class="in">`r fmt_musd(res$tails$P99[res$tails$case == "Baseline" &amp; res$tails$profile == "ai"])`</span> to <span class="in">`r fmt_musd(res$tails$P99[res$tails$case == "Correlated loss severities" &amp; res$tails$profile == "ai"])`</span>. How often the posture is drawn matters little. Loss spreads, tested in the chart above, move these tail figures far more.</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## Diagnostics</span></span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-diagnostics</span></span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Automated model checks"</span></span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>diagnostics <span class="sc">|&gt;</span></span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">ID =</span> id, <span class="at">Check =</span> description, <span class="at">Result =</span> value, <span class="st">`</span><span class="at">Pass rule</span><span class="st">`</span> <span class="ot">=</span> rule, <span class="at">Passed =</span> <span class="fu">ifelse</span>(pass, <span class="st">"✓"</span>, <span class="st">"✗"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one automatic check on the model. The result column shows what was measured, the pass rule shows what was required, and the tick shows the outcome. The checks cover the fit to published timings, internal arithmetic, the game solver, simulation noise, stability across random seeds and agreement with an independent Python version of the model.</span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** <span class="in">`r sum(res$diagnostics$pass)`</span> of <span class="in">`r nrow(res$diagnostics)`</span> checks pass, the Python comparison with a documented exception described below. That comparison uses the model as first built, without ransom in the loss or the later sensitivity tests. Passing means the code behaves as specified. It does not show that the specification is right, because the checks cannot test whether the assumed delays, detection chances and costs match any real organization.</span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### The one disagreement</span></span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a>In the <span class="co">[</span><span class="ot">game page's</span><span class="co">](game.qmd)</span> grid of speeds and costs, one square differs between the two versions of the model: this one finds a mixed equilibrium and the Python reference finds confirm-first. The square sits on the boundary, where the two options differ by well under one percent of annual loss. The reference prototype itself returns the mixed answer with other random seeds and with larger runs, so its value is most likely sampling noise. Neither the parameters nor the reference file was changed.</span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations {#limitations-list}</span></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>The firm is synthetic. Inputs come from published aggregates and stated assumptions, not one firm's records.</span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Incident-response data is selective: vendors see the incidents they are hired for.</span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>The orient step is reduced to triage time and false-alarm handling. Deception and confusion are not modeled.</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Each side has only two options. Real postures are tiered, and real attackers change pace within one intrusion.</span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>The AI-assisted profile is a scenario anchored to the fastest observed cases and one vendor simulation.</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Mixed-equilibrium proportions are fragile and illustrative, not prescriptive.</span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Intervention costs are assumptions, so net values are illustrative.</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Data-theft and encryption losses are independent by default. Correlating them raises the AI-assisted one-in-a-hundred-year loss from <span class="in">`r fmt_musd(res$tails$P99[res$tails$case == "Baseline" &amp; res$tails$profile == "ai"])`</span> to <span class="in">`r fmt_musd(res$tails$P99[res$tails$case == "Correlated loss severities" &amp; res$tails$profile == "ai"])`</span>.</span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>The theft and encryption losses may double count disruption cost.</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>Detection during encryption earns no credit.</span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a><span class="ss">11. </span>The AI stage-speed multipliers are assumptions and drive most of the AI premium.</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a>Monte Carlo standard error of the mean annual loss is $\text{sd}(\text{annual loss}) / \sqrt{\text{years}}$. All scenarios share the same random draws, so differences between them reflect the changed input, not chance.</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Rely on the direction of the findings more than the figures.</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Replace attack frequency and loss sizes with your own estimates first.</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Before large commitments, confirm your own sign-off time: a quicker one changes which fix comes first.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
