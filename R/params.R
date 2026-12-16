@@ -34,6 +34,15 @@ set_param <- function(P, path, value) {
   P
 }
 
+# The model as the Python reference built it: no ransom in the defender's loss,
+# backups do not change the pay rate, and only the original sensitivities.
+reference_params <- function(P) {
+  P$loss$include_ransom <- FALSE
+  P$interventions$immutable_backups$pay_rate_encrypt_mult <- NULL
+  P$sensitivity <- P$sensitivity[seq_len(P$tolerances$reference_sensitivities)]
+  P
+}
+
 param_unit <- function(name) {
   dplyr::case_when(
     grepl("per_h_musd", name) ~ "$M per hour",

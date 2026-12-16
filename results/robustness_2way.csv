@@ -1,0 +1,5 @@
+"pair","human_confirm","ai_human_ratio","ai_max_p_hair","top_in_loop_ai","top_equal_ai","ai_eq_loss","scenario_key"
+"Faster sign-off and cheaper false alarms",TRUE,1.41276520696463,0.0878465822817101,"observe_coverage","observe",7.51385635870397,"8bfb8d7b8463dfe0d10646cc01fdb9fe"
+"Noisier and more persistent AI crew",TRUE,1.47667679585778,0.118961998703211,"observe_coverage","observe",8.49411795023665,"5917aaef08a9f9b7d9e102eecb7f4f18"
+"Faster sign-off and shorter quiet stretch",TRUE,1.574179076231,0,"observe_coverage","observe",8.51401952068101,"cc56f885593ff1232408c67ff2e3af5f"
+"Both loss spreads high",TRUE,1.43679730602872,0.317573274040465,"decide_preauth","observe",16.3208579464526,"2a5d91b24cf1ddbdeb49fc4e7b034fd0"

@@ -16,7 +16,7 @@ n <- headline_numbers(res, P)
 
 ::: {.callout-note icon="false"}
 ## Bottom line
-Do not choose between fast and careful. Pre-authorize containment, so that careful becomes fast.
+See more, then decide faster. For an equal improvement, wider detection cuts loss most; pre-authorized containment can do more where sign-off now takes hours.
 :::
 
 ## Introduction
@@ -25,7 +25,7 @@ A double-extortion crew breaks in, copies sensitive data, then encrypts systems 
 
 The approach is a simulation of thousands of intrusions against Meridian Ledger Systems, a synthetic fintech with `r n$revenue` in revenue that runs software for major banks. The defender picks a posture: **hair-trigger** (contain on a single alert) or **confirm-first** (check before containing). The attacker picks a **fast, loud** or a **slow, quiet** approach. A two-by-two game finds what each side would settle on.
 
-The headline results: an AI-assisted crew raises expected annual loss by about `r fmt_pct(n$rise)`, from `r fmt_musd(n$eal_h)` to `r fmt_musd(n$eal_a)`. Against a human-operated crew, confirm-first is best. Against the AI-assisted crew neither posture is stable, and the most useful fix inside the loop is deciding in advance who may contain what.
+The headline results: an AI-assisted crew raises expected annual loss by about `r fmt_pct(n$rise)`, from `r fmt_musd(n$eal_h)` to `r fmt_musd(n$eal_a)`. Against a human-operated crew, confirm-first is best. Against the AI-assisted crew neither posture is stable, and for an equal improvement the most useful fix inside the loop is wider detection.
 
 ::: {.callout-note icon="false"}
 ## Background: where the OODA loop comes from
@@ -72,11 +72,11 @@ plot_outcomes(res)
 
 ## Five findings
 
-1. **Against a human-operated crew, confirm-first is best.** A hair-trigger does not repay the cost of its false alarms. This held in `r n$n_human_confirm` of `r n$n_runs` [sensitivity tests](robustness.qmd).
+1. **Against a human-operated crew, confirm-first is best.** A hair-trigger does not repay the cost of its false alarms. This held in `r n$d_human_confirm` of `r n$n_distinct` distinct [sensitivity scenarios](robustness.qmd) (`r n$n_runs` runs).
 2. **An AI-assisted crew is materially more expensive.** Expected annual loss rises about `r fmt_pct(n$rise)`; the [model](ai-attacker.qmd) shows why.
-3. **Against that crew, no posture stays best.** Each choice invites a counter-move, so the [game](game.qmd) settles only on a mix. The exact proportions are fragile and are not a recommendation.
-4. **Speed changes the right answer.** When attacker stages take less than about `r fmt_pct(n$cross)` of human time, with AI-like noise and persistence, hair-trigger beats confirm-first.
-5. **Pre-authorized containment is the best fix inside the loop.** It avoids `r fmt_musd(n$decide_a)` a year against the AI-assisted crew. Immutable backups, which sit outside the loop, avoid more: `r fmt_musd(n$backup_a)`. See [interventions](interventions.qmd).
+3. **Against that crew, the posture choice matters little.** No fixed posture is stable, but committing to `r tolower(POSTURE_LABELS[[res$equilibria$ai$commit_posture]])` costs only `r fmt_musd(n$dilemma)` a year more. The mix in the [game](game.qmd) disappears in `r n$d_no_mix` of `r n$n_distinct` distinct scenarios.
+4. **Speed changes the right answer.** With AI-like noise and persistence, hair-trigger beats confirm-first once attacker stages fall below a share of human time that runs from `r fmt_pct(n$cross_range[1])` to `r fmt_pct(n$cross_range[2])`, depending on what a false alarm costs. At the highest cost tested it never does.
+5. **Inside the loop, detection matters most for an equal improvement:** `r fmt_musd(n$eq_observe_a)` a year against `r fmt_musd(n$eq_decide_a)` for faster decisions. Cutting a `r sprintf("%.0f", P$defender$decide_confirm_median_h)`-hour sign-off to `r sprintf("%.1f", P$interventions$decide_preauth$decide_confirm_median_h)` hours avoids `r fmt_musd(n$decide_a)`, but that is a much bigger step. Immutable backups avoid `r fmt_musd(n$backup_a)`. See [interventions](interventions.qmd).
 
 ## Five questions for your CISO
 
@@ -92,9 +92,9 @@ tibble::tibble(
     "What does one mistaken shutdown of a client service cost us?"
   ),
   `Why it matters` = c(
-    "Pre-authority is the top fix inside the loop.",
+    "Slow sign-off can make pre-authority worth more than better detection.",
     "Decision delay is where confirm-first loses the race.",
-    "Wider detection coverage is the other large in-loop gain.",
+    "Wider detection is the largest in-loop gain for an equal improvement.",
     "Immutable backups give the largest single reduction.",
     "It decides how far a hair-trigger can be justified."
   )
@@ -115,7 +115,7 @@ The full definitions are on the [model](model.qmd) page.
 
 ## What this means for the board
 
-- Grant containment authority in advance, with written limits and a named owner for reversals.
+- Fund wider detection, and grant containment authority in advance where sign-off is slow. Set written limits and name an owner for reversals.
 - Fund immutable backups; they cut loss more than any single change inside the loop.
 - Do not adopt a fixed "percentage hair-trigger" from this study. Treat the AI dilemma as a reason to speed up confirmation.
 - Revisit the posture as attacker speed changes.

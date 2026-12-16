@@ -213,6 +213,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#three-changes-one-scenario" id="toc-three-changes-one-scenario" class="nav-link active" data-scroll-target="#three-changes-one-scenario">Three changes, one scenario</a></li>
+  <li><a href="#which-change-matters-most" id="toc-which-change-matters-most" class="nav-link" data-scroll-target="#which-change-matters-most">Which change matters most</a></li>
   <li><a href="#when-does-a-hair-trigger-start-to-pay" id="toc-when-does-a-hair-trigger-start-to-pay" class="nav-link" data-scroll-target="#when-does-a-hair-trigger-start-to-pay">When does a hair-trigger start to pay?</a></li>
   <li><a href="#side-by-side" id="toc-side-by-side" class="nav-link" data-scroll-target="#side-by-side">Side by side</a></li>
   <li><a href="#what-this-means-for-the-board" id="toc-what-this-means-for-the-board" class="nav-link" data-scroll-target="#what-this-means-for-the-board">What this means for the board</a></li>
@@ -271,7 +272,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_survival</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-survival" class="quarto-float quarto-figure quarto-figure-center anchored" width="1500" alt="Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve.">
+<div id="fig-survival" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve." width="1500">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-survival-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="ai-attacker_files/figure-html/fig-survival-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: "><img src="ai-attacker_files/figure-html/fig-survival-1.png" id="fig-survival" class="img-fluid figure-img" alt="Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve." width="1500"></a>
@@ -286,62 +287,39 @@ Figure&nbsp;1
 <p><strong>How to read the plot.</strong> Each curve shows the share of incidents where the data has not yet left, as hours pass since the attacker got in. It starts near the top and falls as theft happens. The dashed curve is the AI-assisted crew and the solid one the human crew. The dots mark the halfway point for each. The time axis is logarithmic.</p>
 <p><strong>What the plot tells you.</strong> The AI-assisted curve sits to the left almost everywhere, so the defender has much less time. Half of its thefts are complete much sooner than half of the human crew’s. Both curves have a shelf in the middle, because a quarter of crews are very fast in either case. The gap is largest for the typical, slower crew.</p>
 </section>
-<section id="when-does-a-hair-trigger-start-to-pay" class="level2">
-<h2 class="anchored" data-anchor-id="when-does-a-hair-trigger-start-to-pay">When does a hair-trigger start to pay?</h2>
-<p>To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew’s extra noise and persistence. The two postures are then compared against a fast attacker.</p>
+<section id="which-change-matters-most" class="level2">
+<h2 class="anchored" data-anchor-id="which-change-matters-most">Which change matters most</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_frontier</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>decomposition <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Configuration =</span> configuration, <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"$%.2fM"</span>, loss)) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<div id="fig-frontier" class="quarto-float quarto-figure quarto-figure-center anchored" width="1500" alt="Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="ai-attacker_files/figure-html/fig-frontier-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: "><img src="ai-attacker_files/figure-html/fig-frontier-1.png" id="fig-frontier" class="img-fluid figure-img" alt="Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them." width="1500"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>How to read the plot.</strong> Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.</p>
-<p><strong>What the plot tells you.</strong> Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about 0.32× of human stage time, hair-trigger is cheaper. The crossover depends on the assumed cost of a false alarm and on the decision delay, so treat it as a zone rather than a threshold.</p>
-</section>
-<section id="side-by-side" class="level2">
-<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Display code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cell_table</span>(res, <span class="fu">c</span>(<span class="st">"human"</span>, <span class="st">"ai"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-both" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-decomposition" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Outcomes for both crews
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-decomposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Parts of the AI premium
 </figcaption>
-<div aria-describedby="tbl-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-decomposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="jhohjptkjk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jhohjptkjk table {
+<div id="dorgzmaffa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dorgzmaffa table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jhohjptkjk thead, #jhohjptkjk tbody, #jhohjptkjk tfoot, #jhohjptkjk tr, #jhohjptkjk td, #jhohjptkjk th {
+#dorgzmaffa thead, #dorgzmaffa tbody, #dorgzmaffa tfoot, #dorgzmaffa tr, #dorgzmaffa td, #dorgzmaffa th {
   border-style: none;
 }
 
-#jhohjptkjk p {
+#dorgzmaffa p {
   margin: 0;
   padding: 0;
 }
 
-#jhohjptkjk .gt_table {
+#dorgzmaffa .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -367,12 +345,12 @@ Table&nbsp;1: Outcomes for both crews
   border-left-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_caption {
+#dorgzmaffa .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jhohjptkjk .gt_title {
+#dorgzmaffa .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -384,7 +362,7 @@ Table&nbsp;1: Outcomes for both crews
   border-bottom-width: 0;
 }
 
-#jhohjptkjk .gt_subtitle {
+#dorgzmaffa .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -396,7 +374,7 @@ Table&nbsp;1: Outcomes for both crews
   border-top-width: 0;
 }
 
-#jhohjptkjk .gt_heading {
+#dorgzmaffa .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -408,13 +386,13 @@ Table&nbsp;1: Outcomes for both crews
   border-right-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_bottom_border {
+#dorgzmaffa .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_col_headings {
+#dorgzmaffa .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -429,7 +407,7 @@ Table&nbsp;1: Outcomes for both crews
   border-right-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_col_heading {
+#dorgzmaffa .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -449,7 +427,7 @@ Table&nbsp;1: Outcomes for both crews
   overflow-x: hidden;
 }
 
-#jhohjptkjk .gt_column_spanner_outer {
+#dorgzmaffa .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -461,15 +439,15 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 4px;
 }
 
-#jhohjptkjk .gt_column_spanner_outer:first-child {
+#dorgzmaffa .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jhohjptkjk .gt_column_spanner_outer:last-child {
+#dorgzmaffa .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jhohjptkjk .gt_column_spanner {
+#dorgzmaffa .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -481,11 +459,11 @@ Table&nbsp;1: Outcomes for both crews
   width: 100%;
 }
 
-#jhohjptkjk .gt_spanner_row {
+#dorgzmaffa .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jhohjptkjk .gt_group_heading {
+#dorgzmaffa .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -511,7 +489,7 @@ Table&nbsp;1: Outcomes for both crews
   text-align: left;
 }
 
-#jhohjptkjk .gt_empty_group_heading {
+#dorgzmaffa .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -526,15 +504,15 @@ Table&nbsp;1: Outcomes for both crews
   vertical-align: middle;
 }
 
-#jhohjptkjk .gt_from_md > :first-child {
+#dorgzmaffa .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jhohjptkjk .gt_from_md > :last-child {
+#dorgzmaffa .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jhohjptkjk .gt_row {
+#dorgzmaffa .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -553,7 +531,7 @@ Table&nbsp;1: Outcomes for both crews
   overflow-x: hidden;
 }
 
-#jhohjptkjk .gt_stub {
+#dorgzmaffa .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -566,7 +544,7 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 5px;
 }
 
-#jhohjptkjk .gt_stub_row_group {
+#dorgzmaffa .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -580,15 +558,15 @@ Table&nbsp;1: Outcomes for both crews
   vertical-align: top;
 }
 
-#jhohjptkjk .gt_row_group_first td {
+#dorgzmaffa .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jhohjptkjk .gt_row_group_first th {
+#dorgzmaffa .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jhohjptkjk .gt_summary_row {
+#dorgzmaffa .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -598,16 +576,16 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 5px;
 }
 
-#jhohjptkjk .gt_first_summary_row {
+#dorgzmaffa .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_first_summary_row.thick {
+#dorgzmaffa .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jhohjptkjk .gt_last_summary_row {
+#dorgzmaffa .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -617,7 +595,7 @@ Table&nbsp;1: Outcomes for both crews
   border-bottom-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_grand_summary_row {
+#dorgzmaffa .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -627,7 +605,7 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 5px;
 }
 
-#jhohjptkjk .gt_first_grand_summary_row {
+#dorgzmaffa .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -637,7 +615,7 @@ Table&nbsp;1: Outcomes for both crews
   border-top-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_last_grand_summary_row_top {
+#dorgzmaffa .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -647,11 +625,11 @@ Table&nbsp;1: Outcomes for both crews
   border-bottom-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_striped {
+#dorgzmaffa .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jhohjptkjk .gt_table_body {
+#dorgzmaffa .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -660,7 +638,7 @@ Table&nbsp;1: Outcomes for both crews
   border-bottom-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_footnotes {
+#dorgzmaffa .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -674,7 +652,7 @@ Table&nbsp;1: Outcomes for both crews
   border-right-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_footnote {
+#dorgzmaffa .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -683,7 +661,7 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 5px;
 }
 
-#jhohjptkjk .gt_sourcenotes {
+#dorgzmaffa .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -697,7 +675,7 @@ Table&nbsp;1: Outcomes for both crews
   border-right-color: #D3D3D3;
 }
 
-#jhohjptkjk .gt_sourcenote {
+#dorgzmaffa .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -705,72 +683,601 @@ Table&nbsp;1: Outcomes for both crews
   padding-right: 5px;
 }
 
-#jhohjptkjk .gt_left {
+#dorgzmaffa .gt_left {
   text-align: left;
 }
 
-#jhohjptkjk .gt_center {
+#dorgzmaffa .gt_center {
   text-align: center;
 }
 
-#jhohjptkjk .gt_right {
+#dorgzmaffa .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jhohjptkjk .gt_font_normal {
+#dorgzmaffa .gt_font_normal {
   font-weight: normal;
 }
 
-#jhohjptkjk .gt_font_bold {
+#dorgzmaffa .gt_font_bold {
   font-weight: bold;
 }
 
-#jhohjptkjk .gt_font_italic {
+#dorgzmaffa .gt_font_italic {
   font-style: italic;
 }
 
-#jhohjptkjk .gt_super {
+#dorgzmaffa .gt_super {
   font-size: 65%;
 }
 
-#jhohjptkjk .gt_footnote_marks {
+#dorgzmaffa .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jhohjptkjk .gt_asterisk {
+#dorgzmaffa .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jhohjptkjk .gt_indent_1 {
+#dorgzmaffa .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jhohjptkjk .gt_indent_2 {
+#dorgzmaffa .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jhohjptkjk .gt_indent_3 {
+#dorgzmaffa .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jhohjptkjk .gt_indent_4 {
+#dorgzmaffa .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jhohjptkjk .gt_indent_5 {
+#dorgzmaffa .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jhohjptkjk .katex-display {
+#dorgzmaffa .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jhohjptkjk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dorgzmaffa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Configuration" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Configuration</th>
+<th id="Expected-annual-loss" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Expected annual loss</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Configuration">Human-operated baseline</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$5.73M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Configuration">AI speed only</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.41M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Configuration">AI speed and persistence</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.83M</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Configuration">Full AI profile (speed, persistence, noise)</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$8.36M</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Configuration">AI persistence only</td>
+<td class="gt_row gt_left" headers="Expected-annual-loss">$6.17M</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row switches on part of the AI-assisted profile, and the last column shows expected annual loss with both sides at equilibrium. The first row is the human-operated crew for reference. Speed means shorter attacker stages, persistence means surviving containment more often, and noise means being somewhat easier to detect. The parts interact, so their separate effects do not add up.</p>
+<p><strong>What the table tells you.</strong> Speed alone accounts for nearly the whole premium. Persistence adds to it, and the extra noise takes roughly that much away again. In this study, AI-assisted therefore mostly means faster. The stage-speed multipliers are scenario assumptions rather than measurements, so the size of the premium is only as reliable as they are.</p>
+</section>
+<section id="when-does-a-hair-trigger-start-to-pay" class="level2">
+<h2 class="anchored" data-anchor-id="when-does-a-hair-trigger-start-to-pay">When does a hair-trigger start to pay?</h2>
+<p>To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew’s extra noise and persistence. The two postures are then compared against a fast attacker.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_frontier</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-frontier" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them." width="1500">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ai-attacker_files/figure-html/fig-frontier-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: "><img src="ai-attacker_files/figure-html/fig-frontier-1.png" id="fig-frontier" class="img-fluid figure-img" alt="Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them." width="1500"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-frontier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.</p>
+<p><strong>What the plot tells you.</strong> Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about 0.32× of human stage time, hair-trigger is cheaper. Across the tested false-alarm costs, the crossover ranges from 0.21× to 0.75×, and at 1 of the costs there is none. It also depends on the decision delay and assumes a fast attacker, so treat it as a zone rather than a threshold.</p>
+</section>
+<section id="side-by-side" class="level2">
+<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cell_table</span>(res, <span class="fu">c</span>(<span class="st">"human"</span>, <span class="st">"ai"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-both" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Outcomes for both crews
+</figcaption>
+<div aria-describedby="tbl-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="aolepmevkb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#aolepmevkb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#aolepmevkb thead, #aolepmevkb tbody, #aolepmevkb tfoot, #aolepmevkb tr, #aolepmevkb td, #aolepmevkb th {
+  border-style: none;
+}
+
+#aolepmevkb p {
+  margin: 0;
+  padding: 0;
+}
+
+#aolepmevkb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 100%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#aolepmevkb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#aolepmevkb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#aolepmevkb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#aolepmevkb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#aolepmevkb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#aolepmevkb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#aolepmevkb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#aolepmevkb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#aolepmevkb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#aolepmevkb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#aolepmevkb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#aolepmevkb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#aolepmevkb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#aolepmevkb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#aolepmevkb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#aolepmevkb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#aolepmevkb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#aolepmevkb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#aolepmevkb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#aolepmevkb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#aolepmevkb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#aolepmevkb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#aolepmevkb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#aolepmevkb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#aolepmevkb .gt_left {
+  text-align: left;
+}
+
+#aolepmevkb .gt_center {
+  text-align: center;
+}
+
+#aolepmevkb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#aolepmevkb .gt_font_normal {
+  font-weight: normal;
+}
+
+#aolepmevkb .gt_font_bold {
+  font-weight: bold;
+}
+
+#aolepmevkb .gt_font_italic {
+  font-style: italic;
+}
+
+#aolepmevkb .gt_super {
+  font-size: 65%;
+}
+
+#aolepmevkb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#aolepmevkb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#aolepmevkb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#aolepmevkb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#aolepmevkb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#aolepmevkb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#aolepmevkb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#aolepmevkb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#aolepmevkb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -796,8 +1303,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">53%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">10%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">36%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$10.7M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$6.8M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$10.9M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$6.9M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
@@ -806,8 +1313,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">56%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">8%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">36%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$10.3M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$6.6M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$10.5M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$6.7M</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
@@ -816,8 +1323,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">53%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">9%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">38%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$10.9M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$5.6M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$11.1M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$5.7M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">Human-operated crew</td>
@@ -826,7 +1333,7 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">62%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">6%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">32%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$8.9M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$9.1M</td>
 <td class="gt_row gt_left" headers="Annual-loss">$4.7M</td>
 </tr>
 <tr class="odd">
@@ -836,8 +1343,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">43%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">12%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">45%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$13.0M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$8.0M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$13.3M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$8.1M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
@@ -846,8 +1353,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">32%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">9%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">59%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$16.3M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$9.6M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$16.6M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$9.8M</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
@@ -856,8 +1363,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">30%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">14%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">56%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$16.1M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$8.2M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$16.5M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$8.4M</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Crew">AI-assisted crew</td>
@@ -866,8 +1373,8 @@ Table&nbsp;1: Outcomes for both crews
 <td class="gt_row gt_right" headers="Stopped-before-theft">35%</td>
 <td class="gt_row gt_right" headers="Stopped-after-theft">12%</td>
 <td class="gt_row gt_right" headers="Theft-and-encryption">54%</td>
-<td class="gt_row gt_left" headers="Loss-per-incident">$15.2M</td>
-<td class="gt_row gt_left" headers="Annual-loss">$7.8M</td>
+<td class="gt_row gt_left" headers="Loss-per-incident">$15.5M</td>
+<td class="gt_row gt_left" headers="Annual-loss">$7.9M</td>
 </tr>
 </tbody>
 </table>
@@ -1374,84 +1881,98 @@ Table&nbsp;1: Outcomes for both crews
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "What an AI-assisted crew changes"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: speed, noise and persistence"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>AI assistance mainly compresses the attacker's clock and makes containment less final; it does not remove the need to break in, find data and move it.</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three changes, one scenario</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>The AI-assisted profile is a scenario, not an observed population. It changes three things:</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Speed.** Each stage is shortened, most sharply discovery and staging, the work of reading and sorting at scale.</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Noise.** A fast AI-driven attack fires more requests, so its actions are somewhat easier to detect.</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Persistence.** It is more likely to survive a "successful" containment through another route already in place.</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Anthropic</span><span class="co">](https://www.anthropic.com/news/disrupting-AI-espionage)</span> has described an espionage campaign in which AI carried out most of the work at a pace human operators could not match. That is one case, from a different motive, and is used only to justify testing the scenario.</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>What does not change: the stages themselves, the value of the data, the cost of a mistaken shutdown and the protection offered by backups an intruder cannot alter.</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-survival</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve."</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_survival</span>(res)</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each curve shows the share of incidents where the data has not yet left, as hours pass since the attacker got in. It starts near the top and falls as theft happens. The dashed curve is the AI-assisted crew and the solid one the human crew. The dots mark the halfway point for each. The time axis is logarithmic.</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The AI-assisted curve sits to the left almost everywhere, so the defender has much less time. Half of its thefts are complete much sooner than half of the human crew's. Both curves have a shelf in the middle, because a quarter of crews are very fast in either case. The gap is largest for the typical, slower crew.</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## When does a hair-trigger start to pay?</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew's extra noise and persistence. The two postures are then compared against a fast attacker.</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-frontier</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them."</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_frontier</span>(res)</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about <span class="in">`r fmt_x(round(n$cross, 2))`</span> of human stage time, hair-trigger is cheaper. The crossover depends on the assumed cost of a false alarm and on the decision delay, so treat it as a zone rather than a threshold.</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Side by side</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-both</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Outcomes for both crews"</span></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="fu">cell_table</span>(res, <span class="fu">c</span>(<span class="st">"human"</span>, <span class="st">"ai"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one combination of crew, posture and attacker tempo. The percentages show how incidents end. Loss per incident is the average cost of one intrusion, and annual loss adds how often intrusions happen plus the yearly cost of false containments. Compare a row for the human crew with the matching row for the AI-assisted crew.</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** For matching choices, the AI-assisted crew ends in theft and encryption more often and costs more per incident. The effect of posture also flips between rows: which is better for the defender depends on what the attacker does. That dependence is what makes the next page a game rather than a simple ranking.</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>For the AI profile each stage median is multiplied by a stage-specific factor. The chance that containment holds is $q = s \cdot (1 - a)$, where $s$ is the action success rate and $a$ the chance the attacker survives through residual access. The multipliers are listed on the <span class="co">[</span><span class="ot">reproducibility</span><span class="co">](reproducibility.qmd#parameters)</span> page.</span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Assume less time between entry and theft than past incidents suggest.</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Expect one containment action to be insufficient; plan for a second.</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep the scenario label attached when quoting these numbers.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "What an AI-assisted crew changes"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Inside the OODA Loop: speed, noise and persistence"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">load_params</span>()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">load_results</span>()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">headline_numbers</span>(res, P)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-important icon="false"}</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bottom line</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>AI assistance mainly compresses the attacker's clock and makes containment less final; it does not remove the need to break in, find data and move it.</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three changes, one scenario</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>The AI-assisted profile is a scenario, not an observed population. It changes three things:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Speed.** Each stage is shortened, most sharply discovery and staging, the work of reading and sorting at scale.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Noise.** A fast AI-driven attack fires more requests, so its actions are somewhat easier to detect.</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Persistence.** It is more likely to survive a "successful" containment through another route already in place.</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Anthropic</span><span class="co">](https://www.anthropic.com/news/disrupting-AI-espionage)</span> has described an espionage campaign in which AI carried out most of the work at a pace human operators could not match. That is one case, from a different motive, and is used only to justify testing the scenario.</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>What does not change: the stages themselves, the value of the data, the cost of a mistaken shutdown and the protection offered by backups an intruder cannot alter.</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-survival</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two falling curves showing the share of incidents where data has not yet been stolen. The AI-assisted curve falls much earlier than the human-operated curve."</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_survival</span>(res)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each curve shows the share of incidents where the data has not yet left, as hours pass since the attacker got in. It starts near the top and falls as theft happens. The dashed curve is the AI-assisted crew and the solid one the human crew. The dots mark the halfway point for each. The time axis is logarithmic.</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The AI-assisted curve sits to the left almost everywhere, so the defender has much less time. Half of its thefts are complete much sooner than half of the human crew's. Both curves have a shelf in the middle, because a quarter of crews are very fast in either case. The gap is largest for the typical, slower crew.</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Which change matters most</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-decomposition</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Parts of the AI premium"</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>decomposition <span class="sc">|&gt;</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">transmute</span>(<span class="at">Configuration =</span> configuration, <span class="st">`</span><span class="at">Expected annual loss</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"$%.2fM"</span>, loss)) <span class="sc">|&gt;</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row switches on part of the AI-assisted profile, and the last column shows expected annual loss with both sides at equilibrium. The first row is the human-operated crew for reference. Speed means shorter attacker stages, persistence means surviving containment more often, and noise means being somewhat easier to detect. The parts interact, so their separate effects do not add up.</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Speed alone accounts for nearly the whole premium. Persistence adds to it, and the extra noise takes roughly that much away again. In this study, AI-assisted therefore mostly means faster. The stage-speed multipliers are scenario assumptions rather than measurements, so the size of the premium is only as reliable as they are.</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## When does a hair-trigger start to pay?</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>To isolate speed, every human stage time is multiplied by the same factor, keeping the AI crew's extra noise and persistence. The two postures are then compared against a fast attacker.</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-frontier</span></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Two rising lines of annual loss as attacker stages get faster. Confirm-first is cheaper at slower speeds and hair-trigger is cheaper at faster speeds, with the lines crossing between them."</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_frontier</span>(res)</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Moving right means a faster attacker: the horizontal axis is stage time as a multiple of the human baseline. The vertical axis is expected annual loss. The solid line is the hair-trigger posture and the dashed line is confirm-first. Where the lines cross, the two cost the same. The dotted vertical line marks that crossover.</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Both lines rise with speed, but confirm-first rises faster because its decision delay takes up more of the race. Below about <span class="in">`r fmt_x(round(n$cross, 2))`</span> of human stage time, hair-trigger is cheaper. Across the tested false-alarm costs, the crossover ranges from <span class="in">`r fmt_x(round(n$cross_range[1], 2))`</span> to <span class="in">`r fmt_x(round(n$cross_range[2], 2))`</span>, and at <span class="in">`r n$n_no_cross`</span> of the costs there is none. It also depends on the decision delay and assumes a fast attacker, so treat it as a zone rather than a threshold.</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Side by side</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-both</span></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Outcomes for both crews"</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="fu">cell_table</span>(res, <span class="fu">c</span>(<span class="st">"human"</span>, <span class="st">"ai"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">house_gt</span>()</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one combination of crew, posture and attacker tempo. The percentages show how incidents end. Loss per incident is the average cost of one intrusion, and annual loss adds how often intrusions happen plus the yearly cost of false containments. Compare a row for the human crew with the matching row for the AI-assisted crew.</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** For matching choices, the AI-assisted crew ends in theft and encryption more often and costs more per incident. The effect of posture also flips between rows: which is better for the defender depends on what the attacker does. That dependence is what makes the next page a game rather than a simple ranking.</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" icon="false"}</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Show the math</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>For the AI profile each stage median is multiplied by a stage-specific factor. The chance that containment holds is $q = s \cdot (1 - a)$, where $s$ is the action success rate and $a$ the chance the attacker survives through residual access. The multipliers are listed on the <span class="co">[</span><span class="ot">reproducibility</span><span class="co">](reproducibility.qmd#parameters)</span> page.</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this means for the board</span></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Assume less time between entry and theft than past incidents suggest.</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Expect one containment action to be insufficient; plan for a second.</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep the scenario label attached when quoting these numbers.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

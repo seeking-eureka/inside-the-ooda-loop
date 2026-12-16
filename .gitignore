@@ -23,7 +23,7 @@ renv/staging/
 # Written by every render, used by no page (search is off)
 docs/search.json
 
-# Original planning inputs, identical to DEVELOPMENT_PLAN.md and reference/
+# Original planning inputs, kept as the historical version (see DEVELOPMENT_PLAN.md and reference/)
 /2026-12-11_inside-the ooda-loop-development-plan.md
 /2026-12-11_inside-the-ooda-loop-development-plan-files/
 

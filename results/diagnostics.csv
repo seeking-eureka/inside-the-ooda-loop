@@ -7,5 +7,6 @@
 "D6","Solver recovers textbook games","All recovered","Exact",TRUE
 "D7","Players are indifferent at the mixed equilibrium","5.6e-17","Below tolerance",TRUE
 "D8","Monte Carlo standard error of annual loss","0.54%","Below 1%",TRUE
-"D9","Same seed gives identical results","Re-run compared","Identical",TRUE
+"D9","A different seed reproduces the encryption rate","0.7 standard errors","Within 3",TRUE
 "D10","R agrees with the Python reference","103 of 104 checks (1 documented exception)","All within tolerance or documented",TRUE
+"D11","Decision gaps hold across random seeds","5 extra seeds, crossover range 0.007","Same equilibrium type, posture gap sign and top levers; range below 0.03",TRUE

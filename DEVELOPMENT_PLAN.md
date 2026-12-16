@@ -689,3 +689,23 @@ Crossover between 0.5 and 0.3 (interpolated ≈ 0.31).
 | `"ransom_payment_musd"` key | `ransom_payment_musd` |
 
 Run the prototype with `python3 reference/reference_prototype.py` (≈30 s). `--quick` runs N = 40,000 for iteration. NumPy's seeded generator is reproducible across machines, so the owner can re-verify the reference.
+
+## Post-review changes (2026-12-15)
+
+| Task | Outcome |
+|---|---|
+| 1.1, 1.2 | Done. Equal-step ranking against the AI crew matches the review; decision time never overtakes detection. |
+| 1.3 | Done. `break_even` replaced by `net_value` (scenario only). Owner approved the new wording; the guard now requires detection to lead under equal steps. |
+| 1.4 | Done. |
+| 2.1 | Done. |
+| 2.2 | Done. |
+| 3.1-3.5 | Done. 20 distinct of 24 runs on the original set; 30 of 34 with the added sensitivities. |
+| 4.1, 4.2, 4.5 | Done. |
+| 4.3 | Done as a tail table; correlation does not enter the game, so it is not a one-at-a-time row. |
+| 4.4 | Note added; double counting recorded as a limitation, not removed. |
+| 5.1-5.4, 5.6, 5.7 | Done. |
+| 5.5 | Documented only (owner). |
+| 6.1 | Relabeled as an assumption (owner). |
+| 6.2, 6.5, 6.6 | Done. |
+| 6.3 | Keep 2026-12-17 (owner). |
+| 6.4 | Done. `scripts/readme_findings.R` writes the README findings. |

@@ -41,6 +41,14 @@ tibble::tibble(
 
 Detection can happen in two ways: from something the attacker does, or simply because they have been present for a while. A hair-trigger team reacts to single alerts but connects weak signals less well. If containment fails, the team gets further attempts while time remains, and it moves faster on them.
 
+## Simplifications that affect the result
+
+A hair-trigger team is assumed to connect weak signals less well: its chance of detecting an intruder merely from their continued presence is multiplied by `r P$defender$hair_dwell_mult`. This assumption works against hair-trigger. Against a human crew, false containments decide the matter anyway: with a fast attacker, hair-trigger saves `r fmt_musd(P$org$attack_rate_per_year * (res$cells$human[["confirm|fast"]]$exp_loss_per_incident - res$cells$human[["hair|fast"]]$exp_loss_per_incident))` a year on incidents and adds `r fmt_musd(fp_cost(P, "hair") - fp_cost(P, "confirm"))` in false containments.
+
+Detection during the final encryption stage counts as no detection, and encryption happens completely or not at all. Containment that would have saved some systems earns no credit.
+
+Data-theft and encryption losses are added together. The average theft loss used here is about `r fmt_musd(lognorm_mean(P$loss$exfil_median_musd, P$loss$exfil_sigma))`, above published [IBM](https://www.ibm.com/downloads/documents/us-en/16dd90a741c46c2c) averages that already include some disruption cost. The study has not removed that overlap, so the two may double count. Ransom payments are counted in the defender's loss.
+
 ## Does the human crew look realistic?
 
 The human crew's timings were fitted to the published [Unit 42](https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report-2025) distribution of time to data theft. The checks below confirm the fit; they are not independent validation.
@@ -75,7 +83,7 @@ Stage duration: $d_s = m_s \cdot c \cdot e^{\sigma_s Z_s}$, where $c$ is the cre
 
 Chance of detection in a stage: $1 - (1 - p_s)\,e^{-h_s d_s}$, with $p_s$ the chance from the attacker's actions and $h_s$ a hazard per hour of presence.
 
-Expected loss per incident: $C_{\text{response}} + P(\text{theft})\,\bar L_{\text{theft}} + P(\text{encryption})\,\bar L_{\text{encryption}}$. Every parameter is listed with its source on the [reproducibility](reproducibility.qmd#parameters) page.
+Expected loss per incident: $C_{\text{response}} + P(\text{theft})\,\bar L_{\text{theft}} + P(\text{encryption})\,\bar L_{\text{encryption}} + E[\text{ransom paid}]$. A mixed posture is drawn once per simulated year. Every parameter is listed with its source on the [reproducibility](reproducibility.qmd#parameters) page.
 :::
 
 ## What this means for the board

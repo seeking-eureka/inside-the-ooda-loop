@@ -59,6 +59,7 @@ tibble::tribble(
   "scripts/run_all.R", "Runs every simulation and writes results/",
   "scripts/save_figures.R", "Saves each figure to results/figs/ (called by run_all.R)",
   "scripts/word_count.R", "Checks the prose word budget",
+  "scripts/readme_findings.R", "Rewrites the key findings in the README from results/",
   "scripts/check_prose.R", "Finds numbers typed into prose by hand",
   "R/", "Parameters, engine, losses, game, experiments, diagnostics, formats and figures"
 ) |>
@@ -103,7 +104,7 @@ param_table(P) |>
 
 **How to read the table.** Each row is one input: its group, name, value and unit, then where it came from. A link means the value is taken from, fitted to or anchored on a published source. Plain text means it is an assumption made for this study. A link beside a note does not mean the source states that exact number.
 
-**What the table tells you.** Most defender settings, costs and attack frequency are assumptions, and these are what your own records should replace. The linked article behind the AI persistence setting could not be checked automatically, because the site blocks automated readers, so treat that link as unverified until someone has read it.
+**What the table tells you.** Most defender settings, costs and attack frequency are assumptions, and these are what your own records should replace. The attacker speed multipliers and persistence setting are assumptions too, although they drive the difference between the two crews. Published links give context for them without stating those exact values.
 
 The settings used for the saved results:
 

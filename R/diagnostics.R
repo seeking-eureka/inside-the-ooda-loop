@@ -28,8 +28,11 @@ run_diagnostics <- function(results) {
   }))
 
   rel_se <- vapply(results$annual, \(a) sd(a$draws) / sqrt(length(a$draws)) / a$EAL, numeric(1))
-  again <- simulate_cell(P, "human", "fast", "hair", P$meta$n_main, P$meta$seed)
-  d10 <- compare_reference(results, ref)
+  again <- simulate_cell(P, "human", "fast", "hair", P$meta$n_main, P$meta$seed + 101)
+  p_enc <- cells$human[["hair|fast"]]$p_encrypted
+  se <- sqrt(2 * p_enc * (1 - p_enc) / P$meta$n_main)
+  z <- abs(again$p_encrypted - p_enc) / se
+  d10 <- results$reference_checks
 
   dplyr::bind_rows(
     row("D1", "Human median hours to exfiltration", sprintf("%.1f", hum$median_t_exfil_h),
@@ -47,11 +50,42 @@ run_diagnostics <- function(results) {
         "Below tolerance", length(indiff) > 0 && max(indiff) < g$d7_tol),
     row("D8", "Monte Carlo standard error of annual loss", sprintf("%.2f%%", 100 * max(rel_se)),
         sprintf("Below %.0f%%", 100 * g$d8_max_rel_se), max(rel_se) < g$d8_max_rel_se),
-    row("D9", "Same seed gives identical results", "Re-run compared", "Identical",
-        identical(again, cells$human[["hair|fast"]])),
+    row("D9", "A different seed reproduces the encryption rate", sprintf("%.1f standard errors", z),
+        sprintf("Within %.0f", g$d9_se_mult), z <= g$d9_se_mult),
     row("D10", "R agrees with the Python reference",
         sprintf("%d of %d checks (%d documented exception)", sum(d10$pass), nrow(d10), sum(d10$exception)),
-        "All within tolerance or documented", all(d10$pass | d10$exception))
+        "All within tolerance or documented", all(d10$pass | d10$exception)),
+    decision_gap_check(results)
+  )
+}
+
+# Do the choices that drive the findings survive a change of random seed?
+decision_gap_check <- function(results) {
+  P <- results$params
+  g <- P$diagnostics
+  seeds <- P$meta$seed + seq_len(g$d11_seeds)
+  summarise_seed <- function(s) {
+    a <- equilibrium_summary(P, "ai", P$meta$n_main, s)
+    iv <- run_interventions(P, "ai", P$meta$n_interventions, in_loop(P), s)
+    eq <- run_equal(P, "ai", P$meta$n_interventions, seed = s)
+    tibble::tibble(
+      type = paste(sort(a$eqs$type), collapse = "+"),
+      gap_sign = sign(a$Ld["hair", "fast"] - a$Ld["confirm", "fast"]),
+      top = iv$intervention[which.max(iv$reduction)],
+      top_equal = eq$intervention[which.max(eq$reduction)],
+      cross = crossover_band(P, P$loss$fp_cost_musd, P$meta$n_frontier, s)$crossover
+    )
+  }
+  runs <- purrr::map(c(P$meta$seed, seeds), summarise_seed) |> purrr::list_rbind()
+  same <- \(x) length(unique(x)) == 1
+  spread <- diff(range(runs$cross))
+  ok <- same(runs$type) && same(runs$gap_sign) && same(runs$top) && same(runs$top_equal) &&
+    isTRUE(spread < g$d11_cross_spread)
+  tibble::tibble(
+    id = "D11", description = "Decision gaps hold across random seeds",
+    value = sprintf("%d extra seeds, crossover range %.3f", length(seeds), spread),
+    rule = sprintf("Same equilibrium type, posture gap sign and top levers; range below %.2f", g$d11_cross_spread),
+    pass = isTRUE(ok)
   )
 }
 

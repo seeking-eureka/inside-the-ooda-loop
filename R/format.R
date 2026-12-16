@@ -48,7 +48,9 @@ md_links <- function(text) {
 
 load_results <- function(dir = "results") {
   names <- c("cells", "equilibria", "annual", "curves", "frontier", "interventions",
-             "robustness", "regime", "diagnostics", "illustrative_run")
+             "robustness", "regime", "diagnostics", "illustrative_run",
+             "interventions_equal", "intervention_curves", "robustness_2way", "crossover_band",
+             "decomposition", "tails")
   res <- lapply(setNames(names, names), \(n) readRDS(file.path(dir, paste0(n, ".rds"))))
   res$manifest <- jsonlite::fromJSON(file.path(dir, "manifest.json"))
   res$checks <- utils::read.csv(file.path(dir, "reference_checks.csv"))
@@ -76,7 +78,21 @@ headline_numbers <- function(res, P) {
   h <- res$equilibria$human$headline
   a <- res$equilibria$ai$headline
   rob <- res$robustness
+  # Counts of distinct scenarios, not runs: some settings reach the same ratios.
+  distinct <- function(claim) length(unique(rob$scenario_key[claim]))
+  band <- res$crossover_band$crossover
+  eq <- res$interventions_equal
   list(
+    n_distinct = distinct(TRUE), d_human_confirm = distinct(rob$human_confirm),
+    d_decide = distinct(rob$top_in_loop_ai == "decide_preauth"),
+    d_equal_observe = distinct(rob$top_equal_ai == "observe"),
+    d_no_mix = distinct(rob$ai_max_p_hair == 0),
+    dilemma = res$equilibria$ai$dilemma_cost, dilemma_share = res$equilibria$ai$dilemma_cost / a$value,
+    cross_range = range(band, na.rm = TRUE), n_no_cross = sum(is.na(band)),
+    eq_observe_a = eq$reduction[eq$profile == "ai" & eq$intervention == "observe"],
+    eq_decide_a = eq$reduction[eq$profile == "ai" & eq$intervention == "decide"],
+    eq_observe_h = eq$reduction[eq$profile == "human" & eq$intervention == "observe"],
+    eq_decide_h = eq$reduction[eq$profile == "human" & eq$intervention == "decide"],
     eal_h = h$value, eal_a = a$value, rise = a$value / h$value - 1,
     p95_h = res$annual$human$P95, p95_a = res$annual$ai$P95,
     hair = a$p_hair, fast = a$q_fast, cross = res$frontier$crossover,
