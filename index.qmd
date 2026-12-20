@@ -92,7 +92,7 @@ tibble::tibble(
     "What does one mistaken shutdown of a client service cost us?"
   ),
   `Why it matters` = c(
-    "Slow sign-off can make pre-authority worth more than better detection.",
+    "If containment has to wait for approval, the attacker gets more time. Agreeing that authority in advance shortens the wait.",
     "Decision delay is where confirm-first loses the race.",
     "Wider detection is the largest in-loop gain for an equal improvement.",
     "Immutable backups give the largest single reduction.",
