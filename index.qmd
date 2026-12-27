@@ -29,11 +29,13 @@ The headline results: an AI-assisted crew raises expected annual loss by about `
 
 ::: {.callout-note icon="false"}
 ## Background: where the OODA loop comes from
-The loop comes from [John Boyd](https://en.wikipedia.org/wiki/John_Boyd_(military_strategist)), a United States Air Force colonel who had flown fighter jets in Korea. He developed the [OODA model](https://en.wikipedia.org/wiki/OODA_loop) in the early seventies to describe how decisions are made in a contest, where facts are incomplete and an opponent is acting at the same time. It has since been applied well beyond combat, including to business and cyber security.
 
-The four steps are not a tidy conveyor belt. Each action changes the situation and produces new things to observe, so the loop repeats and earlier judgments get revised. Boyd saw [orientation](https://www.artofmanliness.com/character/behavior/ooda-loop/), the step where people make sense of what they see, as the focal point. Training, experience and assumptions all shape it, and a team that misreads a situation can move quickly and still do the wrong thing.
+[John Boyd](https://en.wikipedia.org/wiki/John_Boyd_(military_strategist)), a United States Air Force colonel and former fighter pilot in Korea, created the [OODA model](https://en.wikipedia.org/wiki/OODA_loop) in the early seventies. He used it to explain how people make decisions in situations where information is incomplete and opponents are also making moves. Since then, the model has been used in many areas beyond combat, such as business and cyber security.
 
-The best-known idea is getting "inside" an opponent's loop: completing your own cycle quickly or well enough that their picture of events is out of date by the time they act. That gives this study its title. Here the attacker is trying to get inside the defender's loop, and AI assistance helps. The simulation measures that contest mainly as a matter of time. It does not capture deception or confusion, which can matter just as much.
+The four steps do not follow a simple, straight path. Every action changes the situation and creates new things to notice, so the loop repeats and earlier decisions may need to be updated. Boyd believed that orientation—the step where people interpret what they see—was the most important part. Training, experience, and assumptions all influence this step. If a team misunderstands the situation, they can act quickly but still make mistakes.
+
+The most famous idea is getting “inside” an opponent’s loop. This means finishing your own cycle fast enough that your opponent’s understanding of events is already outdated when they respond. That is where this study gets its title. In this case, the attacker is trying to get inside the defender’s loop, with help from AI. The simulation mainly measures how long this contest takes. It does not, however, include factors like deception or confusion, which can also be important.
+
 :::
 
 ::: {.callout-note icon="false"}
